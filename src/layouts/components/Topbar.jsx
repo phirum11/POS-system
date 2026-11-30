@@ -1,0 +1,93 @@
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Bell, ChevronDown, ReceiptText, Store } from 'lucide-react'
+import { useApp } from '../../store/contexts'
+import { useShift } from '../../store/contexts'
+import { PATHS } from '../../router/paths'
+import Badge from '../../components/ui/Badge'
+
+const Topbar = ({ onOpenNotifications }) => {
+  const navigate = useNavigate()
+  const { branch, settings, registerLabel, notifications, language, toggleLanguage } = useApp()
+  const { activeShift } = useShift()
+
+  const branchName = branch?.name || settings?.storeInfo?.branchSummary || ''
+  const registerName = registerLabel || settings?.hardwareReceipt?.cashDrawer || ''
+
+  return (
+    <>
+      {/* Desktop Topbar */}
+      <header className="hidden lg:flex h-[58px] shrink-0 items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-white)] px-6">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => navigate(PATHS.SETTINGS)}
+            className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-brand)] cursor-pointer"
+          >
+            <Store className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
+            {branchName ? <span>{branchName}</span> : null}
+            <ChevronDown className="h-4 w-4 text-[var(--color-muted)]" />
+          </button>
+          {registerName ? <span className="text-sm text-[var(--color-muted)]">{registerName}</span> : null}
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <button type="button" onClick={() => navigate(PATHS.SHIFTS)} className="cursor-pointer">
+            <Badge tone={activeShift ? 'mint' : 'neutral'}>
+              {activeShift ? 'វេនកំពុងបើក' : 'មិនទាន់បើកវេន'}
+            </Badge>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenNotifications}
+            aria-label="ការជូនដំណឹង"
+            className="relative flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
+          >
+            <Bell className="h-4 w-4" strokeWidth={1.8} />
+            {notifications.length > 0 ? (
+              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--color-red)]" />
+            ) : null}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="flex h-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
+          >
+            {language === 'km' ? 'ខ្មែរ' : 'EN'}
+          </button>
+        </div>
+      </header>
+
+      {/* Tablet & Mobile Dark Header */}
+      <header className="flex lg:hidden h-[58px] shrink-0 items-center justify-between bg-[var(--color-dark)] px-4 text-white">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-lime)] text-[var(--color-dark)]">
+            <ReceiptText className="h-4 w-4" strokeWidth={2} />
+          </div>
+          <div className="min-w-0">
+            <p className="text-base font-bold leading-tight truncate">Khmer POS</p>
+            <p className="text-[11px] text-[var(--color-dark-text)] truncate">
+              {[branchName, registerName].filter(Boolean).join(' · ')}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenNotifications}
+          aria-label="ការជូនដំណឹង"
+          className="relative flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--color-brand)] text-white cursor-pointer"
+        >
+          <Bell className="h-4 w-4" strokeWidth={1.8} />
+          {notifications.length > 0 ? (
+            <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--color-lime)]" />
+          ) : null}
+        </button>
+      </header>
+    </>
+  )
+}
+
+export default Topbar

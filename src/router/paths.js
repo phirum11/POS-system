@@ -1,0 +1,17 @@
+export const PATHS = {
+  LOGIN: '/login',
+  DASHBOARD: '/',
+  REGISTER: '/register',
+  CHECKOUT: '/checkout',
+  RECEIPT: '/checkout/receipt/:orderId',
+  RECEIPT_BASE: '/checkout/receipt',
+  TRANSACTIONS: '/transactions',
+  PRODUCTS: '/products',
+  INVENTORY: '/inventory',
+  CUSTOMERS: '/customers',
+  REPORTS: '/reports',
+  SHIFTS: '/shifts',
+  TABLES: '/tables',
+  KITCHEN: '/kitchen',
+  SETTINGS: '/settings',
+}

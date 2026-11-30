@@ -1,0 +1,34 @@
+import React from 'react'
+import { cn } from '../../utils/cn'
+
+const Tabs = ({ items = [], activeKey, onChange, variant = 'solid', className }) => {
+  return (
+    <div className={cn('flex flex-wrap items-center gap-2', className)}>
+      {items.map((item) => {
+        const isActive = item.id === activeKey
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onChange?.(item.id)}
+            className={cn(
+              'inline-flex h-10 items-center justify-center gap-2 rounded-[12px] px-4 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap',
+              variant === 'soft'
+                ? isActive
+                  ? 'bg-[var(--color-mint)] text-[var(--color-brand)] border border-transparent'
+                  : 'bg-[var(--color-white)] text-[var(--color-ink)] border border-[var(--color-border)] hover:bg-[var(--color-subtle)]'
+                : isActive
+                  ? 'bg-[var(--color-brand)] text-white border border-transparent'
+                  : 'bg-[var(--color-white)] text-[var(--color-ink)] border border-[var(--color-border)] hover:bg-[var(--color-subtle)]',
+            )}
+          >
+            {item.icon ? <item.icon className="h-4 w-4" strokeWidth={1.8} /> : null}
+            <span>{item.label}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+export default Tabs

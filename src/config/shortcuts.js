@@ -1,0 +1,5 @@
+export const REGISTER_SHORTCUTS = {
+  SCAN_BARCODE: 'F2',
+  FOCUS_SEARCH: 'F4',
+  CHECKOUT: 'Enter',
+}

@@ -1,0 +1,51 @@
+/* Generated from ui/design-tokens.json */
+:root {
+  /* Colors */
+  --color-ink: #152c24;
+  --color-text: #213b31;
+  --color-muted: #50645b;
+  --color-quiet: #62766d;
+
+  --color-dark: #112e25;
+  --color-dark-hover: #204338;
+  --color-dark-line: #315348;
+  --color-dark-text: #c1d4c7;
+
+  --color-brand: #086548;
+  --color-green: #147958;
+  --color-lime: #caf0ab;
+  --color-mint: #e5f3e9;
+
+  --color-canvas: #f3f6ef;
+  --color-white: #ffffff;
+  --color-border: #dce5db;
+  --color-subtle: #f0f4ee;
+
+  --color-red: #9e3535;
+  --color-red-bg: #faeae7;
+  --color-amber: #805317;
+  --color-amber-bg: #fff0d6;
+  --color-blue: #24547c;
+  --color-blue-bg: #e7f0fa;
+  --color-black: #132d24;
+
+  /* Radii */
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-18: 18px;
+  --radius-24: 24px;
+  --radius-28: 28px;
+
+  /* Spacing */
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-24: 24px;
+  --space-28: 28px;
+}
