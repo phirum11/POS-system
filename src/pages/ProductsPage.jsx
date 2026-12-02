@@ -12,6 +12,7 @@ import {
 } from '../features/products'
 import { useApp } from '../store/contexts'
 import { useI18n } from '../i18n'
+import { downloadCsv } from '../utils/exportCsv'
 
 const ProductsPage = () => {
   const { products, addProduct, updateProduct, notify } = useApp()
@@ -20,6 +21,7 @@ const ProductsPage = () => {
   const [query, setQuery] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(9)
   const [formOpen, setFormOpen] = useState(false)
   const [editingProduct, setEditingProduct] = useState(null)
   const [filterOpen, setFilterOpen] = useState(false)
@@ -39,9 +41,9 @@ const ProductsPage = () => {
     })
   }, [products, categoryFilter, query])
 
-  const pageSize = 9
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
-  const paginated = filtered.slice((page - 1) * pageSize, page * pageSize)
+  const safePage = Math.min(page, totalPages)
+  const paginated = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
 
   return (
     <div className="space-y-4">
@@ -97,11 +99,17 @@ const ProductsPage = () => {
       />
 
       <Pagination
-        page={page}
+        page={safePage}
         totalPages={totalPages}
         totalItems={filtered.length}
         showingCount={paginated.length}
         onPageChange={setPage}
+        pageSize={pageSize}
+        pageSizeOptions={[9, 18, 36]}
+        onPageSizeChange={(nextSize) => {
+          setPageSize(nextSize)
+          setPage(1)
+        }}
       />
 
       <ProductFormDialog
@@ -136,9 +144,13 @@ const ProductsPage = () => {
       <ProductImportDialog
         open={importOpen}
         onClose={() => setImportOpen(false)}
-        onConfirm={() => {
+        onConfirm={(importedRows) => {
+          if (Array.isArray(importedRows) && importedRows.length > 0) {
+            importedRows.forEach((item) => addProduct(item))
+            notify(t('products.importDialog.importedToast', { count: importedRows.length }))
+            setPage(1)
+          }
           setImportOpen(false)
-          notify(t('products.importReadyToast'))
         }}
       />
 
@@ -149,6 +161,19 @@ const ProductsPage = () => {
         subtitle={t('products.exportSubtitle')}
         countLabel={t('products.exportCount', { count: filtered.length })}
         onConfirm={() => {
+          downloadCsv(
+            'khmer-pos-products.csv',
+            ['Name', 'SKU', 'Category', 'Price (KHR)', 'Cost (KHR)', 'Stock', 'Unit'],
+            filtered.map((item) => [
+              item.name,
+              item.sku,
+              item.category,
+              item.price,
+              item.cost ?? 0,
+              item.stock,
+              item.unit,
+            ]),
+          )
           setExportOpen(false)
           notify(t('products.exportedToast'))
         }}

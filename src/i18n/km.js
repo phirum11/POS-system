@@ -29,7 +29,10 @@ const km = {
     increase: 'បន្ថែម',
     prevPage: 'ទំព័រមុន',
     nextPage: 'ទំព័របន្ទាប់',
+    pageSize: '{count} / ទំព័រ',
+    pageNumber: 'ទំព័រទី {page}',
     showingOf: 'បង្ហាញ {showing} ក្នុងចំណោម {total}',
+    allDates: 'គ្រប់ពេលវេលា',
     receiptWithNumber: 'វិក្កយបត្រ #{number}',
     notifications: 'ការជូនដំណឹង',
     online: 'បានភ្ជាប់',
@@ -39,7 +42,7 @@ const km = {
     switchLanguage: 'ប្តូរភាសា',
   },
   nav: {
-    dashboard: 'ទិដ្ឋភាពទូទៅ',
+    dashboard: 'ផ្ទាំងគ្រប់គ្រង',
     register: 'លក់ទំនិញ',
     transactions: 'ប្រតិបត្តិការ',
     products: 'ផលិតផល',
@@ -51,7 +54,7 @@ const km = {
     settings: 'ការកំណត់',
   },
   navCompact: {
-    dashboard: 'ទិដ្ឋភាព',
+    dashboard: 'ផ្ទាំងគ្រប់គ្រង',
     register: 'លក់',
     transactions: 'ប្រតិបត្តិការ',
     products: 'ផលិតផល',
@@ -111,6 +114,7 @@ const km = {
     billing: 'រង់ចាំគិតលុយ',
   },
   reportRanges: {
+    all: 'គ្រប់ពេលវេលា',
     today: 'ថ្ងៃនេះ',
     '7d': '៧ ថ្ងៃចុងក្រោយ',
     '30d': '៣០ ថ្ងៃចុងក្រោយ',
@@ -134,7 +138,7 @@ const km = {
     viewDashboard: 'ចូលផ្ទាំងគ្រប់គ្រង',
   },
   dashboard: {
-    title: 'ទិដ្ឋភាពទូទៅ',
+    title: 'ផ្ទាំងគ្រប់គ្រង',
     startSale: 'ចាប់ផ្តើមលក់',
     kpiNetSales: 'ចំណូលលក់សុទ្ធ',
     kpiNetSalesSub: 'ផ្អែកលើវិក្កយបត្របានបង់',
@@ -149,6 +153,12 @@ const km = {
     viewReports: 'មើលរបាយការណ៍',
     dailySalesEmptyTitle: 'មិនទាន់មានទិន្នន័យការលក់',
     dailySalesEmptyDesc: 'ក្រាហ្វនឹងបង្ហាញដោយស្វ័យប្រវត្តិ ពេលមានការលក់',
+    metricSales: 'ចំណូល',
+    metricProfit: 'ចំណេញ',
+    metricOrders: 'វិក្កយបត្រ',
+    chartTypeArea: 'ក្រាហ្វខ្សែ',
+    chartTypeBar: 'ក្រាហ្វសសរ',
+    chartOrdersCount: '{count} វិក្កយបត្រ',
     actionRequired: 'កិច្ចការត្រូវដោះស្រាយ',
     lowStockTitle: 'ទំនិញជិតអស់ស្តុក',
     lowStockSub: '{count} មុខត្រូវបំពេញស្តុក',
@@ -282,7 +292,8 @@ const km = {
     newSaleBtn: 'ចាប់ផ្តើមការលក់ថ្មី',
     viewTransactionsBtn: 'មើលប្រតិបត្តិការ',
     sentToPrinterToast: 'បានបញ្ជូនបង្កាន់ដៃទៅម៉ាស៊ីនបោះពុម្ព',
-    copiedLinkToast: 'បានចម្លងតំណបង្កាន់ដៃរួចរាល់',
+    copiedLinkToast: 'បានចម្លងព័ត៌មានបង្កាន់ដៃរួចរាល់',
+    shareFailedToast: 'មិនអាចចែករំលែកបង្កាន់ដៃបានទេ',
     receiptHeader: 'បង្កាន់ដៃ #{number}',
     receiptFallback: 'បង្កាន់ដៃ',
     emptyItems: 'មិនមានមុខទំនិញក្នុងបង្កាន់ដៃ',
@@ -391,8 +402,13 @@ const km = {
     importDialog: {
       title: 'នាំចូលផលិតផល',
       subtitle: 'នាំចូលបញ្ជីផលិតផលពីឯកសារ CSV',
-      confirm: 'នាំចូលឯកសារ CSV',
-      hint: 'ជ្រើសឯកសារ CSV ដែលមាន ឈ្មោះទំនិញ SKU តម្លៃ និងប្រភេទ',
+      confirm: 'នាំចូលទំនិញ',
+      chooseFile: 'ជ្រើសឯកសារ CSV',
+      selectedFile: 'ឯកសារ៖ {name}',
+      parsedCount: 'រកឃើញទំនិញ {count} មុខត្រៀមនាំចូល',
+      invalidFile: 'មិនអាចអានឯកសារ CSV ឬមិនមានទិន្នន័យត្រឹមត្រូវទេ',
+      importedToast: 'បាននាំចូលទំនិញ {count} មុខរួចរាល់',
+      hint: 'ជ្រើសឯកសារ CSV ដែលមានជួរឈរ name, sku, category, price, stock, unit',
     },
   },
   inventory: {
@@ -736,7 +752,7 @@ const km = {
   notFound: {
     title: 'រកមិនឃើញទំព័រនេះទេ',
     description: 'តំណភ្ជាប់នេះមិនត្រឹមត្រូវ ឬត្រូវបានផ្លាស់ប្តូរ',
-    backDashboard: 'ត្រឡប់ទៅទិដ្ឋភាពទូទៅ',
+    backDashboard: 'ត្រឡប់ទៅផ្ទាំងគ្រប់គ្រងព៍ត័មាន',
   },
 }
 

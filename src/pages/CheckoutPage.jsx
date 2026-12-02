@@ -10,13 +10,14 @@ import {
   PaymentUnconfirmedDialog,
   SplitPaymentPanel,
 } from '../features/checkout'
-import { useApp, useCart } from '../store/contexts'
+import { useApp, useCart, useShift } from '../store/contexts'
 import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
 
 const CheckoutPage = () => {
   const navigate = useNavigate()
-  const { addTransaction, currentUser, registerLabel } = useApp()
+  const { addTransaction, currentUser, registerLabel, branch } = useApp()
+  const { recordCashSale } = useShift()
   const { t } = useI18n()
   const {
     items,
@@ -34,6 +35,12 @@ const CheckoutPage = () => {
 
   const handleConfirmPayment = (paymentInfo) => {
     const id = orderNumber || `KP-${String(Date.now()).slice(-4)}`
+    const totalCost = items.reduce(
+      (sum, item) => sum + (Number(item.cost) || 0) * (Number(item.quantity) || 0),
+      0,
+    )
+    const profit = Math.max(0, total - totalCost)
+
     const receipt = {
       id,
       orderNumber: id,
@@ -41,18 +48,29 @@ const CheckoutPage = () => {
       subtotal,
       discountAmount,
       total,
+      profit,
       customerName: customer?.name || t('common.walkInCustomer'),
       paymentMethod: paymentInfo.method,
       paymentMethodLabel: paymentInfo.label,
       paidKHR: paymentInfo.paidKHR ?? total,
       changeKHR: paymentInfo.changeKHR ?? 0,
       cashierName: currentUser?.name || ' ',
+      branchName: branch?.name || '',
       registerName: registerLabel || ' ',
       status: 'paid',
       createdAt: new Date().toISOString(),
     }
 
     addTransaction(receipt)
+    const cashAdded =
+      paymentInfo.method === 'cash'
+        ? total
+        : paymentInfo.method === 'split'
+          ? Number(paymentInfo.split?.cashKHR) || 0
+          : 0
+    if (cashAdded > 0) {
+      recordCashSale(cashAdded)
+    }
     setLastReceipt(receipt)
     clearCart()
     navigate(`${PATHS.RECEIPT_BASE}/${id}`)

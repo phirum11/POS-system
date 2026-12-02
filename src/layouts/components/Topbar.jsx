@@ -1,14 +1,15 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Bell, ChevronDown, ReceiptText, Store } from 'lucide-react'
+import { Bell, ReceiptText, Store } from 'lucide-react'
 import { useApp, useShift } from '../../store/contexts'
 import { useI18n } from '../../i18n'
 import { PATHS } from '../../router/paths'
 import Badge from '../../components/ui/Badge'
+import Select from '../../components/ui/Select'
 
 const Topbar = ({ onOpenNotifications }) => {
   const navigate = useNavigate()
-  const { branch, settings, registerLabel, notifications } = useApp()
+  const { branch, branches, setBranch, settings, registerLabel, notifications } = useApp()
   const { activeShift } = useShift()
   const { language, toggleLanguage, t } = useI18n()
 
@@ -20,15 +21,30 @@ const Topbar = ({ onOpenNotifications }) => {
       {/* Desktop Topbar */}
       <header className="hidden lg:flex h-[58px] shrink-0 items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-white)] px-6">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate(PATHS.SETTINGS)}
-            className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-brand)] cursor-pointer"
-          >
-            <Store className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
-            {branchName ? <span>{branchName}</span> : null}
-            <ChevronDown className="h-4 w-4 text-[var(--color-muted)]" />
-          </button>
+          {branches.length > 0 ? (
+            <Select
+              aria-label={t('common.allBranches')}
+              icon={Store}
+              iconClassName="text-[var(--color-brand)]"
+              value={branch?.id || branches[0]?.id}
+              onChange={(e) => {
+                const picked = branches.find((b) => String(b.id) === String(e.target.value))
+                if (picked) setBranch(picked)
+              }}
+              options={branches.map((b) => ({ value: b.id, label: b.name }))}
+              containerClassName="w-auto min-w-[165px]"
+              className="h-9 border-transparent bg-transparent px-2.5 text-sm font-semibold hover:bg-[var(--color-subtle)]"
+            />
+          ) : branchName ? (
+            <button
+              type="button"
+              onClick={() => navigate(PATHS.SETTINGS)}
+              className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-brand)] cursor-pointer"
+            >
+              <Store className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
+              <span>{branchName}</span>
+            </button>
+          ) : null}
           {registerName ? <span className="text-sm text-[var(--color-muted)]">{registerName}</span> : null}
         </div>
 

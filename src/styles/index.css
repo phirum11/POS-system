@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source "../";
 @import './fonts.css';
 @import './tokens.css';
 
@@ -54,4 +55,35 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-quiet);
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .receipt-print-area,
+  .receipt-print-area * {
+    visibility: visible !important;
+  }
+
+  .receipt-print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
 }

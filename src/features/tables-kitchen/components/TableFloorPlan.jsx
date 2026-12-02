@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Card from '../../../components/ui/Card'
+import Pagination from '../../../components/ui/Pagination'
 import TableCard from './TableCard'
 import { TableCounterIcon } from '../../../components/shared/Icons'
 import { TABLE_STATUS_META } from '../../../config/constants'
@@ -7,6 +8,11 @@ import { useI18n } from '../../../i18n'
 
 const TableFloorPlan = ({ tables = [], onTableAction }) => {
   const { t } = useI18n()
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(9)
+  const totalPages = Math.max(1, Math.ceil(tables.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pagedTables = tables.slice((safePage - 1) * pageSize, safePage * pageSize)
 
   const counts = {
     available: tables.filter((tb) => tb.status === 'available').length,
@@ -36,11 +42,26 @@ const TableFloorPlan = ({ tables = [], onTableAction }) => {
           <p className="mt-1 text-xs text-[var(--color-muted)]">{t('tables.emptyDesc')}</p>
         </Card>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {tables.map((table) => (
-            <TableCard key={table.id} table={table} onAction={onTableAction} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {pagedTables.map((table) => (
+              <TableCard key={table.id} table={table} onAction={onTableAction} />
+            ))}
+          </div>
+          <Pagination
+            page={safePage}
+            totalPages={totalPages}
+            totalItems={tables.length}
+            showingCount={pagedTables.length}
+            onPageChange={setPage}
+            pageSize={pageSize}
+            pageSizeOptions={[6, 9, 18]}
+            onPageSizeChange={(nextSize) => {
+              setPageSize(nextSize)
+              setPage(1)
+            }}
+          />
+        </>
       )}
     </div>
   )

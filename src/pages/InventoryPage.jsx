@@ -4,6 +4,7 @@ import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import SearchInput from '../components/ui/SearchInput'
 import Tabs from '../components/ui/Tabs'
+import Pagination from '../components/ui/Pagination'
 import {
   AdjustStockDialog,
   InventoryTable,
@@ -34,6 +35,8 @@ const InventoryPage = () => {
 
   const [activeTab, setActiveTab] = useState('stock')
   const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
   const [selectedStock, setSelectedStock] = useState(null)
   const [receiveOpen, setReceiveOpen] = useState(false)
   const [adjustOpen, setAdjustOpen] = useState(false)
@@ -69,6 +72,15 @@ const InventoryPage = () => {
       (i) => i.name?.toLowerCase().includes(q) || i.sku?.toLowerCase().includes(q),
     )
   }, [inventory, query])
+
+  const activeItems = activeTab === 'suppliers' ? suppliers : activeTab === 'transfers' ? transfers : filteredStock
+  const totalPages = Math.max(1, Math.ceil(activeItems.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pagedStart = (safePage - 1) * pageSize
+  const pagedStock = filteredStock.slice(pagedStart, pagedStart + pageSize)
+  const pagedSuppliers = suppliers.slice(pagedStart, pagedStart + pageSize)
+  const pagedTransfers = transfers.slice(pagedStart, pagedStart + pageSize)
+  const showingCount = activeTab === 'suppliers' ? pagedSuppliers.length : activeTab === 'transfers' ? pagedTransfers.length : pagedStock.length
 
   const kpis = [
     {
@@ -166,13 +178,23 @@ const InventoryPage = () => {
         })}
       </div>
 
-      <Tabs items={inventoryTabs} activeKey={activeTab} onChange={setActiveTab} />
+      <Tabs
+        items={inventoryTabs}
+        activeKey={activeTab}
+        onChange={(tab) => {
+          setActiveTab(tab)
+          setPage(1)
+        }}
+      />
 
       {activeTab === 'stock' ? (
         <div className="flex flex-wrap items-center gap-2.5">
           <SearchInput
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setPage(1)
+            }}
             placeholder={t('inventory.searchPlaceholder')}
           />
           <Button variant="outline" onClick={() => setLowOpen(true)}>
@@ -192,12 +214,26 @@ const InventoryPage = () => {
 
       <InventoryTable
         activeTab={activeTab}
-        stockItems={filteredStock}
-        suppliers={suppliers}
-        transfers={transfers}
+        stockItems={pagedStock}
+        suppliers={pagedSuppliers}
+        transfers={pagedTransfers}
         onSelectStock={(row) => {
           setSelectedStock(row)
           setAdjustOpen(true)
+        }}
+      />
+
+      <Pagination
+        page={safePage}
+        totalPages={totalPages}
+        totalItems={activeItems.length}
+        showingCount={showingCount}
+        onPageChange={setPage}
+        pageSize={pageSize}
+        pageSizeOptions={[10, 20, 50]}
+        onPageSizeChange={(nextSize) => {
+          setPageSize(nextSize)
+          setPage(1)
         }}
       />
 

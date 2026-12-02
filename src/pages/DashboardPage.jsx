@@ -9,7 +9,11 @@ import {
   RecentTransactions,
 } from '../features/dashboard'
 import { DateRangeSelect } from '../features/reports'
-import { DEFAULT_REPORT_RANGE, filterTransactionsByRange } from '../features/reports/reportRanges'
+import {
+  buildDailySeries,
+  DEFAULT_REPORT_RANGE,
+  filterTransactionsByRange,
+} from '../features/reports/reportRanges'
 import { useApp, useCart, useShift } from '../store/contexts'
 import { useI18n } from '../i18n'
 import { formatKhmerDate } from '../utils/formatDate'
@@ -24,7 +28,14 @@ const DashboardPage = () => {
 
   const [range, setRange] = useState(DEFAULT_REPORT_RANGE)
   const [todayDate] = useState(() => new Date())
-  const rangedTransactions = useMemo(() => filterTransactionsByRange(transactions, range), [transactions, range])
+  const rangedTransactions = useMemo(
+    () => filterTransactionsByRange(transactions, range, todayDate),
+    [transactions, range, todayDate],
+  )
+  const dailySeries = useMemo(
+    () => buildDailySeries(transactions, range, language, todayDate),
+    [transactions, range, language, todayDate],
+  )
 
   const metrics = useMemo(() => {
     const paid = rangedTransactions.filter((tx) => tx.status === 'paid')
@@ -70,7 +81,7 @@ const DashboardPage = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-7">
-          <DailySalesChart />
+          <DailySalesChart points={dailySeries} />
         </div>
         <div className="lg:col-span-5">
           <ActionRequiredCard

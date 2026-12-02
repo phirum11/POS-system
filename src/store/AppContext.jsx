@@ -1,5 +1,23 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { DEFAULT_EXCHANGE_RATE } from '../config/constants'
+import {
+  INITIAL_BRANCHES,
+  INITIAL_CUSTOMERS,
+  INITIAL_HARDWARE_RECEIPT,
+  INITIAL_INVENTORY,
+  INITIAL_KITCHEN_TICKETS,
+  INITIAL_NOTIFICATIONS,
+  INITIAL_PRODUCTS,
+  INITIAL_REGISTER_LABEL,
+  INITIAL_STAFF_PERMISSIONS,
+  INITIAL_STORE_INFO,
+  INITIAL_SUPPLIERS,
+  INITIAL_TABLES,
+  INITIAL_TAX_PRICING,
+  INITIAL_TRANSACTIONS,
+  INITIAL_TRANSFERS,
+  INITIAL_USER,
+} from '../data'
 import { normalizeLanguage } from '../i18n'
 import { AppContext } from './contexts'
 
@@ -15,31 +33,15 @@ function readStoredLanguage() {
 }
 
 const createInitialSettings = () => ({
-  storeInfo: {
-    name: '',
-    businessType: '',
-    branchSummary: '',
-  },
+  storeInfo: { ...INITIAL_STORE_INFO },
   languageCurrency: {
     language: readStoredLanguage(),
     currencyDisplay: 'KHR',
     exchangeRate: DEFAULT_EXCHANGE_RATE,
   },
-  taxPricing: {
-    taxMode: '',
-    rounding: '',
-    discountPermission: '',
-  },
-  hardwareReceipt: {
-    printer: '',
-    scanner: '',
-    cashDrawer: '',
-  },
-  staffPermissions: {
-    cashierRole: '',
-    supervisorRole: '',
-    managerRole: '',
-  },
+  taxPricing: { ...INITIAL_TAX_PRICING },
+  hardwareReceipt: { ...INITIAL_HARDWARE_RECEIPT },
+  staffPermissions: { ...INITIAL_STAFF_PERMISSIONS },
   sync: {
     status: 'connected',
     pendingCount: 0,
@@ -48,22 +50,22 @@ const createInitialSettings = () => ({
 })
 
 export const AppProvider = ({ children }) => {
-  const [branch, setBranch] = useState(null)
-  const [branches, setBranches] = useState([])
-  const [registerLabel, setRegisterLabel] = useState('')
-  const [currentUser, setCurrentUser] = useState(null)
-  const [notifications, setNotifications] = useState([])
+  const [branch, setBranch] = useState(INITIAL_BRANCHES[0] || null)
+  const [branches, setBranches] = useState(INITIAL_BRANCHES)
+  const [registerLabel, setRegisterLabel] = useState(INITIAL_REGISTER_LABEL)
+  const [currentUser, setCurrentUser] = useState(INITIAL_USER)
+  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS)
   const [toasts, setToasts] = useState([])
 
-  // Collections hydrated by backend APIs (zero mock data)
-  const [products, setProducts] = useState([])
-  const [transactions, setTransactions] = useState([])
-  const [customers, setCustomers] = useState([])
-  const [inventory, setInventory] = useState([])
-  const [suppliers, setSuppliers] = useState([])
-  const [transfers, setTransfers] = useState([])
-  const [tables, setTables] = useState([])
-  const [kitchenTickets, setKitchenTickets] = useState([])
+  // Initialized from src/data mock datasets
+  const [products, setProducts] = useState(INITIAL_PRODUCTS)
+  const [transactions, setTransactions] = useState(INITIAL_TRANSACTIONS)
+  const [customers, setCustomers] = useState(INITIAL_CUSTOMERS)
+  const [inventory, setInventory] = useState(INITIAL_INVENTORY)
+  const [suppliers, setSuppliers] = useState(INITIAL_SUPPLIERS)
+  const [transfers, setTransfers] = useState(INITIAL_TRANSFERS)
+  const [tables, setTables] = useState(INITIAL_TABLES)
+  const [kitchenTickets, setKitchenTickets] = useState(INITIAL_KITCHEN_TICKETS)
   const [settings, setSettings] = useState(createInitialSettings)
 
   const activeLanguage = normalizeLanguage(settings.languageCurrency.language)
@@ -135,9 +137,30 @@ export const AppProvider = ({ children }) => {
     }
   }, [])
 
-  const addProduct = useCallback((product) => {
-    setProducts((prev) => [product, ...prev])
-  }, [])
+  const addProduct = useCallback(
+    (product) => {
+      setProducts((prev) => [product, ...prev])
+      setInventory((prev) => {
+        if (prev.some((row) => row.sku === product.sku || row.productId === product.id)) {
+          return prev
+        }
+        return [
+          {
+            id: `inv-${product.id}`,
+            productId: product.id,
+            name: product.name,
+            sku: product.sku,
+            branchName: branch?.name || branches[0]?.name || 'សាខា បឹងកេងកង',
+            quantity: Number(product.stock) || 0,
+            minQuantity: Number(product.minStock) || 10,
+            cost: Number(product.cost) || 0,
+          },
+          ...prev,
+        ]
+      })
+    },
+    [branch, branches],
+  )
 
   const updateProduct = useCallback((id, patch) => {
     setProducts((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)))
@@ -149,6 +172,34 @@ export const AppProvider = ({ children }) => {
 
   const addTransaction = useCallback((tx) => {
     setTransactions((prev) => [tx, ...prev])
+
+    if (tx?.status === 'paid' && Array.isArray(tx.items) && tx.items.length > 0) {
+      const qtyByProductId = new Map()
+      for (const item of tx.items) {
+        if (!item?.productId) continue
+        const qty = Number(item.quantity) || 0
+        if (qty > 0) {
+          qtyByProductId.set(item.productId, (qtyByProductId.get(item.productId) || 0) + qty)
+        }
+      }
+
+      if (qtyByProductId.size > 0) {
+        setProducts((prev) =>
+          prev.map((prod) => {
+            const sold = qtyByProductId.get(prod.id)
+            return sold ? { ...prod, stock: Math.max(0, (Number(prod.stock) || 0) - sold) } : prod
+          }),
+        )
+        setInventory((prev) =>
+          prev.map((row) => {
+            const sold = qtyByProductId.get(row.productId)
+            return sold
+              ? { ...row, quantity: Math.max(0, (Number(row.quantity) || 0) - sold) }
+              : row
+          }),
+        )
+      }
+    }
   }, [])
 
   const refundTransaction = useCallback((id, refundMeta = {}) => {
@@ -157,24 +208,62 @@ export const AppProvider = ({ children }) => {
     )
   }, [])
 
-  const receiveStock = useCallback((payload) => {
-    setInventory((prev) =>
-      prev.map((row) =>
-        row.sku === payload.sku || row.productId === payload.productId
-          ? { ...row, quantity: (Number(row.quantity) || 0) + Number(payload.quantity || 0) }
-          : row,
-      ),
-    )
-  }, [])
+  const receiveStock = useCallback(
+    (payload) => {
+      const delta = Number(payload.quantity || 0)
+      setInventory((prev) => {
+        const hasMatch = prev.some(
+          (row) => row.sku === payload.sku || (payload.productId && row.productId === payload.productId),
+        )
+        if (!hasMatch) {
+          return [
+            {
+              id: `inv-${Date.now()}`,
+              productId: payload.productId || payload.sku,
+              name: payload.name || payload.sku,
+              sku: payload.sku,
+              branchName: payload.branchName || branch?.name || branches[0]?.name || 'សាខា បឹងកេងកង',
+              quantity: Math.max(0, delta),
+              minQuantity: 10,
+              cost: Number(payload.cost) || 0,
+            },
+            ...prev,
+          ]
+        }
+        return prev.map((row) =>
+          row.sku === payload.sku || (payload.productId && row.productId === payload.productId)
+            ? { ...row, quantity: (Number(row.quantity) || 0) + delta }
+            : row,
+        )
+      })
+      setProducts((prev) =>
+        prev.map((item) =>
+          item.sku === payload.sku || (payload.productId && item.id === payload.productId)
+            ? { ...item, stock: Math.max(0, (Number(item.stock) || 0) + delta) }
+            : item,
+        ),
+      )
+    },
+    [branch, branches],
+  )
 
   const adjustStock = useCallback((payload) => {
     setInventory((prev) =>
       prev.map((row) =>
-        row.sku === payload.sku || row.productId === payload.productId
+        row.sku === payload.sku || (payload.productId && row.productId === payload.productId)
           ? { ...row, quantity: Number(payload.quantity ?? row.quantity) }
           : row,
       ),
     )
+    if (payload.quantity !== undefined && payload.quantity !== null) {
+      setProducts((prev) =>
+        prev.map((item) =>
+          item.sku === payload.sku || (payload.productId && item.id === payload.productId)
+            ? { ...item, stock: Math.max(0, Number(payload.quantity)) }
+            : item,
+        ),
+      )
+    }
   }, [])
 
   const transferStock = useCallback((transfer) => {

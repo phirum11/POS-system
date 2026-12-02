@@ -25,7 +25,13 @@ const Select = ({
   const triggerId = id || generatedId
   const [open, setOpen] = useState(false)
   const [highlightedIndex, setHighlightedIndex] = useState(-1)
-  const [coords, setCoords] = useState({ top: 0, left: 0, width: 0, maxHeight: 240 })
+  const [coords, setCoords] = useState({
+    top: 0,
+    bottom: undefined,
+    left: 0,
+    width: 0,
+    maxHeight: 240,
+  })
 
   const triggerRef = useRef(null)
   const menuRef = useRef(null)
@@ -42,13 +48,13 @@ const Select = ({
     const spaceAbove = rect.top - 12
     const openUpward = spaceBelow < estimatedHeight && spaceAbove > spaceBelow
     const maxHeight = Math.max(120, Math.min(260, openUpward ? spaceAbove : spaceBelow))
-    const top = openUpward
-      ? Math.max(8, rect.top - Math.min(estimatedHeight, maxHeight) - 6)
-      : rect.bottom + 6
+    const minMenuWidth = Math.max(rect.width, 132)
+    const maxLeft = Math.max(8, window.innerWidth - minMenuWidth - 8)
 
     setCoords({
-      top,
-      left: rect.left,
+      top: openUpward ? undefined : rect.bottom + 6,
+      bottom: openUpward ? window.innerHeight - rect.top + 6 : undefined,
+      left: Math.max(8, Math.min(rect.left, maxLeft)),
       width: rect.width,
       maxHeight,
     })
@@ -188,8 +194,11 @@ const Select = ({
               style={{
                 position: 'fixed',
                 top: coords.top,
+                bottom: coords.bottom,
                 left: coords.left,
-                width: coords.width,
+                minWidth: Math.max(coords.width, 132),
+                width: 'max-content',
+                maxWidth: 'calc(100vw - 16px)',
                 maxHeight: coords.maxHeight,
                 zIndex: 80,
               }}
@@ -215,7 +224,7 @@ const Select = ({
                           : 'text-[var(--color-ink)] hover:bg-[var(--color-subtle)]',
                     )}
                   >
-                    <span className="truncate">{opt.label}</span>
+                    <span className="whitespace-nowrap">{opt.label}</span>
                     {isSelected ? <Check className="h-4 w-4 shrink-0" strokeWidth={1.8} /> : null}
                   </button>
                 )

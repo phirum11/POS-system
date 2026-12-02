@@ -1,7 +1,7 @@
 import { PATHS } from '../router/paths'
 
 export const SIDEBAR_NAV_ITEMS = [
-  { id: 'dashboard', labelKey: 'nav.dashboard', compactLabelKey: 'navCompact.dashboard', label: 'ទិដ្ឋភាពទូទៅ', compactLabel: 'ទិដ្ឋភាព', path: PATHS.DASHBOARD, icon: 'dashboard' },
+  { id: 'dashboard', labelKey: 'nav.dashboard', compactLabelKey: 'navCompact.dashboard', label: 'ផ្ទាំងគ្រប់គ្រង', compactLabel: 'ផ្ទាំងគ្រប់គ្រង', path: PATHS.DASHBOARD, icon: 'dashboard' },
   { id: 'register', labelKey: 'nav.register', compactLabelKey: 'navCompact.register', label: 'លក់ទំនិញ', compactLabel: 'លក់', path: PATHS.REGISTER, icon: 'register' },
   { id: 'transactions', labelKey: 'nav.transactions', compactLabelKey: 'navCompact.transactions', label: 'ប្រតិបត្តិការ', compactLabel: 'ប្រតិបត្តិការ', path: PATHS.TRANSACTIONS, icon: 'transactions' },
   { id: 'products', labelKey: 'nav.products', compactLabelKey: 'navCompact.products', label: 'ផលិតផល', compactLabel: 'ផលិតផល', path: PATHS.PRODUCTS, icon: 'products' },

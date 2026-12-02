@@ -13,6 +13,7 @@ import {
 } from '../features/customers'
 import { useApp } from '../store/contexts'
 import { useI18n } from '../i18n'
+import { downloadCsv } from '../utils/exportCsv'
 
 const CustomersPage = () => {
   const { customers, addCustomer, notify } = useApp()
@@ -35,9 +36,10 @@ const CustomersPage = () => {
     })
   }, [customers, tierFilter, query])
 
-  const pageSize = 8
+  const [pageSize, setPageSize] = useState(8)
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
-  const paginated = filtered.slice((page - 1) * pageSize, page * pageSize)
+  const safePage = Math.min(page, totalPages)
+  const paginated = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
 
   const activeMembers = customers.filter((c) => (Number(c.points) || 0) > 0).length
   const totalPoints = customers.reduce((sum, c) => sum + (Number(c.points) || 0), 0)
@@ -149,11 +151,17 @@ const CustomersPage = () => {
       <CustomerTable customers={paginated} onSelect={setSelectedCustomer} />
 
       <Pagination
-        page={page}
+        page={safePage}
         totalPages={totalPages}
         totalItems={filtered.length}
         showingCount={paginated.length}
         onPageChange={setPage}
+        pageSize={pageSize}
+        pageSizeOptions={[8, 16, 32]}
+        onPageSizeChange={(nextSize) => {
+          setPageSize(nextSize)
+          setPage(1)
+        }}
       />
 
       <AddCustomerDialog
@@ -185,6 +193,18 @@ const CustomersPage = () => {
         subtitle={t('customers.exportSubtitle')}
         countLabel={t('customers.exportCount', { count: filtered.length })}
         onConfirm={() => {
+          downloadCsv(
+            'khmer-pos-customers.csv',
+            ['Name', 'Phone', 'Tier', 'Points', 'Total Spent (KHR)', 'Last Visit'],
+            filtered.map((c) => [
+              c.name,
+              c.phone,
+              c.tier,
+              c.points ?? 0,
+              c.totalSpent ?? 0,
+              c.lastVisit || '',
+            ]),
+          )
           setExportOpen(false)
           notify(t('customers.exportedToast'))
         }}

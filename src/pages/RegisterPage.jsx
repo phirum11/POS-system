@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { Clock } from 'lucide-react'
 import Button from '../components/ui/Button'
+import Pagination from '../components/ui/Pagination'
 import ShortcutFooter from '../layouts/components/ShortcutFooter'
 import {
   BarcodeScanDialog,
@@ -43,6 +44,8 @@ const RegisterPage = () => {
 
   const [searchQuery, setSearchQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState('all')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(12)
   const [mobileCartOpen, setMobileCartOpen] = useState(false)
 
   // Dialog states
@@ -71,6 +74,10 @@ const RegisterPage = () => {
       )
     })
   }, [products, activeCategory, debouncedQuery])
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pagedProducts = filteredProducts.slice((safePage - 1) * pageSize, safePage * pageSize)
 
   const handleCheckout = () => {
     if (items.length === 0) return
@@ -113,12 +120,21 @@ const RegisterPage = () => {
           <RegisterToolbar
             searchRef={searchRef}
             searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
+            onSearchChange={(val) => {
+              setSearchQuery(val)
+              setPage(1)
+            }}
             onOpenBarcode={() => setBarcodeOpen(true)}
             onOpenWeight={() => setWeightOpen(true)}
           />
 
-          <CategoryTabs activeCategory={activeCategory} onChange={setActiveCategory} />
+          <CategoryTabs
+            activeCategory={activeCategory}
+            onChange={(cat) => {
+              setActiveCategory(cat)
+              setPage(1)
+            }}
+          />
         </div>
 
         <div className="mt-5 mb-3 flex items-center justify-between">
@@ -130,10 +146,25 @@ const RegisterPage = () => {
 
         <div className="flex-1">
           <ProductGrid
-            products={filteredProducts}
+            products={pagedProducts}
             onAddProduct={(p) => addItem(p)}
             onOpenOptions={(p) => setOptionProduct(p)}
           />
+          {filteredProducts.length > 0 ? (
+            <Pagination
+              page={safePage}
+              totalPages={totalPages}
+              totalItems={filteredProducts.length}
+              showingCount={pagedProducts.length}
+              onPageChange={setPage}
+              pageSize={pageSize}
+              pageSizeOptions={[12, 24, 48]}
+              onPageSizeChange={(nextSize) => {
+                setPageSize(nextSize)
+                setPage(1)
+              }}
+            />
+          ) : null}
         </div>
 
         <ShortcutFooter />

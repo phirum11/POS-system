@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
+import { INITIAL_HELD_ORDERS } from '../data'
 import { CartContext } from './contexts'
 
 export const CartProvider = ({ children }) => {
@@ -9,7 +10,7 @@ export const CartProvider = ({ children }) => {
   const [tableId, setTableId] = useState(null)
   const [discount, setDiscount] = useState({ type: 'amount', value: 0 })
   const [orderNote, setOrderNote] = useState('')
-  const [heldOrders, setHeldOrders] = useState([])
+  const [heldOrders, setHeldOrders] = useState(INITIAL_HELD_ORDERS)
   const [lastReceipt, setLastReceipt] = useState(null)
 
   const addItem = useCallback((product, options = null) => {
@@ -34,6 +35,7 @@ export const CartProvider = ({ children }) => {
           name: product.name,
           sku: product.sku,
           price: Number(product.price) || 0,
+          cost: Number(product.cost) || 0,
           unit: product.unit || '',
           unitKey: product.unitKey || '',
           image: product.image || '',

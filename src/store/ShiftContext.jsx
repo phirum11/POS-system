@@ -1,10 +1,15 @@
 import React, { useCallback, useMemo, useState } from 'react'
+import {
+  INITIAL_ACTIVE_SHIFT,
+  INITIAL_CASH_MOVEMENTS,
+  INITIAL_CLOSED_SHIFTS,
+} from '../data'
 import { ShiftContext } from './contexts'
 
 export const ShiftProvider = ({ children }) => {
-  const [activeShift, setActiveShift] = useState(null)
-  const [closedShifts, setClosedShifts] = useState([])
-  const [cashMovements, setCashMovements] = useState([])
+  const [activeShift, setActiveShift] = useState(INITIAL_ACTIVE_SHIFT)
+  const [closedShifts, setClosedShifts] = useState(INITIAL_CLOSED_SHIFTS)
+  const [cashMovements, setCashMovements] = useState(INITIAL_CASH_MOVEMENTS)
 
   const openShift = useCallback(({ openingCash = 0, cashierName = '', registerName = '' }) => {
     const now = new Date().toISOString()
@@ -50,6 +55,20 @@ export const ShiftProvider = ({ children }) => {
     setCashMovements((prev) => [entry, ...prev])
   }, [])
 
+  const recordCashSale = useCallback((amount) => {
+    const numeric = Math.max(0, Number(amount) || 0)
+    if (numeric <= 0) return
+    setActiveShift((prev) =>
+      prev
+        ? {
+            ...prev,
+            cashSales: (Number(prev.cashSales) || 0) + numeric,
+            cashSalesCount: (Number(prev.cashSalesCount) || 0) + 1,
+          }
+        : prev,
+    )
+  }, [])
+
   const closeShift = useCallback(
     ({ countedCash = 0 }) => {
       if (!activeShift) return null
@@ -91,6 +110,7 @@ export const ShiftProvider = ({ children }) => {
       openShift,
       closeShift,
       addCashMovement,
+      recordCashSale,
     }),
     [
       activeShift,
@@ -101,6 +121,7 @@ export const ShiftProvider = ({ children }) => {
       openShift,
       closeShift,
       addCashMovement,
+      recordCashSale,
     ],
   )
 

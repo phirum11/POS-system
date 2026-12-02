@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Check, UserRoundSearch } from 'lucide-react'
 import Button from '../components/ui/Button'
 import SearchInput from '../components/ui/SearchInput'
+import Pagination from '../components/ui/Pagination'
 import { useApp, useCart } from '../store/contexts'
 import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
@@ -13,6 +14,8 @@ const SelectCustomerPage = () => {
   const { customers } = useApp()
   const { t } = useI18n()
   const [searchCustomer, setSearchCustomer] = useState('')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(8)
   const { customer, setCustomer } = useCart()
   const [picked, setPicked] = useState(customer)
 
@@ -38,8 +41,13 @@ const SelectCustomerPage = () => {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [navigate])
 
+  const totalPages = Math.max(1, Math.ceil(filteredCustomers.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pagedCustomers = filteredCustomers.slice((safePage - 1) * pageSize, safePage * pageSize)
+
   const handleSearchChange = (event) => {
     setSearchCustomer(event.target.value)
+    setPage(1)
   }
 
   const handleConfirm = () => {
@@ -92,7 +100,7 @@ const SelectCustomerPage = () => {
                   : t('register.selectCustomerPage.notFound')}
               </p>
             ) : (
-              filteredCustomers.map((entry) => {
+              pagedCustomers.map((entry) => {
                 const isSelected = picked?.id === entry.id
                 return (
                   <button
@@ -124,6 +132,21 @@ const SelectCustomerPage = () => {
               })
             )}
           </div>
+          {filteredCustomers.length > 0 ? (
+            <Pagination
+              page={safePage}
+              totalPages={totalPages}
+              totalItems={filteredCustomers.length}
+              showingCount={pagedCustomers.length}
+              onPageChange={setPage}
+              pageSize={pageSize}
+              pageSizeOptions={[8, 12, 24]}
+              onPageSizeChange={(nextSize) => {
+                setPageSize(nextSize)
+                setPage(1)
+              }}
+            />
+          ) : null}
         </div>
 
         <footer className="flex shrink-0 gap-2 border-t border-[var(--color-border)] px-4 py-3 sm:px-6">

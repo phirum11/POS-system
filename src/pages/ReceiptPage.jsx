@@ -10,6 +10,44 @@ import { useCurrency } from '../hooks/useCurrency'
 import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
 
+async function copyTextWithFallback(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text)
+    return
+  }
+  const area = document.createElement('textarea')
+  area.value = text
+  area.setAttribute('readonly', '')
+  area.style.position = 'fixed'
+  area.style.opacity = '0'
+  document.body.appendChild(area)
+  area.select()
+  document.execCommand('copy')
+  document.body.removeChild(area)
+}
+
+function buildReceiptShareText(receipt, { formatKHR, formatUSD, paymentLabel, headerText }) {
+  const lines = [headerText]
+  if (receipt?.branchName) lines.push(receipt.branchName)
+  const items = Array.isArray(receipt?.items) ? receipt.items : []
+  if (items.length) {
+    lines.push('---')
+    items.forEach((item) => {
+      const qty = Number(item.qty ?? item.quantity ?? 1)
+      const unitPrice = Number(item.price ?? 0)
+      lines.push(`${qty}x ${item.name} - ${formatKHR(qty * unitPrice)}`)
+    })
+  }
+  const total = Number(receipt?.total) || 0
+  lines.push('---')
+  lines.push(`${formatKHR(total)} (${formatUSD(total)})`)
+  if (paymentLabel) lines.push(paymentLabel)
+  if (typeof window !== 'undefined' && window.location?.href) {
+    lines.push(window.location.href)
+  }
+  return lines.join('\n')
+}
+
 const ReceiptPage = () => {
   const { orderId } = useParams()
   const navigate = useNavigate()
@@ -71,7 +109,9 @@ const ReceiptPage = () => {
         </div>
       </Card>
 
-      <ReceiptView receipt={receipt} />
+      <div className="receipt-print-area">
+        <ReceiptView receipt={receipt} />
+      </div>
 
       <PrintReceiptDialog
         open={printOpen}
@@ -80,15 +120,48 @@ const ReceiptPage = () => {
         onPrint={() => {
           setPrintOpen(false)
           notify(t('receipt.sentToPrinterToast'))
+          setTimeout(() => {
+            window.print()
+          }, 120)
         }}
       />
       <ShareReceiptDialog
         open={shareOpen}
         onClose={() => setShareOpen(false)}
         receiptNumber={receipt?.orderNumber}
-        onShare={() => {
+        onShare={async () => {
           setShareOpen(false)
-          notify(t('receipt.copiedLinkToast'))
+          const headerText = receipt?.orderNumber
+            ? t('receipt.receiptHeader', { number: receipt.orderNumber })
+            : t('receipt.receiptFallback')
+          const shareText = buildReceiptShareText(receipt, {
+            formatKHR,
+            formatUSD,
+            paymentLabel,
+            headerText,
+          })
+
+          try {
+            if (typeof navigator.share === 'function') {
+              await navigator.share({
+                title: headerText,
+                text: shareText,
+                url: window.location.href,
+              })
+              notify(t('receipt.copiedLinkToast'))
+              return
+            }
+            await copyTextWithFallback(shareText)
+            notify(t('receipt.copiedLinkToast'))
+          } catch (error) {
+            if (error?.name === 'AbortError') return
+            try {
+              await copyTextWithFallback(shareText)
+              notify(t('receipt.copiedLinkToast'))
+            } catch {
+              notify(t('receipt.shareFailedToast'), 'error')
+            }
+          }
         }}
       />
     </div>

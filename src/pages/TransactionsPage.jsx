@@ -3,9 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { Clock, Download, ListFilter, Store } from 'lucide-react'
 import Button from '../components/ui/Button'
 import SearchInput from '../components/ui/SearchInput'
+import Select from '../components/ui/Select'
 import Tabs from '../components/ui/Tabs'
 import Pagination from '../components/ui/Pagination'
 import ExportDialog from '../components/shared/ExportDialog'
+import { filterTransactionsByRange } from '../features/reports/reportRanges'
+import { downloadCsv } from '../utils/exportCsv'
 import {
   RefundDialog,
   TransactionDetailDialog,
@@ -19,14 +22,18 @@ import { PATHS } from '../router/paths'
 
 const TransactionsPage = () => {
   const navigate = useNavigate()
-  const { transactions, refundTransaction, notify } = useApp()
+  const { transactions, branches, refundTransaction, notify } = useApp()
   const { resumeHeldOrder } = useCart()
   const { t } = useI18n()
 
   const [query, setQuery] = useState('')
   const [statusTab, setStatusTab] = useState('all')
   const [methodFilter, setMethodFilter] = useState('all')
+  const [dateRange, setDateRange] = useState('all')
+  const [branchFilter, setBranchFilter] = useState('all')
+  const [todayDate] = useState(() => new Date())
   const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(8)
   const [selectedTx, setSelectedTx] = useState(null)
   const [refundTx, setRefundTx] = useState(null)
   const [filterOpen, setFilterOpen] = useState(false)
@@ -39,20 +46,26 @@ const TransactionsPage = () => {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return transactions.filter((tx) => {
+    const base =
+      dateRange === 'all'
+        ? transactions
+        : filterTransactionsByRange(transactions, dateRange, todayDate)
+
+    return base.filter((tx) => {
       if (statusTab !== 'all' && tx.status !== statusTab) return false
       if (methodFilter !== 'all' && tx.paymentMethod !== methodFilter) return false
+      if (branchFilter !== 'all' && tx.branchName !== branchFilter) return false
       if (!q) return true
       return (
         String(tx.orderNumber || tx.id).toLowerCase().includes(q) ||
         tx.customerName?.toLowerCase().includes(q)
       )
     })
-  }, [transactions, statusTab, methodFilter, query])
+  }, [transactions, dateRange, todayDate, statusTab, methodFilter, branchFilter, query])
 
-  const pageSize = 8
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
-  const paginated = filtered.slice((page - 1) * pageSize, page * pageSize)
+  const safePage = Math.min(page, totalPages)
+  const paginated = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
 
   return (
     <div className="space-y-4">
@@ -79,14 +92,38 @@ const TransactionsPage = () => {
           }}
           placeholder={t('transactions.searchPlaceholder')}
         />
-        <Button variant="outline">
-          <Clock className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
-          <span>{t('common.today')}</span>
-        </Button>
-        <Button variant="outline">
-          <Store className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
-          <span>{t('common.allBranches')}</span>
-        </Button>
+        <Select
+          aria-label={t('reportRanges.ariaLabel')}
+          icon={Clock}
+          iconClassName="text-[var(--color-brand)]"
+          value={dateRange}
+          onChange={(e) => {
+            setDateRange(e.target.value)
+            setPage(1)
+          }}
+          options={[
+            { value: 'all', label: t('reportRanges.all') },
+            { value: 'today', label: t('reportRanges.today') },
+            { value: '7d', label: t('reportRanges.7d') },
+            { value: '30d', label: t('reportRanges.30d') },
+          ]}
+          containerClassName="w-auto min-w-[148px]"
+        />
+        <Select
+          aria-label={t('common.allBranches')}
+          icon={Store}
+          iconClassName="text-[var(--color-brand)]"
+          value={branchFilter}
+          onChange={(e) => {
+            setBranchFilter(e.target.value)
+            setPage(1)
+          }}
+          options={[
+            { value: 'all', label: t('common.allBranches') },
+            ...branches.map((b) => ({ value: b.name, label: b.name })),
+          ]}
+          containerClassName="w-auto min-w-[165px]"
+        />
         <Button variant="outline" onClick={() => setFilterOpen(true)}>
           <ListFilter className="h-4 w-4" strokeWidth={1.8} />
           <span>{t('common.filter')}</span>
@@ -105,11 +142,17 @@ const TransactionsPage = () => {
       <TransactionTable transactions={paginated} onSelect={setSelectedTx} />
 
       <Pagination
-        page={page}
+        page={safePage}
         totalPages={totalPages}
         totalItems={filtered.length}
         showingCount={paginated.length}
         onPageChange={setPage}
+        pageSize={pageSize}
+        pageSizeOptions={[8, 16, 32]}
+        onPageSizeChange={(nextSize) => {
+          setPageSize(nextSize)
+          setPage(1)
+        }}
       />
 
       <TransactionDetailDialog
@@ -154,6 +197,20 @@ const TransactionsPage = () => {
         subtitle={t('transactions.exportSubtitle')}
         countLabel={t('transactions.exportCount', { count: filtered.length })}
         onConfirm={() => {
+          downloadCsv(
+            'khmer-pos-transactions.csv',
+            ['Receipt', 'Created At', 'Customer', 'Branch', 'Method', 'Status', 'Total (KHR)', 'Profit (KHR)'],
+            filtered.map((tx) => [
+              tx.orderNumber || tx.id,
+              tx.createdAt || '',
+              tx.customerName || '',
+              tx.branchName || '',
+              tx.paymentMethodLabel || tx.paymentMethod || '',
+              tx.status || '',
+              tx.total ?? 0,
+              tx.profit ?? 0,
+            ]),
+          )
           setExportOpen(false)
           notify(t('transactions.exportedToast'))
         }}

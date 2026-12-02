@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Banknote, Check, Clock, Minus, Package, Plus, RefreshCw, Wallet } from 'lucide-react'
 import Card from '../../../components/ui/Card'
 import Button from '../../../components/ui/Button'
 import Table from '../../../components/ui/Table'
+import Pagination from '../../../components/ui/Pagination'
 import { useCurrency } from '../../../hooks/useCurrency'
 import { useI18n } from '../../../i18n'
 import { formatTime } from '../../../utils/formatDate'
@@ -17,6 +18,11 @@ const ShiftSummary = ({
   onCashOut,
 }) => {
   const { formatKHR } = useCurrency()
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(8)
+  const totalPages = Math.max(1, Math.ceil(cashMovements.length / pageSize))
+  const safePage = Math.min(page, totalPages)
+  const pagedMovements = cashMovements.slice((safePage - 1) * pageSize, safePage * pageSize)
   const { t } = useI18n()
 
   const summarySource = activeShift || lastClosedShift
@@ -155,10 +161,26 @@ const ShiftSummary = ({
 
       <Table
         columns={columns}
-        data={cashMovements}
+        data={pagedMovements}
         emptyTitle={t('shifts.emptyTitle')}
         emptyDescription={t('shifts.emptyDesc')}
       />
+
+      {cashMovements.length > 0 ? (
+        <Pagination
+          page={safePage}
+          totalPages={totalPages}
+          totalItems={cashMovements.length}
+          showingCount={pagedMovements.length}
+          onPageChange={setPage}
+          pageSize={pageSize}
+          pageSizeOptions={[8, 15, 30]}
+          onPageSizeChange={(nextSize) => {
+            setPageSize(nextSize)
+            setPage(1)
+          }}
+        />
+      ) : null}
 
       {activeShift ? (
         <div className="flex items-center gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-white)] px-5 py-4">
