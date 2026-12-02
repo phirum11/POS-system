@@ -3,11 +3,13 @@ import { NavLink } from 'react-router-dom'
 import { ChevronDown, ReceiptText } from 'lucide-react'
 import { SIDEBAR_NAV_ITEMS, TABLET_NAV_IDS } from '../../config/navigation'
 import { useApp } from '../../store/contexts'
+import { useI18n } from '../../i18n'
 import { NavIcon } from '../../components/shared/Icons'
 import { cn } from '../../utils/cn'
 
 const Sidebar = () => {
   const { settings, currentUser, isOnline } = useApp()
+  const { t } = useI18n()
   const storeName = settings?.storeInfo?.name || ' '
   const userName = currentUser?.name || ' '
   const userRole = currentUser?.role || ' '
@@ -24,7 +26,7 @@ const Sidebar = () => {
             <ReceiptText className="h-5 w-5" strokeWidth={2} />
           </div>
           <div className="min-w-0">
-            <p className="text-[17px] font-bold leading-tight text-white truncate">Khmer POS</p>
+            <p className="text-[17px] font-bold leading-tight text-white truncate">{t('common.appName')}</p>
             <p className="text-xs text-[var(--color-dark-text)] truncate">{storeName}</p>
           </div>
         </div>
@@ -47,7 +49,7 @@ const Sidebar = () => {
               {({ isActive }) => (
                 <>
                   <NavIcon name={item.icon} className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} />
-                  <span className="flex-1 truncate">{item.label}</span>
+                  <span className="flex-1 truncate">{t(item.labelKey)}</span>
                   {isActive ? (
                     <span className="h-4 w-[3px] rounded-full bg-[var(--color-dark)]" aria-hidden="true" />
                   ) : null}
@@ -65,7 +67,7 @@ const Sidebar = () => {
                 isOnline ? 'bg-[var(--color-lime)]' : 'bg-[var(--color-amber-bg)]',
               )}
             />
-            <span>{isOnline ? 'បានភ្ជាប់' : 'គ្មានអ៊ីនធឺណិត'}</span>
+            <span>{isOnline ? t('common.online') : t('common.offline')}</span>
           </div>
 
           <div className="flex items-center gap-2.5 rounded-[14px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-3 py-2.5">
@@ -99,7 +101,7 @@ const Sidebar = () => {
               }
             >
               <NavIcon name={item.icon} className="h-[18px] w-[18px]" strokeWidth={1.8} />
-              <span className="truncate max-w-full">{item.compactLabel}</span>
+              <span className="truncate max-w-full">{t(item.compactLabelKey)}</span>
             </NavLink>
           ))}
         </nav>

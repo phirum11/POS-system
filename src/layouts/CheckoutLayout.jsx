@@ -1,8 +1,8 @@
 import React from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { useApp } from '../store/contexts'
-import { useCart } from '../store/contexts'
+import { useApp, useCart } from '../store/contexts'
+import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
 import Toast from '../components/ui/Toast'
 
@@ -11,12 +11,13 @@ const CheckoutLayout = () => {
   const location = useLocation()
   const { branch } = useApp()
   const { orderNumber, lastReceipt } = useCart()
+  const { t } = useI18n()
 
   const isReceipt = location.pathname.includes('/receipt')
-  const title = isReceipt ? 'ការទូទាត់ជោគជ័យ' : 'ទូទាត់ប្រាក់'
+  const title = isReceipt ? t('checkout.layoutTitleReceipt') : t('checkout.layoutTitleCheckout')
   const activeNumber = (isReceipt ? lastReceipt?.orderNumber : orderNumber) || ''
   const branchName = branch?.name || ''
-  const metaLabel = [activeNumber ? `វិក្កយបត្រ #${activeNumber}` : '', branchName]
+  const metaLabel = [activeNumber ? t('common.receiptWithNumber', { number: activeNumber }) : '', branchName]
     .filter(Boolean)
     .join(' · ')
 
@@ -27,7 +28,7 @@ const CheckoutLayout = () => {
           <button
             type="button"
             onClick={() => navigate(isReceipt ? PATHS.REGISTER : -1)}
-            aria-label="ត្រឡប់ក្រោយ"
+            aria-label={t('common.back')}
             className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />

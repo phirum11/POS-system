@@ -10,13 +10,14 @@ import {
   PaymentUnconfirmedDialog,
   SplitPaymentPanel,
 } from '../features/checkout'
-import { useApp } from '../store/contexts'
-import { useCart } from '../store/contexts'
+import { useApp, useCart } from '../store/contexts'
+import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
 
 const CheckoutPage = () => {
   const navigate = useNavigate()
   const { addTransaction, currentUser, registerLabel } = useApp()
+  const { t } = useI18n()
   const {
     items,
     orderNumber,
@@ -40,7 +41,7 @@ const CheckoutPage = () => {
       subtotal,
       discountAmount,
       total,
-      customerName: customer?.name || 'ភ្ញៀវទូទៅ',
+      customerName: customer?.name || t('common.walkInCustomer'),
       paymentMethod: paymentInfo.method,
       paymentMethodLabel: paymentInfo.label,
       paidKHR: paymentInfo.paidKHR ?? total,
@@ -62,8 +63,8 @@ const CheckoutPage = () => {
       <Card className="lg:col-span-8 p-6">
         <div className="pb-5 border-b border-[var(--color-border)] space-y-4">
           <div>
-            <h2 className="text-2xl font-bold text-[var(--color-ink)]">ជ្រើសរើសវិធីបង់ប្រាក់</h2>
-            <p className="mt-1 text-sm text-[var(--color-muted)]">ទទួលប្រាក់ជារៀល ឬដុល្លារ</p>
+            <h2 className="text-2xl font-bold text-[var(--color-ink)]">{t('checkout.chooseMethodTitle')}</h2>
+            <p className="mt-1 text-sm text-[var(--color-muted)]">{t('checkout.chooseMethodSubtitle')}</p>
           </div>
           <PaymentMethodTabs activeMethod={method} onChange={setMethod} />
         </div>

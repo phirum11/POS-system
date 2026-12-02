@@ -3,9 +3,11 @@ import { Check, QrCode, TriangleAlert } from 'lucide-react'
 import Button from '../../../components/ui/Button'
 import Badge from '../../../components/ui/Badge'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const KhqrPaymentPanel = ({ total = 0, qrValue = '', onConfirm, onReportUnconfirmed }) => {
   const { formatKHR, formatUSD } = useCurrency()
+  const { t } = useI18n()
 
   return (
     <div className="flex flex-col justify-between gap-8 pt-6">
@@ -24,12 +26,12 @@ const KhqrPaymentPanel = ({ total = 0, qrValue = '', onConfirm, onReportUnconfir
         </div>
 
         <div className="space-y-2 text-center sm:text-left">
-          <h3 className="text-xl font-bold text-[var(--color-ink)]">ស្កេនដើម្បីបង់ប្រាក់</h3>
-          <p className="text-sm text-[var(--color-muted)]">បើកកម្មវិធីធនាគាររួចស្កេន KHQR</p>
+          <h3 className="text-xl font-bold text-[var(--color-ink)]">{t('checkout.khqrTitle')}</h3>
+          <p className="text-sm text-[var(--color-muted)]">{t('checkout.khqrDesc')}</p>
           <p className="pt-2 text-3xl font-bold text-[var(--color-brand)]">{formatKHR(total)}</p>
           <p className="text-sm text-[var(--color-muted)]">{formatUSD(total)}</p>
           <div className="pt-1">
-            <Badge tone="amber">កំពុងរង់ចាំការទូទាត់</Badge>
+            <Badge tone="amber">{t('checkout.khqrPending')}</Badge>
           </div>
         </div>
       </div>
@@ -43,12 +45,12 @@ const KhqrPaymentPanel = ({ total = 0, qrValue = '', onConfirm, onReportUnconfir
           className="flex-1"
         >
           <Check className="h-4 w-4" strokeWidth={2} />
-          <span>បញ្ជាក់ការទូទាត់</span>
+          <span>{t('checkout.confirmPayment')}</span>
         </Button>
 
         <Button variant="outline" size="lg" onClick={onReportUnconfirmed}>
           <TriangleAlert className="h-4 w-4" strokeWidth={1.8} />
-          <span>មិនអាចទូទាត់</span>
+          <span>{t('checkout.paymentFailedBtn')}</span>
         </Button>
       </div>
     </div>

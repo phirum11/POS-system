@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { Package, Plus } from 'lucide-react'
 import ProductCard from './ProductCard'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 import { PATHS } from '../../../router/paths'
 
 const ProductGrid = ({ products = [], onAddProduct, onOpenOptions }) => {
   const navigate = useNavigate()
+  const { t } = useI18n()
 
   if (products.length === 0) {
     return (
@@ -14,13 +16,11 @@ const ProductGrid = ({ products = [], onAddProduct, onOpenOptions }) => {
         <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--color-mint)] text-[var(--color-brand)]">
           <Package className="h-6 w-6" strokeWidth={1.8} />
         </span>
-        <h4 className="mt-3 text-base font-bold text-[var(--color-ink)]">មិនទាន់មានទំនិញ</h4>
-        <p className="mt-1 text-xs text-[var(--color-muted)]">
-          សូមបន្ថែមផលិតផល ឬភ្ជាប់ទិន្នន័យពី backend ដើម្បីចាប់ផ្តើមលក់
-        </p>
+        <h4 className="mt-3 text-base font-bold text-[var(--color-ink)]">{t('register.emptyTitle')}</h4>
+        <p className="mt-1 text-xs text-[var(--color-muted)]">{t('register.emptyDesc')}</p>
         <Button variant="primary" size="sm" onClick={() => navigate(PATHS.PRODUCTS)} className="mt-4">
           <Plus className="h-4 w-4" />
-          <span>ទៅគ្រប់គ្រងផលិតផល</span>
+          <span>{t('register.goToProducts')}</span>
         </Button>
       </div>
     )

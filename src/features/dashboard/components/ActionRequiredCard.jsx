@@ -2,43 +2,46 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronRight, Clock, TriangleAlert, Wallet } from 'lucide-react'
 import Card from '../../../components/ui/Card'
+import { useI18n } from '../../../i18n'
 import { PATHS } from '../../../router/paths'
 
 const ActionRequiredCard = ({ lowStockCount = 0, heldOrdersCount = 0, activeShift = null }) => {
   const navigate = useNavigate()
-  
+  const { t } = useI18n()
+
   const rows = [
     {
       id: 'low-stock',
       icon: TriangleAlert,
       iconBg: 'bg-[var(--color-amber-bg)] text-[var(--color-amber)]',
-      title: 'ទំនិញជិតអស់ពីស្តុក',
-      subtitle: `${lowStockCount} មុខទំនិញត្រូវបំពេញក្នុងស្តុក`,
+      title: t('dashboard.lowStockTitle'),
+      subtitle: t('dashboard.lowStockSub', { count: lowStockCount }),
       to: PATHS.INVENTORY,
     },
     {
       id: 'held-orders',
       icon: Clock,
       iconBg: 'bg-[var(--color-blue-bg)] text-[var(--color-blue)]',
-      title: 'វិក្កយបត្ររង់ចាំ',
-      subtitle: `${heldOrdersCount} វិក្កយបត្រអាចបន្តលក់`,
+      title: t('dashboard.heldOrdersTitle'),
+      subtitle: t('dashboard.heldOrdersSub', { count: heldOrdersCount }),
       to: PATHS.TRANSACTIONS,
     },
     {
       id: 'shift-status',
       icon: Wallet,
       iconBg: 'bg-[var(--color-mint)] text-[var(--color-brand)]',
-      title: activeShift ? 'វេនការងារកំពុងបើក' : 'វេនការងារមិនទាន់បើក',
+      title: activeShift ? t('dashboard.shiftOpenTitle') : t('dashboard.shiftClosedTitle'),
       subtitle: activeShift
-        ? [activeShift.cashierName, activeShift.registerName].filter(Boolean).join(' · ') || 'វេនកំពុងបើក'
-        : 'ចុចដើម្បីបើកវេនថ្មី',
+        ? [activeShift.cashierName, activeShift.registerName].filter(Boolean).join(' · ') ||
+          t('common.shiftOpen')
+        : t('dashboard.shiftClosedSub'),
       to: PATHS.SHIFTS,
     },
   ]
 
   return (
     <Card className="p-5 h-[322px]">
-      <h3 className="text-lg font-semibold text-[var(--color-ink)]">ត្រូវដោះស្រាយ</h3>
+      <h3 className="text-lg font-semibold text-[var(--color-ink)]">{t('dashboard.actionRequired')}</h3>
       <div className="mt-4 space-y-3">
         {rows.map((row) => {
           const Icon = row.icon

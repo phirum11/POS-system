@@ -3,26 +3,28 @@ import { Check, Clock } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Button from '../../../components/ui/Button'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const ResumeHeldOrderDialog = ({ open, onClose, heldOrders = [], onResume }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
 
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      title="បន្តវិក្កយបត្ររង់ចាំ"
-      subtitle="ជ្រើសវិក្កយបត្រដែលបានរក្សាទុកដើម្បីបន្តលក់"
+      title={t('transactions.heldDialog.title')}
+      subtitle={t('transactions.heldDialog.subtitle')}
       footer={
         <Button variant="outline" onClick={onClose} className="w-full">
-          បិទ
+          {t('common.close')}
         </Button>
       }
     >
       {heldOrders.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center">
           <Clock className="h-6 w-6 text-[var(--color-muted)]" />
-          <p className="mt-2 text-sm text-[var(--color-muted)]">មិនមានវិក្កយបត្ររង់ចាំទេ</p>
+          <p className="mt-2 text-sm text-[var(--color-muted)]">{t('transactions.heldDialog.empty')}</p>
         </div>
       ) : (
         <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -33,15 +35,15 @@ const ResumeHeldOrderDialog = ({ open, onClose, heldOrders = [], onResume }) => 
             >
               <div>
                 <p className="text-sm font-semibold text-[var(--color-ink)]">
-                  វិក្កយបត្រ #{order.orderNumber || order.id}
+                  {t('common.receiptWithNumber', { number: order.orderNumber || order.id })}
                 </p>
                 <p className="text-xs text-[var(--color-muted)]">
-                  {order.items?.length || 0} មុខ · {formatKHR(order.total)}
+                  {t('common.itemsCount', { count: order.items?.length || 0 })} · {formatKHR(order.total)}
                 </p>
               </div>
               <Button variant="primary" size="sm" onClick={() => onResume?.(order.id)}>
                 <Check className="h-4 w-4" />
-                <span>បន្ត</span>
+                <span>{t('common.resume')}</span>
               </Button>
             </div>
           ))}

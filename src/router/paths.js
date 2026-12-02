@@ -2,6 +2,7 @@ export const PATHS = {
   LOGIN: '/login',
   DASHBOARD: '/',
   REGISTER: '/register',
+  SELECT_CUSTOMER: '/register/select-customer',
   CHECKOUT: '/checkout',
   RECEIPT: '/checkout/receipt/:orderId',
   RECEIPT_BASE: '/checkout/receipt',

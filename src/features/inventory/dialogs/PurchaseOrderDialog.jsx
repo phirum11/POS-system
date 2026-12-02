@@ -3,8 +3,10 @@ import { Check, Package, Plus, Users } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 
 const PurchaseOrderDialog = ({ open, onClose, onConfirm }) => {
+  const { t } = useI18n()
   const [supplier, setSupplier] = useState('')
   const [product, setProduct] = useState('')
   const [quantity, setQuantity] = useState('')
@@ -28,37 +30,37 @@ const PurchaseOrderDialog = ({ open, onClose, onConfirm }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="បញ្ជាទិញពីអ្នកផ្គត់ផ្គង់"
-      subtitle="បង្កើតសំណើបញ្ជាទិញទំនិញបំពេញស្តុក"
+      title={t('inventory.poDialog.title')}
+      subtitle={t('inventory.poDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="po-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>បង្កើតការបញ្ជាទិញ</span>
+            <span>{t('inventory.poDialog.confirm')}</span>
           </Button>
         </>
       }
     >
       <form id="po-form" onSubmit={handleSubmit} className="space-y-3">
         <Input
-          label="អ្នកផ្គត់ផ្គង់"
+          label={t('inventory.poDialog.supplierLabel')}
           icon={Users}
           value={supplier}
           onChange={(e) => setSupplier(e.target.value)}
-          placeholder="ជ្រើសឬវាយឈ្មោះអ្នកផ្គត់ផ្គង់"
+          placeholder={t('inventory.poDialog.supplierPlaceholder')}
         />
         <Input
-          label="ផលិតផល"
+          label={t('inventory.poDialog.productLabel')}
           icon={Package}
           value={product}
           onChange={(e) => setProduct(e.target.value)}
-          placeholder="ឈ្មោះផលិតផល"
+          placeholder={t('inventory.poDialog.productPlaceholder')}
         />
         <Input
-          label="ចំនួនបញ្ជាទិញ"
+          label={t('inventory.poDialog.quantityLabel')}
           icon={Plus}
           type="number"
           min="1"

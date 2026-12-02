@@ -1,15 +1,16 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Bell, ChevronDown, ReceiptText, Store } from 'lucide-react'
-import { useApp } from '../../store/contexts'
-import { useShift } from '../../store/contexts'
+import { useApp, useShift } from '../../store/contexts'
+import { useI18n } from '../../i18n'
 import { PATHS } from '../../router/paths'
 import Badge from '../../components/ui/Badge'
 
 const Topbar = ({ onOpenNotifications }) => {
   const navigate = useNavigate()
-  const { branch, settings, registerLabel, notifications, language, toggleLanguage } = useApp()
+  const { branch, settings, registerLabel, notifications } = useApp()
   const { activeShift } = useShift()
+  const { language, toggleLanguage, t } = useI18n()
 
   const branchName = branch?.name || settings?.storeInfo?.branchSummary || ''
   const registerName = registerLabel || settings?.hardwareReceipt?.cashDrawer || ''
@@ -32,16 +33,16 @@ const Topbar = ({ onOpenNotifications }) => {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <button type="button" onClick={() => navigate(PATHS.SHIFTS)} className="cursor-pointer">
+          <button type="button" onClick={() => navigate(PATHS.SHIFTS)} className="cursor-pointer h-[30px]">
             <Badge tone={activeShift ? 'mint' : 'neutral'}>
-              {activeShift ? 'វេនកំពុងបើក' : 'មិនទាន់បើកវេន'}
+              {activeShift ? t('common.shiftOpen') : t('common.shiftClosedYet')}
             </Badge>
           </button>
 
           <button
             type="button"
             onClick={onOpenNotifications}
-            aria-label="ការជូនដំណឹង"
+            aria-label={t('common.notifications')}
             className="relative flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
           >
             <Bell className="h-4 w-4" strokeWidth={1.8} />
@@ -53,6 +54,7 @@ const Topbar = ({ onOpenNotifications }) => {
           <button
             type="button"
             onClick={toggleLanguage}
+            aria-label={t('common.switchLanguage')}
             className="flex h-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
           >
             {language === 'km' ? 'ខ្មែរ' : 'EN'}
@@ -67,24 +69,35 @@ const Topbar = ({ onOpenNotifications }) => {
             <ReceiptText className="h-4 w-4" strokeWidth={2} />
           </div>
           <div className="min-w-0">
-            <p className="text-base font-bold leading-tight truncate">Khmer POS</p>
+            <p className="text-base font-bold leading-tight truncate">{t('common.appName')}</p>
             <p className="text-[11px] text-[var(--color-dark-text)] truncate">
               {[branchName, registerName].filter(Boolean).join(' · ')}
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenNotifications}
-          aria-label="ការជូនដំណឹង"
-          className="relative flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--color-brand)] text-white cursor-pointer"
-        >
-          <Bell className="h-4 w-4" strokeWidth={1.8} />
-          {notifications.length > 0 ? (
-            <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--color-lime)]" />
-          ) : null}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            aria-label={t('common.switchLanguage')}
+            className="flex h-9 items-center justify-center rounded-[10px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-2.5 text-xs font-medium text-white cursor-pointer"
+          >
+            {language === 'km' ? 'ខ្មែរ' : 'EN'}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenNotifications}
+            aria-label={t('common.notifications')}
+            className="relative flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--color-brand)] text-white cursor-pointer"
+          >
+            <Bell className="h-4 w-4" strokeWidth={1.8} />
+            {notifications.length > 0 ? (
+              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--color-lime)]" />
+            ) : null}
+          </button>
+        </div>
       </header>
     </>
   )

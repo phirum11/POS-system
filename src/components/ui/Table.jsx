@@ -1,15 +1,20 @@
 import React from 'react'
+import { useI18n } from '../../i18n'
 import { cn } from '../../utils/cn'
 
 const Table = ({
   columns = [],
   data = [],
   onRowClick,
-  emptyTitle = 'មិនទាន់មានទិន្នន័យ',
-  emptyDescription = 'ទិន្នន័យនឹងបង្ហាញនៅទីនេះបន្ទាប់ពីភ្ជាប់ប្រព័ន្ធទិន្នន័យ',
+  emptyTitle,
+  emptyDescription,
   emptyAction,
   className,
 }) => {
+  const { t } = useI18n()
+  const resolvedEmptyTitle = emptyTitle ?? t('common.noDataTitle')
+  const resolvedEmptyDescription = emptyDescription ?? t('common.noDataDescription')
+
   return (
     <div
       className={cn(
@@ -32,8 +37,8 @@ const Table = ({
             {data.length === 0 ? (
               <tr>
                 <td colSpan={Math.max(1, columns.length)} className="px-6 py-12 text-center">
-                  <p className="text-[15px] font-medium text-[var(--color-ink)]">{emptyTitle}</p>
-                  <p className="mt-1 text-xs text-[var(--color-muted)]">{emptyDescription}</p>
+                  <p className="text-[15px] font-medium text-[var(--color-ink)]">{resolvedEmptyTitle}</p>
+                  <p className="mt-1 text-xs text-[var(--color-muted)]">{resolvedEmptyDescription}</p>
                   {emptyAction ? <div className="mt-4 flex justify-center">{emptyAction}</div> : null}
                 </td>
               </tr>

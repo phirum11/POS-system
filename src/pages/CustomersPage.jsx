@@ -12,9 +12,11 @@ import {
   MembershipTiersDialog,
 } from '../features/customers'
 import { useApp } from '../store/contexts'
+import { useI18n } from '../i18n'
 
 const CustomersPage = () => {
   const { customers, addCustomer, notify } = useApp()
+  const { t } = useI18n()
 
   const [query, setQuery] = useState('')
   const [tierFilter, setTierFilter] = useState('all')
@@ -43,25 +45,25 @@ const CustomersPage = () => {
   const kpis = [
     {
       key: 'total',
-      label: 'អតិថិជនសរុប',
+      label: t('customers.kpiTotal'),
       value: String(customers.length),
-      sub: 'បញ្ជីអតិថិជន',
+      sub: t('customers.kpiTotalSub'),
       icon: Users,
       dark: true,
     },
     {
       key: 'active',
-      label: 'សមាជិកសកម្ម',
+      label: t('customers.kpiActive'),
       value: String(activeMembers),
-      sub: `ពិន្ទុសរុប ${totalPoints}`,
+      sub: t('customers.kpiActiveSub', { count: totalPoints }),
       icon: Star,
       dark: false,
     },
     {
       key: 'returning',
-      label: 'អតិថិជនត្រឡប់មកវិញ',
+      label: t('customers.kpiReturning'),
       value: '0%',
-      sub: 'ក្នុង ៣០ ថ្ងៃចុងក្រោយ',
+      sub: t('customers.kpiReturningSub'),
       icon: RefreshCw,
       dark: false,
     },
@@ -71,15 +73,15 @@ const CustomersPage = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">អតិថិជន</h1>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">
-            រក្សាទុកទំនាក់ទំនង ប្រវត្តិទិញ និងពិន្ទុសមាជិក
-          </p>
+          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
+            {t('customers.title')}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">{t('customers.subtitle')}</p>
         </div>
 
         <Button variant="primary" onClick={() => setAddOpen(true)}>
           <Plus className="h-4 w-4" strokeWidth={2} />
-          <span>បន្ថែមអតិថិជន</span>
+          <span>{t('customers.addCustomer')}</span>
         </Button>
       </div>
 
@@ -132,15 +134,15 @@ const CustomersPage = () => {
             setQuery(e.target.value)
             setPage(1)
           }}
-          placeholder="ស្វែងរកតាមឈ្មោះ ឬលេខទូរស័ព្ទ"
+          placeholder={t('customers.searchPlaceholder')}
         />
         <Button variant="outline" onClick={() => setTiersOpen(true)}>
           <ListFilter className="h-4 w-4" strokeWidth={1.8} />
-          <span>កម្រិតសមាជិក</span>
+          <span>{t('customers.tiersBtn')}</span>
         </Button>
         <Button variant="outline" onClick={() => setExportOpen(true)}>
           <Download className="h-4 w-4" strokeWidth={1.8} />
-          <span>នាំចេញ</span>
+          <span>{t('common.export')}</span>
         </Button>
       </div>
 
@@ -159,7 +161,7 @@ const CustomersPage = () => {
         onClose={() => setAddOpen(false)}
         onAdd={(customer) => {
           addCustomer(customer)
-          notify('បានបន្ថែមអតិថិជនថ្មី')
+          notify(t('customers.addedToast'))
         }}
       />
       <CustomerDetailDialog
@@ -179,12 +181,12 @@ const CustomersPage = () => {
       <ExportDialog
         open={exportOpen}
         onClose={() => setExportOpen(false)}
-        title="នាំចេញបញ្ជីអតិថិជន"
-        subtitle="ទាញយកបញ្ជីអតិថិជនជាឯកសារ CSV"
-        countLabel={`អតិថិជនសរុប ${filtered.length}`}
+        title={t('customers.exportTitle')}
+        subtitle={t('customers.exportSubtitle')}
+        countLabel={t('customers.exportCount', { count: filtered.length })}
         onConfirm={() => {
           setExportOpen(false)
-          notify('បាននាំចេញបញ្ជីអតិថិជនរួចរាល់')
+          notify(t('customers.exportedToast'))
         }}
       />
     </div>

@@ -1,15 +1,18 @@
 import React from 'react'
 import ConfirmDialog from '../../../components/shared/ConfirmDialog'
+import { useI18n } from '../../../i18n'
 
 const PaymentUnconfirmedDialog = ({ open, onClose, onRetryMethod }) => {
+  const { t } = useI18n()
+
   return (
     <ConfirmDialog
       open={open}
       onClose={onClose}
       onConfirm={onRetryMethod}
-      title="ការទូទាត់មិនទាន់បានបញ្ជាក់"
-      description="ពិនិត្យការទូទាត់នៅធនាគារ មុនពេលសាកល្បងម្តងទៀត។"
-      confirmLabel="ជ្រើសវិធីបង់ប្រាក់"
+      title={t('checkout.unconfirmedTitle')}
+      description={t('checkout.unconfirmedDesc')}
+      confirmLabel={t('checkout.unconfirmedBtn')}
     />
   )
 }

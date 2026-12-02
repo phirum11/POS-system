@@ -3,39 +3,41 @@ import { Check, Clock, RefreshCw } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 
 const SyncStatusDialog = ({ open, onClose, sync }) => {
+  const { t } = useI18n()
   const isConnected = sync?.status === 'connected'
 
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      title="ការធ្វើសមកាលកម្ម"
-      subtitle="ការលក់ជាសាច់ប្រាក់បន្តបានពេលគ្មានអ៊ីនធឺណិត"
+      title={t('settings.sync.title')}
+      subtitle={t('settings.sync.dialogSubtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button variant="primary" onClick={onClose} className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>បិទ</span>
+            <span>{t('common.close')}</span>
           </Button>
         </>
       }
     >
       <Input
-        label="ស្ថានភាព"
+        label={t('settings.sync.statusLabel')}
         icon={RefreshCw}
         readOnly
-        value={isConnected ? 'បានភ្ជាប់ · ទិន្នន័យទាន់សម័យ' : 'ក្រៅបណ្តាញ'}
+        value={isConnected ? t('settings.sync.statusConnected') : t('settings.sync.statusOffline')}
       />
       <Input
-        label="ប្រតិបត្តិការរង់ចាំ"
+        label={t('settings.sync.pendingLabel')}
         icon={Clock}
         readOnly
-        value={`${sync?.pendingCount ?? 0} ប្រតិបត្តិការ`}
+        value={t('settings.sync.pendingValue', { count: sync?.pendingCount ?? 0 })}
       />
     </Dialog>
   )

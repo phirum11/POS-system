@@ -4,15 +4,17 @@ import Dialog from '../../../components/ui/Dialog'
 import Tabs from '../../../components/ui/Tabs'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
-
-const DISCOUNT_MODES = [
-  { id: 'amount', label: 'ចំនួនប្រាក់' },
-  { id: 'percent', label: 'ភាគរយ' },
-]
+import { useI18n } from '../../../i18n'
 
 const DiscountDialog = ({ open, onClose, initialDiscount, onSave }) => {
+  const { t } = useI18n()
   const [mode, setMode] = useState(initialDiscount?.type || 'amount')
   const [value, setValue] = useState(initialDiscount?.value ? String(initialDiscount.value) : '')
+
+  const discountModes = [
+    { id: 'amount', label: t('register.discountDialog.modeAmount') },
+    { id: 'percent', label: t('register.discountDialog.modePercent') },
+  ]
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -24,24 +26,28 @@ const DiscountDialog = ({ open, onClose, initialDiscount, onSave }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="បញ្ចុះតម្លៃ"
-      subtitle="ជ្រើសតាមចំនួនប្រាក់ ឬភាគរយ"
+      title={t('register.discountDialog.title')}
+      subtitle={t('register.discountDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="discount-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>រក្សាទុក</span>
+            <span>{t('common.save')}</span>
           </Button>
         </>
       }
     >
       <form id="discount-form" onSubmit={handleSubmit} className="space-y-4">
-        <Tabs items={DISCOUNT_MODES} activeKey={mode} onChange={setMode} variant="soft" />
+        <Tabs items={discountModes} activeKey={mode} onChange={setMode} variant="soft" />
         <Input
-          label={mode === 'percent' ? 'ភាគរយបញ្ចុះតម្លៃ (%)' : 'ចំនួនបញ្ចុះតម្លៃ (៛)'}
+          label={
+            mode === 'percent'
+              ? t('register.discountDialog.labelPercent')
+              : t('register.discountDialog.labelAmount')
+          }
           icon={Tag}
           type="number"
           min="0"

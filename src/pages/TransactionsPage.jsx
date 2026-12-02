@@ -13,14 +13,15 @@ import {
   TransactionTable,
 } from '../features/transactions'
 import { TRANSACTION_STATUS_TABS } from '../config/constants'
-import { useApp } from '../store/contexts'
-import { useCart } from '../store/contexts'
+import { useApp, useCart } from '../store/contexts'
+import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
 
 const TransactionsPage = () => {
   const navigate = useNavigate()
   const { transactions, refundTransaction, notify } = useApp()
   const { resumeHeldOrder } = useCart()
+  const { t } = useI18n()
 
   const [query, setQuery] = useState('')
   const [statusTab, setStatusTab] = useState('all')
@@ -30,6 +31,11 @@ const TransactionsPage = () => {
   const [refundTx, setRefundTx] = useState(null)
   const [filterOpen, setFilterOpen] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
+
+  const statusTabs = useMemo(
+    () => TRANSACTION_STATUS_TABS.map((item) => ({ ...item, label: t(item.labelKey) })),
+    [t],
+  )
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -52,15 +58,15 @@ const TransactionsPage = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">ប្រតិបត្តិការ</h1>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">
-            តាមដានការលក់ បើកវិក្កយបត្ររង់ចាំ និងសងប្រាក់
-          </p>
+          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
+            {t('transactions.title')}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">{t('transactions.subtitle')}</p>
         </div>
 
         <Button variant="primary" onClick={() => setExportOpen(true)}>
           <Download className="h-4 w-4" strokeWidth={1.8} />
-          <span>នាំចេញ</span>
+          <span>{t('common.export')}</span>
         </Button>
       </div>
 
@@ -71,24 +77,24 @@ const TransactionsPage = () => {
             setQuery(e.target.value)
             setPage(1)
           }}
-          placeholder="ស្វែងរកលេខវិក្កយបត្រ ឬអតិថិជន"
+          placeholder={t('transactions.searchPlaceholder')}
         />
         <Button variant="outline">
           <Clock className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
-          <span>ថ្ងៃនេះ</span>
+          <span>{t('common.today')}</span>
         </Button>
         <Button variant="outline">
           <Store className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
-          <span>សាខាទាំងអស់</span>
+          <span>{t('common.allBranches')}</span>
         </Button>
         <Button variant="outline" onClick={() => setFilterOpen(true)}>
           <ListFilter className="h-4 w-4" strokeWidth={1.8} />
-          <span>តម្រង</span>
+          <span>{t('common.filter')}</span>
         </Button>
       </div>
 
       <Tabs
-        items={TRANSACTION_STATUS_TABS}
+        items={statusTabs}
         activeKey={statusTab}
         onChange={(next) => {
           setStatusTab(next)
@@ -127,7 +133,7 @@ const TransactionsPage = () => {
         transaction={refundTx}
         onConfirmRefund={(id, meta) => {
           refundTransaction(id, meta)
-          notify('បានសងប្រាក់វិក្កយបត្ររួចរាល់')
+          notify(t('transactions.refundedToast'))
         }}
       />
 
@@ -144,12 +150,12 @@ const TransactionsPage = () => {
       <ExportDialog
         open={exportOpen}
         onClose={() => setExportOpen(false)}
-        title="នាំចេញប្រតិបត្តិការ"
-        subtitle="ទាញយកបញ្ជីប្រតិបត្តិការជាឯកសារ CSV"
-        countLabel={`ប្រតិបត្តិការសរុប ${filtered.length}`}
+        title={t('transactions.exportTitle')}
+        subtitle={t('transactions.exportSubtitle')}
+        countLabel={t('transactions.exportCount', { count: filtered.length })}
         onConfirm={() => {
           setExportOpen(false)
-          notify('បាននាំចេញប្រតិបត្តិការរួចរាល់')
+          notify(t('transactions.exportedToast'))
         }}
       />
     </div>

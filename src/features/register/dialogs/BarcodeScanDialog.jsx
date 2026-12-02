@@ -4,8 +4,10 @@ import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
 import Badge from '../../../components/ui/Badge'
 import { BarcodeScanIcon } from '../../../components/shared/Icons'
+import { useI18n } from '../../../i18n'
 
 const BarcodeScanDialog = ({ open, onClose, products = [], onAddProduct }) => {
+  const { t } = useI18n()
   const [barcode, setBarcode] = useState('')
 
   const matched = useMemo(() => {
@@ -28,12 +30,12 @@ const BarcodeScanDialog = ({ open, onClose, products = [], onAddProduct }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="ស្កេនបាកូដ"
-      subtitle="ស្កេន ឬបញ្ចូលលេខបាកូដដោយដៃ"
+      title={t('register.barcodeDialog.title')}
+      subtitle={t('register.barcodeDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button
             type="submit"
@@ -43,18 +45,18 @@ const BarcodeScanDialog = ({ open, onClose, products = [], onAddProduct }) => {
             className="flex-1"
           >
             <BarcodeScanIcon className="h-4 w-4" strokeWidth={1.8} />
-            <span>បន្ថែមទំនិញ</span>
+            <span>{t('register.barcodeDialog.addItem')}</span>
           </Button>
         </>
       }
     >
       <form id="barcode-scan-form" onSubmit={handleSubmit} className="space-y-3">
         <Input
-          label="បាកូដ"
+          label={t('register.barcodeDialog.fieldLabel')}
           icon={BarcodeScanIcon}
           value={barcode}
           onChange={(e) => setBarcode(e.target.value)}
-          placeholder="បញ្ចូលលេខបាកូដ ឬ SKU"
+          placeholder={t('register.barcodeDialog.placeholder')}
           autoFocus
         />
 
@@ -63,7 +65,7 @@ const BarcodeScanDialog = ({ open, onClose, products = [], onAddProduct }) => {
             {matched.name} · {matched.sku || matched.barcode}
           </Badge>
         ) : barcode.trim() ? (
-          <Badge tone="neutral">រកមិនឃើញទំនិញត្រូវនឹងបាកូដនេះ</Badge>
+          <Badge tone="neutral">{t('register.barcodeDialog.notFound')}</Badge>
         ) : null}
       </form>
     </Dialog>

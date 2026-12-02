@@ -2,10 +2,13 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import Card from '../../../components/ui/Card'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 import { PATHS } from '../../../router/paths'
 
-const DailySalesChart = ({ points = [], subtitle = 'ការលក់សុទ្ធតាមថ្ងៃ' }) => {
+const DailySalesChart = ({ points = [], subtitle }) => {
   const navigate = useNavigate()
+  const { t } = useI18n()
+  const resolvedSubtitle = subtitle ?? t('dashboard.dailySalesSubtitle')
 
   const width = 640
   const height = 220
@@ -36,20 +39,18 @@ const DailySalesChart = ({ points = [], subtitle = 'ការលក់សុទ�
     <Card className="p-5 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[var(--color-ink)]">ការលក់តាមថ្ងៃ</h3>
-          <p className="mt-0.5 text-xs text-[var(--color-muted)]">{subtitle}</p>
+          <h3 className="text-lg font-bold text-[var(--color-ink)]">{t('dashboard.dailySalesTitle')}</h3>
+          <p className="mt-0.5 text-xs text-[var(--color-muted)]">{resolvedSubtitle}</p>
         </div>
         <Button variant="outline" size="sm" onClick={() => navigate(PATHS.REPORTS)}>
-          មើលរបាយការណ៍
+          {t('dashboard.viewReports')}
         </Button>
       </div>
 
       {coords.length === 0 ? (
         <div className="mt-6 flex h-[210px] flex-col items-center justify-center rounded-[12px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)]/50 text-center px-4">
-          <p className="text-sm font-medium text-[var(--color-ink)]">មិនទាន់មានទិន្នន័យការលក់</p>
-          <p className="mt-1 text-xs text-[var(--color-muted)]">
-            ក្រាហ្វនឹងបង្ហាញដោយស្វ័យប្រវត្តិនៅពេលមានប្រតិបត្តិការលក់
-          </p>
+          <p className="text-sm font-medium text-[var(--color-ink)]">{t('dashboard.dailySalesEmptyTitle')}</p>
+          <p className="mt-1 text-xs text-[var(--color-muted)]">{t('dashboard.dailySalesEmptyDesc')}</p>
         </div>
       ) : (
         <div className="mt-4">

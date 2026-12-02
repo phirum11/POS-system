@@ -4,9 +4,11 @@ import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const WeightSaleDialog = ({ open, onClose, onAddWeighted }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
   const [itemName, setItemName] = useState('')
   const [weightKg, setWeightKg] = useState('')
   const [pricePerKg, setPricePerKg] = useState('')
@@ -22,8 +24,8 @@ const WeightSaleDialog = ({ open, onClose, onAddWeighted }) => {
       id: `weight-${Date.now()}`,
       name: itemName.trim(),
       price: numericPrice,
-      unit: 'គីឡូក្រាម',
-      options: { quantity: numericWeight },
+      unitKey: 'common.kilogram',
+      options: { quantity: numericWeight, unitKey: 'common.kilogram' },
     })
     setItemName('')
     setWeightKg('')
@@ -35,12 +37,12 @@ const WeightSaleDialog = ({ open, onClose, onAddWeighted }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="លក់តាមទម្ងន់"
-      subtitle="បញ្ចូលទម្ងន់ពីជញ្ជីង ឬវាយដោយដៃ"
+      title={t('register.weightDialog.title')}
+      subtitle={t('register.weightDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button
             type="submit"
@@ -50,23 +52,23 @@ const WeightSaleDialog = ({ open, onClose, onAddWeighted }) => {
             className="flex-1"
           >
             <Plus className="h-4 w-4" strokeWidth={1.8} />
-            <span>បន្ថែម · {formatKHR(total)}</span>
+            <span>{t('register.weightDialog.addWithPrice', { price: formatKHR(total) })}</span>
           </Button>
         </>
       }
     >
       <form id="weight-sale-form" onSubmit={handleSubmit} className="space-y-3">
         <Input
-          label="ទំនិញ"
+          label={t('register.weightDialog.itemLabel')}
           icon={Package}
           value={itemName}
           onChange={(e) => setItemName(e.target.value)}
-          placeholder="ឈ្មោះទំនិញ"
+          placeholder={t('register.weightDialog.itemPlaceholder')}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Input
-            label="ទម្ងន់ (គីឡូក្រាម)"
+            label={t('register.weightDialog.weightLabel')}
             icon={Scale}
             type="number"
             step="0.001"
@@ -76,7 +78,7 @@ const WeightSaleDialog = ({ open, onClose, onAddWeighted }) => {
             placeholder="0.000"
           />
           <Input
-            label="តម្លៃក្នុងមួយគីឡូក្រាម"
+            label={t('register.weightDialog.pricePerKgLabel')}
             type="number"
             min="0"
             value={pricePerKg}

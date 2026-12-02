@@ -6,8 +6,10 @@ import Select from '../../../components/ui/Select'
 import Button from '../../../components/ui/Button'
 import { BarcodeScanIcon } from '../../../components/shared/Icons'
 import { PRODUCT_CATEGORIES } from '../../../config/constants'
+import { useI18n } from '../../../i18n'
 
 const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) => {
+  const { t } = useI18n()
   const isEdit = Boolean(initialProduct)
   const [name, setName] = useState(initialProduct?.name || '')
   const [sku, setSku] = useState(initialProduct?.sku || '')
@@ -18,14 +20,15 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!name.trim()) return
-    const categoryLabel = PRODUCT_CATEGORIES.find((c) => c.id === category)?.label || ''
+    const cat = PRODUCT_CATEGORIES.find((c) => c.id === category)
+    const categoryLabel = cat ? t(cat.labelKey) : ''
     onSubmit?.({
       id: initialProduct?.id || `prod-${Date.now()}`,
       name: name.trim(),
       sku: sku.trim(),
       barcode: sku.trim(),
       price: Number(price) || 0,
-      unit: unit.trim() || 'ឯកតា',
+      unit: unit.trim(),
       category,
       categoryLabel,
       stock: initialProduct?.stock ?? 0,
@@ -38,37 +41,37 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
     <Dialog
       open={open}
       onClose={onClose}
-      title={isEdit ? 'កែព័ត៌មានផលិតផល' : 'បន្ថែមផលិតផល'}
-      subtitle="កំណត់ឈ្មោះ បាកូដ តម្លៃ និងឯកតា"
+      title={isEdit ? t('products.formDialog.editTitle') : t('products.formDialog.addTitle')}
+      subtitle={t('products.formDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="product-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>រក្សាទុកផលិតផល</span>
+            <span>{t('products.formDialog.saveBtn')}</span>
           </Button>
         </>
       }
     >
       <form id="product-form" onSubmit={handleSubmit} className="space-y-3">
         <Input
-          label="ឈ្មោះផលិតផល"
+          label={t('products.formDialog.nameLabel')}
           icon={Package}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="ឧ. ទឹកដោះគោស្រស់"
+          placeholder={t('products.formDialog.namePlaceholder')}
         />
         <Input
-          label="SKU ឬបាកូដ"
+          label={t('products.formDialog.skuLabel')}
           icon={BarcodeScanIcon}
           value={sku}
           onChange={(e) => setSku(e.target.value)}
-          placeholder="បញ្ចូលលេខ SKU ឬបាកូដ"
+          placeholder={t('products.formDialog.skuPlaceholder')}
         />
         <Input
-          label="តម្លៃលក់"
+          label={t('products.formDialog.priceLabel')}
           icon={Tag}
           type="number"
           min="0"
@@ -78,20 +81,20 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Select
-            label="ប្រភេទ"
+            label={t('products.formDialog.categoryLabel')}
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             options={PRODUCT_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
               value: c.id,
-              label: c.label,
+              label: t(c.labelKey),
             }))}
           />
           <Input
-            label="ឯកតា និងវ៉ារ្យ៉ង់"
+            label={t('products.formDialog.unitLabel')}
             icon={LayoutGrid}
             value={unit}
             onChange={(e) => setUnit(e.target.value)}
-            placeholder="ឧ. ដប · 250 មីលីលីត្រ"
+            placeholder={t('products.formDialog.unitPlaceholder')}
           />
         </div>
       </form>

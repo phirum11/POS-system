@@ -5,6 +5,7 @@ import AppShell from '../layouts/AppShell'
 import CheckoutLayout from '../layouts/CheckoutLayout'
 import DashboardPage from '../pages/DashboardPage'
 import RegisterPage from '../pages/RegisterPage'
+import SelectCustomerPage from '../pages/SelectCustomerPage'
 import CheckoutPage from '../pages/CheckoutPage'
 import ReceiptPage from '../pages/ReceiptPage'
 import TransactionsPage from '../pages/TransactionsPage'
@@ -33,7 +34,11 @@ export const routeDefinitions = [
     ),
     children: [
       { index: true, element: <DashboardPage /> },
-      { path: PATHS.REGISTER.slice(1), element: <RegisterPage /> },
+      {
+        path: PATHS.REGISTER.slice(1),
+        element: <RegisterPage />,
+        children: [{ path: 'select-customer', element: <SelectCustomerPage /> }],
+      },
       { path: PATHS.TRANSACTIONS.slice(1), element: <TransactionsPage /> },
       { path: PATHS.PRODUCTS.slice(1), element: <ProductsPage /> },
       { path: PATHS.INVENTORY.slice(1), element: <InventoryPage /> },

@@ -3,9 +3,11 @@ import { Banknote, Check, QrCode } from 'lucide-react'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const SplitPaymentPanel = ({ total = 0, onConfirm }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
   const [cashAmount, setCashAmount] = useState('')
   const [khqrAmount, setKhqrAmount] = useState('')
 
@@ -17,12 +19,12 @@ const SplitPaymentPanel = ({ total = 0, onConfirm }) => {
   return (
     <div className="flex flex-col justify-between gap-8 pt-6">
       <div className="space-y-4">
-        <h3 className="text-lg font-bold text-[var(--color-ink)]">ចែកការទូទាត់ជាពីរផ្នែក</h3>
+        <h3 className="text-lg font-bold text-[var(--color-ink)]">{t('checkout.splitTitle')}</h3>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-4">
           <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--color-ink)]">
             <Banknote className="h-5 w-5 text-[var(--color-brand)]" strokeWidth={1.8} />
-            <span>សាច់ប្រាក់</span>
+            <span>{t('paymentMethods.cash')}</span>
           </div>
           <Input
             type="number"
@@ -50,7 +52,7 @@ const SplitPaymentPanel = ({ total = 0, onConfirm }) => {
         </div>
 
         <p className="text-sm font-medium text-[var(--color-brand)]">
-          ប្រាក់នៅសល់ {formatKHR(remaining)}
+          {t('checkout.splitRemaining', { amount: formatKHR(remaining) })}
         </p>
       </div>
 
@@ -61,7 +63,7 @@ const SplitPaymentPanel = ({ total = 0, onConfirm }) => {
         onClick={() =>
           onConfirm?.({
             method: 'split',
-            label: 'សាច់ប្រាក់ + KHQR',
+            label: t('paymentMethods.splitLabel'),
             paidKHR: cashVal + khqrVal,
             split: { cashKHR: cashVal, khqrKHR: khqrVal },
           })
@@ -69,7 +71,7 @@ const SplitPaymentPanel = ({ total = 0, onConfirm }) => {
         className="w-full"
       >
         <Check className="h-4 w-4" strokeWidth={2} />
-        <span>បញ្ជាក់ទូទាត់ទាំងពីរ</span>
+        <span>{t('checkout.splitConfirmBtn')}</span>
       </Button>
     </div>
   )

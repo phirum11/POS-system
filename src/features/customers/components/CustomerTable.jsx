@@ -2,30 +2,40 @@ import React from 'react'
 import Table from '../../../components/ui/Table'
 import Badge from '../../../components/ui/Badge'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const TIER_MAP = {
-  gold: { label: 'មាស', tone: 'amber' },
-  silver: { label: 'ប្រាក់', tone: 'neutral' },
-  basic: { label: 'មូលដ្ឋាន', tone: 'mint' },
+  gold: { labelKey: 'customers.tiers.gold', tone: 'amber' },
+  silver: { labelKey: 'customers.tiers.silver', tone: 'neutral' },
+  basic: { labelKey: 'customers.tiers.basic', tone: 'mint' },
 }
 
 const CustomerTable = ({ customers = [], onSelect }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
 
   const columns = [
-    { key: 'name', label: 'ឈ្មោះ', render: (row) => <span className="font-medium">{row.name}</span> },
-    { key: 'phone', label: 'លេខទូរស័ព្ទ' },
+    {
+      key: 'name',
+      label: t('customers.columns.name'),
+      render: (row) => <span className="font-medium">{row.name}</span>,
+    },
+    { key: 'phone', label: t('customers.columns.phone') },
     {
       key: 'tier',
-      label: 'កម្រិតសមាជិក',
+      label: t('customers.columns.tier'),
       render: (row) => {
         const tier = TIER_MAP[row.tier] || TIER_MAP.basic
-        return <Badge tone={tier.tone}>{tier.label}</Badge>
+        return <Badge tone={tier.tone}>{t(tier.labelKey)}</Badge>
       },
     },
-    { key: 'points', label: 'ពិន្ទុ', render: (row) => row.points ?? 0 },
-    { key: 'totalSpent', label: 'ចំណាយសរុប', render: (row) => formatKHR(row.totalSpent || 0) },
-    { key: 'lastVisit', label: 'មកចុងក្រោយ' },
+    { key: 'points', label: t('customers.columns.points'), render: (row) => row.points ?? 0 },
+    {
+      key: 'totalSpent',
+      label: t('customers.columns.totalSpent'),
+      render: (row) => formatKHR(row.totalSpent || 0),
+    },
+    { key: 'lastVisit', label: t('customers.columns.lastVisit') },
   ]
 
   return (
@@ -33,8 +43,8 @@ const CustomerTable = ({ customers = [], onSelect }) => {
       columns={columns}
       data={customers}
       onRowClick={onSelect}
-      emptyTitle="មិនទាន់មានអតិថិជន"
-      emptyDescription="ចុច + បន្ថែមអតិថិជន ដើម្បីរក្សាទុកទំនាក់ទំនង និងពិន្ទុសមាជិក"
+      emptyTitle={t('customers.emptyTitle')}
+      emptyDescription={t('customers.emptyDesc')}
     />
   )
 }

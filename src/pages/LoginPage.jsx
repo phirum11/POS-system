@@ -2,10 +2,12 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff, LockKeyhole, ReceiptText, UserRound } from 'lucide-react'
 import Button from '../components/ui/Button'
+import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
 import '../styles/login.css'
 
 const LoginPage = () => {
+  const { language, t } = useI18n()
   const [showPassword, setShowPassword] = useState(false)
   const [feedback, setFeedback] = useState(null)
 
@@ -35,31 +37,32 @@ const LoginPage = () => {
   }
 
   return (
-    <main className="login-page" lang="km">
+    <main className="login-page" lang={language}>
       <div className="login-card">
         <div className="login-brand">
           <div className="login-wordmark">
             <span className="login-mark">
               <ReceiptText size={22} strokeWidth={1.8} aria-hidden="true" />
             </span>
-            <span lang="en">Khmer POS</span>
+            <span lang="en">{t('common.appName')}</span>
           </div>
           <p className="login-brand-line">
-            ប្រព័ន្ធគ្រប់គ្រង<br />
-            <span>ការលក់</span>
+            {t('login.brandLineTop')}
+            <br />
+            <span>{t('login.brandLineAccent')}</span>
           </p>
         </div>
 
         <section className="login-panel" aria-labelledby="login-title">
           <div className="login-content">
             <header className="login-header">
-              <h1 id="login-title">ចូលប្រើប្រព័ន្ធ</h1>
-              <p>បញ្ចូលឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់របស់អ្នក។</p>
+              <h1 id="login-title">{t('login.title')}</h1>
+              <p>{t('login.subtitle')}</p>
             </header>
 
             <form className="login-form" onSubmit={handleSubmit} onChange={() => setFeedback(null)} noValidate>
               <div className="login-field">
-                <label htmlFor="login-username">ឈ្មោះអ្នកប្រើ</label>
+                <label htmlFor="login-username">{t('login.usernameLabel')}</label>
                 <div className="login-control" data-invalid={isUsernameInvalid || undefined}>
                   <UserRound size={19} strokeWidth={1.7} aria-hidden="true" />
                   <input
@@ -69,7 +72,7 @@ const LoginPage = () => {
                     autoComplete="username"
                     autoCapitalize="none"
                     spellCheck={false}
-                    placeholder="បញ្ចូលឈ្មោះអ្នកប្រើ"
+                    placeholder={t('login.usernamePlaceholder')}
                     aria-invalid={isUsernameInvalid || undefined}
                     aria-describedby={isUsernameInvalid ? 'login-username-error' : undefined}
                     required
@@ -77,13 +80,13 @@ const LoginPage = () => {
                 </div>
                 {isUsernameInvalid && (
                   <p className="login-error" id="login-username-error" role="alert">
-                    សូមបញ្ចូលឈ្មោះអ្នកប្រើ។
+                    {t('login.usernameError')}
                   </p>
                 )}
               </div>
 
               <div className="login-field">
-                <label htmlFor="login-password">ពាក្យសម្ងាត់</label>
+                <label htmlFor="login-password">{t('login.passwordLabel')}</label>
                 <div className="login-control" data-invalid={isPasswordInvalid || undefined}>
                   <LockKeyhole size={19} strokeWidth={1.7} aria-hidden="true" />
                   <input
@@ -91,7 +94,7 @@ const LoginPage = () => {
                     name="password"
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="current-password"
-                    placeholder="បញ្ចូលពាក្យសម្ងាត់"
+                    placeholder={t('login.passwordPlaceholder')}
                     aria-invalid={isPasswordInvalid || undefined}
                     aria-describedby={isPasswordInvalid ? 'login-password-error' : undefined}
                     required
@@ -100,7 +103,7 @@ const LoginPage = () => {
                     className="login-visibility"
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
-                    aria-label={showPassword ? 'លាក់ពាក្យសម្ងាត់' : 'បង្ហាញពាក្យសម្ងាត់'}
+                    aria-label={showPassword ? t('login.hidePassword') : t('login.showPassword')}
                     aria-controls="login-password"
                   >
                     {showPassword ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}
@@ -108,25 +111,25 @@ const LoginPage = () => {
                 </div>
                 {isPasswordInvalid && (
                   <p className="login-error" id="login-password-error" role="alert">
-                    សូមបញ្ចូលពាក្យសម្ងាត់។
+                    {t('login.passwordError')}
                   </p>
                 )}
               </div>
 
               <Button className="login-submit" type="submit" variant="primary" size="lg">
-                ចូលប្រើប្រព័ន្ធ
+                {t('login.submit')}
                 <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
               </Button>
 
               {feedback === 'unavailable' && (
                 <p className="login-notice" role="status">
-                  មុខងារចូលគណនីមិនទាន់អាចប្រើបានទេ។ អ្នកអាចមើលផ្ទាំងគ្រប់គ្រងខាងក្រោម។
+                  {t('login.unavailable')}
                 </p>
               )}
             </form>
 
             <footer className="login-footer">
-              <Link to={PATHS.DASHBOARD}>មើលផ្ទាំងគ្រប់គ្រង</Link>
+              <Link to={PATHS.DASHBOARD}>{t('login.viewDashboard')}</Link>
             </footer>
           </div>
         </section>

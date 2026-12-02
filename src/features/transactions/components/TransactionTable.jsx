@@ -3,54 +3,64 @@ import { ChevronRight } from 'lucide-react'
 import Table from '../../../components/ui/Table'
 import Badge from '../../../components/ui/Badge'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 import { formatTime } from '../../../utils/formatDate'
 
 const STATUS_MAP = {
-  paid: { label: 'បានបង់', tone: 'mint' },
-  held: { label: 'រង់ចាំ', tone: 'amber' },
-  refunded: { label: 'បានសងប្រាក់', tone: 'red' },
+  paid: { labelKey: 'txStatus.paid', tone: 'mint' },
+  held: { labelKey: 'txStatus.held', tone: 'amber' },
+  refunded: { labelKey: 'txStatus.refunded', tone: 'red' },
 }
 
 const TransactionTable = ({ transactions = [], onSelect }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
+
+  const getPaymentLabel = (row) => {
+    if (row.paymentMethod === 'split') return t('paymentMethods.splitLabel')
+    if (row.paymentMethod && ['khqr', 'cash', 'card'].includes(row.paymentMethod)) {
+      return t(`paymentMethods.${row.paymentMethod}`)
+    }
+    return row.paymentMethodLabel || ''
+  }
 
   const columns = [
     {
       key: 'orderNumber',
-      label: 'វិក្កយបត្រ',
+      label: t('transactions.columns.orderNumber'),
       render: (row) => <span className="font-medium">#{row.orderNumber || row.id}</span>,
     },
     {
       key: 'createdAt',
-      label: 'ម៉ោង',
+      label: t('transactions.columns.time'),
       render: (row) => <span className="text-[var(--color-muted)]">{formatTime(row.createdAt)}</span>,
     },
     {
       key: 'customerName',
-      label: 'អតិថិជន',
-      render: (row) => row.customerName || 'ភ្ញៀវទូទៅ',
+      label: t('transactions.columns.customer'),
+      render: (row) => row.customerName || t('common.walkInCustomer'),
     },
     {
       key: 'paymentMethodLabel',
-      label: 'វិធីបង់ប្រាក់',
-      render: (row) => row.paymentMethodLabel || '',
+      label: t('transactions.columns.paymentMethod'),
+      render: getPaymentLabel,
     },
     {
       key: 'total',
-      label: 'ចំនួនសរុប',
+      label: t('transactions.columns.total'),
       render: (row) => <span className="font-medium">{formatKHR(row.total)}</span>,
     },
     {
       key: 'status',
-      label: 'ស្ថានភាព',
+      label: t('transactions.columns.status'),
       render: (row) => {
         const meta = STATUS_MAP[row.status] || STATUS_MAP.paid
-        return <Badge tone={meta.tone}>{meta.label}</Badge>
+        return <Badge tone={meta.tone}>{t(meta.labelKey)}</Badge>
       },
     },
     {
       key: 'cashierName',
-      label: 'អ្នកគិតលុយ',
+      label: t('transactions.columns.cashier'),
       render: (row) => (
         <div className="flex items-center justify-between gap-2">
           <span>{row.cashierName || ''}</span>
@@ -65,8 +75,8 @@ const TransactionTable = ({ transactions = [], onSelect }) => {
       columns={columns}
       data={transactions}
       onRowClick={onSelect}
-      emptyTitle="មិនទាន់មានប្រតិបត្តិការ"
-      emptyDescription="រាល់ការទូទាត់ និងវិក្កយបត្ររង់ចាំនឹងបង្ហាញនៅទីនេះ"
+      emptyTitle={t('transactions.emptyTitle')}
+      emptyDescription={t('transactions.emptyDesc')}
     />
   )
 }

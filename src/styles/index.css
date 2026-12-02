@@ -21,6 +21,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  html[lang='en'] body {
+    font-family: 'Inter', var(--font-khmer);
+  }
+
   button,
   input,
   select,

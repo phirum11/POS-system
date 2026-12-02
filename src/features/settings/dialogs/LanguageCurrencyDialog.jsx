@@ -5,8 +5,10 @@ import Input from '../../../components/ui/Input'
 import Select from '../../../components/ui/Select'
 import Button from '../../../components/ui/Button'
 import { DEFAULT_EXCHANGE_RATE } from '../../../config/constants'
+import { useI18n } from '../../../i18n'
 
 const LanguageCurrencyDialog = ({ open, onClose, initialValue, onSave }) => {
+  const { t } = useI18n()
   const [language, setLanguage] = useState(initialValue?.language || 'km')
   const [currencyDisplay, setCurrencyDisplay] = useState(initialValue?.currencyDisplay || 'KHR')
   const [exchangeRate, setExchangeRate] = useState(
@@ -27,23 +29,23 @@ const LanguageCurrencyDialog = ({ open, onClose, initialValue, onSave }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="ភាសា និងរូបិយប័ណ្ណ"
-      subtitle="ជ្រើសភាសា រូបិយប័ណ្ណចម្បង និងអត្រាហាង"
+      title={t('settings.languageCurrency.title')}
+      subtitle={t('settings.languageCurrency.dialogSubtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="lang-currency-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>រក្សាទុក</span>
+            <span>{t('common.save')}</span>
           </Button>
         </>
       }
     >
       <form id="lang-currency-form" onSubmit={handleSubmit} className="space-y-3">
         <Select
-          label="ភាសា"
+          label={t('settings.languageCurrency.languageLabel')}
           icon={Globe}
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
@@ -53,17 +55,17 @@ const LanguageCurrencyDialog = ({ open, onClose, initialValue, onSave }) => {
           ]}
         />
         <Select
-          label="រូបិយប័ណ្ណ"
+          label={t('settings.languageCurrency.currencyLabel')}
           icon={Banknote}
           value={currencyDisplay}
           onChange={(e) => setCurrencyDisplay(e.target.value)}
           options={[
-            { value: 'KHR', label: 'KHR ចម្បង · USD រង' },
-            { value: 'USD', label: 'USD ចម្បង · KHR រង' },
+            { value: 'KHR', label: t('settings.languageCurrency.khrPrimary') },
+            { value: 'USD', label: t('settings.languageCurrency.usdPrimary') },
           ]}
         />
         <Input
-          label="អត្រាហាង (1 USD = KHR)"
+          label={t('settings.languageCurrency.rateLabel')}
           icon={RefreshCw}
           type="number"
           min="1"

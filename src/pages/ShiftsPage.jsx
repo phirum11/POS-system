@@ -8,11 +8,12 @@ import {
   OpenShiftDialog,
   ShiftSummary,
 } from '../features/shifts'
-import { useApp } from '../store/contexts'
-import { useShift } from '../store/contexts'
+import { useApp, useShift } from '../store/contexts'
+import { useI18n } from '../i18n'
 
 const ShiftsPage = () => {
   const { currentUser, registerLabel, notify } = useApp()
+  const { t } = useI18n()
   const {
     activeShift,
     closedShifts,
@@ -33,10 +34,10 @@ const ShiftsPage = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">វេនការងារ</h1>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">
-            តាមដានថតលុយ និងផ្ទៀងផ្ទាត់ប្រាក់ចុងវេន
-          </p>
+          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
+            {t('shifts.title')}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">{t('shifts.subtitle')}</p>
         </div>
 
         <Button
@@ -44,7 +45,7 @@ const ShiftsPage = () => {
           onClick={() => (activeShift ? setCloseModal(true) : setOpenModal(true))}
         >
           <Wallet className="h-4 w-4" strokeWidth={1.8} />
-          <span>{activeShift ? 'បិទវេន' : 'បើកវេនថ្មី'}</span>
+          <span>{activeShift ? t('shifts.closeShiftBtn') : t('shifts.openShiftBtn')}</span>
         </Button>
       </div>
 
@@ -67,7 +68,7 @@ const ShiftsPage = () => {
             cashierName: cashierName || currentUser?.name || '',
             registerName: registerLabel || '',
           })
-          notify('បានបើកវេនថ្មីរួចរាល់')
+          notify(t('shifts.openedToast'))
         }}
       />
 
@@ -77,7 +78,7 @@ const ShiftsPage = () => {
         expectedCash={expectedCash}
         onConfirm={({ countedCash }) => {
           closeShift({ countedCash })
-          notify('បានបិទវេនរួចរាល់')
+          notify(t('shifts.closedToast'))
         }}
       />
 
@@ -86,7 +87,7 @@ const ShiftsPage = () => {
         onClose={() => setCashInOpen(false)}
         onConfirm={(payload) => {
           addCashMovement({ ...payload, actor: currentUser?.name || '' })
-          notify('បានកត់ត្រាប្រាក់ចូលថតលុយ')
+          notify(t('shifts.cashInToast'))
         }}
       />
 
@@ -95,7 +96,7 @@ const ShiftsPage = () => {
         onClose={() => setCashOutOpen(false)}
         onConfirm={(payload) => {
           addCashMovement({ ...payload, actor: currentUser?.name || '' })
-          notify('បានកត់ត្រាប្រាក់ចេញពីថតលុយ')
+          notify(t('shifts.cashOutToast'))
         }}
       />
     </div>

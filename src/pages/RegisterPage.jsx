@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Outlet, useNavigate } from 'react-router-dom'
 import { Clock } from 'lucide-react'
 import Button from '../components/ui/Button'
 import ShortcutFooter from '../layouts/components/ShortcutFooter'
@@ -14,12 +14,11 @@ import {
   ProductGrid,
   ProductOptionsDialog,
   RegisterToolbar,
-  SelectCustomerDialog,
   WeightSaleDialog,
 } from '../features/register'
 import { ResumeHeldOrderDialog } from '../features/transactions'
-import { useApp } from '../store/contexts'
-import { useCart } from '../store/contexts'
+import { useApp, useCart } from '../store/contexts'
+import { useI18n } from '../i18n'
 import { useDebounce } from '../hooks/useDebounce'
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts'
 import { PATHS } from '../router/paths'
@@ -27,11 +26,10 @@ import { PATHS } from '../router/paths'
 const RegisterPage = () => {
   const navigate = useNavigate()
   const searchRef = useRef(null)
-  const { products, customers, notify } = useApp()
+  const { products, notify } = useApp()
+  const { t } = useI18n()
   const {
     items,
-    customer,
-    setCustomer,
     discount,
     setDiscount,
     orderNote,
@@ -53,7 +51,6 @@ const RegisterPage = () => {
   const [discountOpen, setDiscountOpen] = useState(false)
   const [noteOpen, setNoteOpen] = useState(false)
   const [clearOpen, setClearOpen] = useState(false)
-  const [customerOpen, setCustomerOpen] = useState(false)
   const [heldOpen, setHeldOpen] = useState(false)
   const [optionProduct, setOptionProduct] = useState(null)
 
@@ -83,7 +80,7 @@ const RegisterPage = () => {
 
   const handleHold = () => {
     const held = holdCurrentOrder()
-    if (held) notify('បានរក្សាទុកវិក្កយបត្ររង់ចាំ')
+    if (held) notify(t('register.heldSavedToast'))
   }
 
   useKeyboardShortcuts({
@@ -101,16 +98,14 @@ const RegisterPage = () => {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)] leading-tight">
-              បញ្ជរលក់
+              {t('register.title')}
             </h1>
-            <p className="mt-1 text-sm text-[var(--color-muted)]">
-              ស្វែងរក ស្កេន ឬប៉ះទំនិញដើម្បីបញ្ចូលក្នុងកន្ត្រក
-            </p>
+            <p className="mt-1 text-sm text-[var(--color-muted)]">{t('register.subtitle')}</p>
           </div>
 
           <Button variant="outline" onClick={() => setHeldOpen(true)}>
             <Clock className="h-4 w-4" strokeWidth={1.8} />
-            <span>វិក្កយបត្ររង់ចាំ</span>
+            <span>{t('register.heldOrders')}</span>
           </Button>
         </div>
 
@@ -127,8 +122,10 @@ const RegisterPage = () => {
         </div>
 
         <div className="mt-5 mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[var(--color-ink)]">ទំនិញ</h2>
-          <span className="text-xs text-[var(--color-muted)]">{filteredProducts.length} មុខ</span>
+          <h2 className="text-lg font-bold text-[var(--color-ink)]">{t('register.itemsTitle')}</h2>
+          <span className="text-xs text-[var(--color-muted)]">
+            {t('common.itemsCount', { count: filteredProducts.length })}
+          </span>
         </div>
 
         <div className="flex-1">
@@ -145,7 +142,7 @@ const RegisterPage = () => {
       {/* Desktop & Tablet right cart column */}
       <div className="hidden md:block md:sticky md:top-[82px] md:self-start md:h-[calc(100vh-106px)] md:w-[320px] xl:w-[360px] shrink-0">
         <CartPanel
-          onSelectCustomer={() => setCustomerOpen(true)}
+          onSelectCustomer={() => navigate(PATHS.SELECT_CUSTOMER)}
           onOpenDiscount={() => setDiscountOpen(true)}
           onOpenNote={() => setNoteOpen(true)}
           onOpenClearCart={() => setClearOpen(true)}
@@ -194,13 +191,6 @@ const RegisterPage = () => {
           setClearOpen(false)
         }}
       />
-      <SelectCustomerDialog
-        open={customerOpen}
-        onClose={() => setCustomerOpen(false)}
-        customers={customers}
-        selectedCustomer={customer}
-        onSelect={setCustomer}
-      />
       <ProductOptionsDialog
         open={Boolean(optionProduct)}
         onClose={() => setOptionProduct(null)}
@@ -216,6 +206,7 @@ const RegisterPage = () => {
           setHeldOpen(false)
         }}
       />
+      <Outlet />
     </div>
   )
 }

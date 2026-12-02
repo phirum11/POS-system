@@ -4,12 +4,13 @@ import Card from '../../../components/ui/Card'
 import KpiGrid from '../../dashboard/components/KpiGrid'
 import DailySalesChart from '../../dashboard/components/DailySalesChart'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const METHOD_BARS = [
-  { id: 'khqr', label: 'KHQR', color: 'var(--color-brand)' },
-  { id: 'cash', label: 'សាច់ប្រាក់', color: 'var(--color-green)' },
-  { id: 'card', label: 'កាត', color: 'var(--color-blue)' },
-  { id: 'split', label: 'បង់រួម', color: 'var(--color-amber)' },
+  { id: 'khqr', labelKey: 'paymentMethods.khqr', color: 'var(--color-brand)' },
+  { id: 'cash', labelKey: 'paymentMethods.cash', color: 'var(--color-green)' },
+  { id: 'card', labelKey: 'paymentMethods.card', color: 'var(--color-blue)' },
+  { id: 'split', labelKey: 'paymentMethods.split', color: 'var(--color-amber)' },
 ]
 
 const ReportsOverview = ({
@@ -22,6 +23,7 @@ const ReportsOverview = ({
   topProducts = [],
 }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
 
   return (
     <div className="space-y-4">
@@ -38,14 +40,14 @@ const ReportsOverview = ({
         </div>
 
         <Card className="lg:col-span-5 p-5">
-          <h3 className="text-lg font-bold text-[var(--color-ink)]">ការទូទាត់តាមប្រភេទ</h3>
+          <h3 className="text-lg font-bold text-[var(--color-ink)]">{t('reports.paymentsByType')}</h3>
           <div className="mt-5 space-y-4">
             {METHOD_BARS.map((bar) => {
               const pct = Math.min(100, Math.max(0, Number(paymentBreakdown[bar.id]) || 0))
               return (
                 <div key={bar.id} className="space-y-1.5">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-[var(--color-ink)]">{bar.label}</span>
+                    <span className="text-[var(--color-ink)]">{t(bar.labelKey)}</span>
                     <span className="font-medium text-[var(--color-muted)]">{pct}%</span>
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-subtle)]">
@@ -62,11 +64,9 @@ const ReportsOverview = ({
       </div>
 
       <Card className="p-5">
-        <h3 className="text-lg font-bold text-[var(--color-ink)]">ទំនិញលក់ដាច់</h3>
+        <h3 className="text-lg font-bold text-[var(--color-ink)]">{t('reports.topProductsTitle')}</h3>
         {topProducts.length === 0 ? (
-          <p className="py-8 text-center text-sm text-[var(--color-muted)]">
-            មិនទាន់មានទិន្នន័យទំនិញលក់ដាច់នៅឡើយទេ
-          </p>
+          <p className="py-8 text-center text-sm text-[var(--color-muted)]">{t('reports.topProductsEmpty')}</p>
         ) : (
           <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
             {topProducts.slice(0, 3).map((item) => (
@@ -84,7 +84,7 @@ const ReportsOverview = ({
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-[var(--color-ink)] truncate">{item.name}</p>
                   <p className="text-xs text-[var(--color-muted)]">
-                    {item.count} មុខ · {formatKHR(item.revenue)}
+                    {t('common.itemsCount', { count: item.count })} · {formatKHR(item.revenue)}
                   </p>
                 </div>
               </div>

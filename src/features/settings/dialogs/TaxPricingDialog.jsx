@@ -3,8 +3,10 @@ import { Banknote, Check, Tag, Users } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 
 const TaxPricingDialog = ({ open, onClose, initialValue, onSave }) => {
+  const { t } = useI18n()
   const [taxMode, setTaxMode] = useState(initialValue?.taxMode || '')
   const [rounding, setRounding] = useState(initialValue?.rounding || '')
   const [discountPermission, setDiscountPermission] = useState(initialValue?.discountPermission || '')
@@ -19,41 +21,41 @@ const TaxPricingDialog = ({ open, onClose, initialValue, onSave }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="ពន្ធ និងតម្លៃ"
-      subtitle="គ្រប់គ្រងពន្ធលើការលក់ និងការបង្គត់ជារៀល"
+      title={t('settings.taxPricing.title')}
+      subtitle={t('settings.taxPricing.dialogSubtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="tax-pricing-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>រក្សាទុក</span>
+            <span>{t('common.save')}</span>
           </Button>
         </>
       }
     >
       <form id="tax-pricing-form" onSubmit={handleSubmit} className="space-y-3">
         <Input
-          label="ពន្ធលើការលក់"
+          label={t('settings.taxPricing.taxLabel')}
           icon={Tag}
           value={taxMode}
           onChange={(e) => setTaxMode(e.target.value)}
-          placeholder="កំណត់តាមផលិតផល"
+          placeholder={t('settings.taxPricing.taxPlaceholder')}
         />
         <Input
-          label="ការបង្គត់"
+          label={t('settings.taxPricing.roundingLabel')}
           icon={Banknote}
           value={rounding}
           onChange={(e) => setRounding(e.target.value)}
-          placeholder="គ្មានការបង្គត់"
+          placeholder={t('settings.taxPricing.roundingPlaceholder')}
         />
         <Input
-          label="សិទ្ធិបញ្ចុះតម្លៃ"
+          label={t('settings.taxPricing.discountLabel')}
           icon={Users}
           value={discountPermission}
           onChange={(e) => setDiscountPermission(e.target.value)}
-          placeholder="ប្រធានវេន និងអ្នកគ្រប់គ្រង"
+          placeholder={t('settings.taxPricing.discountPlaceholder')}
         />
       </form>
     </Dialog>

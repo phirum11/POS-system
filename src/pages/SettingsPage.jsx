@@ -12,9 +12,11 @@ import {
   TaxPricingDialog,
 } from '../features/settings'
 import { useApp } from '../store/contexts'
+import { useI18n } from '../i18n'
 
 const SettingsPage = () => {
   const { settings, registerLabel, isOnline, updateSettingsSection } = useApp()
+  const { t } = useI18n()
   const [activeSection, setActiveSection] = useState(null)
   const [savedOpen, setSavedOpen] = useState(false)
 
@@ -27,15 +29,15 @@ const SettingsPage = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">ការកំណត់</h1>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">
-            កំណត់ហាង សាខា ឧបករណ៍ និងសិទ្ធិអ្នកប្រើ
-          </p>
+          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
+            {t('settings.title')}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">{t('settings.subtitle')}</p>
         </div>
 
         <Button variant="primary" onClick={() => setSavedOpen(true)}>
           <Check className="h-4 w-4" strokeWidth={2} />
-          <span>រក្សាទុក</span>
+          <span>{t('common.save')}</span>
         </Button>
       </div>
 

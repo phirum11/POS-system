@@ -1,10 +1,12 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
 import { MOBILE_NAV_IDS, SIDEBAR_NAV_ITEMS } from '../../config/navigation'
+import { useI18n } from '../../i18n'
 import { NavIcon } from '../../components/shared/Icons'
 import { cn } from '../../utils/cn'
 
 const MobileNav = () => {
+  const { t } = useI18n()
   const items = SIDEBAR_NAV_ITEMS.filter((item) => MOBILE_NAV_IDS.includes(item.id))
 
   return (
@@ -24,7 +26,7 @@ const MobileNav = () => {
           }
         >
           <NavIcon name={item.icon} className="h-[18px] w-[18px]" strokeWidth={1.8} />
-          <span className="truncate max-w-full">{item.compactLabel}</span>
+          <span className="truncate max-w-full">{t(item.compactLabelKey)}</span>
         </NavLink>
       ))}
     </nav>

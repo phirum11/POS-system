@@ -3,12 +3,15 @@ import Card from '../../../components/ui/Card'
 import TableCard from './TableCard'
 import { TableCounterIcon } from '../../../components/shared/Icons'
 import { TABLE_STATUS_META } from '../../../config/constants'
+import { useI18n } from '../../../i18n'
 
 const TableFloorPlan = ({ tables = [], onTableAction }) => {
+  const { t } = useI18n()
+
   const counts = {
-    available: tables.filter((t) => t.status === 'available').length,
-    occupied: tables.filter((t) => t.status === 'occupied').length,
-    billing: tables.filter((t) => t.status === 'billing').length,
+    available: tables.filter((tb) => tb.status === 'available').length,
+    occupied: tables.filter((tb) => tb.status === 'occupied').length,
+    billing: tables.filter((tb) => tb.status === 'billing').length,
   }
 
   return (
@@ -18,7 +21,7 @@ const TableFloorPlan = ({ tables = [], onTableAction }) => {
           <span key={key} className="inline-flex items-center gap-2 font-medium">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: meta.dotColor }} />
             <span>
-              {meta.label} {counts[key] || 0}
+              {t(meta.labelKey)} {counts[key] || 0}
             </span>
           </span>
         ))}
@@ -29,10 +32,8 @@ const TableFloorPlan = ({ tables = [], onTableAction }) => {
           <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--color-mint)] text-[var(--color-brand)]">
             <TableCounterIcon className="h-6 w-6" strokeWidth={1.8} />
           </span>
-          <p className="mt-3 text-base font-bold text-[var(--color-ink)]">មិនទាន់មានបញ្ជីតុ</p>
-          <p className="mt-1 text-xs text-[var(--color-muted)]">
-            ប្លង់តុក្នុងហាងនឹងបង្ហាញនៅទីនេះបន្ទាប់ពីកំណត់តុ
-          </p>
+          <p className="mt-3 text-base font-bold text-[var(--color-ink)]">{t('tables.emptyTitle')}</p>
+          <p className="mt-1 text-xs text-[var(--color-muted)]">{t('tables.emptyDesc')}</p>
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">

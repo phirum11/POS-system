@@ -2,40 +2,42 @@ import React from 'react'
 import { ChartColumn, ReceiptText, ShoppingBag, Wallet } from 'lucide-react'
 import Card from '../../../components/ui/Card'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const KpiGrid = ({ netSales = 0, receiptCount = 0, averageOrder = 0, grossProfit = 0 }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
 
   const cards = [
     {
       key: 'netSales',
-      label: 'កំណើននៃការលក់',
+      label: t('dashboard.kpiNetSales'),
       value: formatKHR(netSales),
-      sub: 'ផ្អែកលើវិក្កយបត្របានបង់',
+      sub: t('dashboard.kpiNetSalesSub'),
       icon: ChartColumn,
       dark: true,
     },
     {
       key: 'receipts',
-      label: 'វិក្កយបត្រ',
+      label: t('dashboard.kpiReceipts'),
       value: String(receiptCount),
-      sub: 'វិក្កយបត្រសរុប',
+      sub: t('dashboard.kpiReceiptsSub'),
       icon: ReceiptText,
       dark: false,
     },
     {
       key: 'average',
-      label: 'គិតជាមធ្យមក្នុងមួយវិក្កយបត្រ',
+      label: t('dashboard.kpiAverage'),
       value: formatKHR(averageOrder),
-      sub: 'តម្លៃជាមធ្យម',
+      sub: t('dashboard.kpiAverageSub'),
       icon: ShoppingBag,
       dark: false,
     },
     {
       key: 'profit',
-      label: 'ប្រាក់ចំណេញ',
+      label: t('dashboard.kpiProfit'),
       value: formatKHR(grossProfit),
-      sub: 'អត្រាចំណេញ ',
+      sub: t('dashboard.kpiProfitSub'),
       icon: Wallet,
       dark: false,
     },

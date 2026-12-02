@@ -1,7 +1,6 @@
 import React from 'react'
 import {
   Banknote,
-  ChevronDown,
   ChevronRight,
   Clock,
   FileText,
@@ -11,10 +10,12 @@ import {
   User,
 } from 'lucide-react'
 import Button from '../../../components/ui/Button'
+import Select from '../../../components/ui/Select'
 import CartItemRow from './CartItemRow'
 import { ORDER_TYPES } from '../../../config/constants'
 import { useCart } from '../../../store/contexts'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const CartPanel = ({
   onSelectCustomer,
@@ -36,6 +37,7 @@ const CartPanel = ({
     updateQuantity,
   } = useCart()
   const { formatKHR, formatUSD } = useCurrency()
+  const { t } = useI18n()
 
   return (
     <aside className="flex h-full flex-col rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)] p-4">
@@ -43,7 +45,7 @@ const CartPanel = ({
       <div className="flex items-center justify-between gap-2 pb-3">
         <div className="flex items-center gap-2">
           <ShoppingBag className="h-5 w-5 text-[var(--color-brand)]" strokeWidth={1.8} />
-          <h2 className="text-lg font-bold text-[var(--color-ink)]">កន្ត្រកទំនិញ</h2>
+          <h2 className="text-lg font-bold text-[var(--color-ink)]">{t('register.cartTitle')}</h2>
         </div>
         {orderNumber ? (
           <span className="text-xs font-medium text-[var(--color-muted)]">#{orderNumber}</span>
@@ -59,33 +61,19 @@ const CartPanel = ({
         >
           <span className="flex items-center gap-2 truncate">
             <User className="h-4 w-4 text-[var(--color-muted)]" strokeWidth={1.8} />
-            <span className="truncate">{customer?.name || 'ជ្រើសអតិថិជន'}</span>
+            <span className="truncate">{customer?.name || t('register.selectCustomer')}</span>
           </span>
           <ChevronRight className="h-4 w-4 text-[var(--color-muted)] shrink-0" />
         </button>
 
-        <div className="relative flex items-center">
-          <ShoppingBag
-            className="pointer-events-none absolute left-3.5 h-4 w-4 text-[var(--color-brand)]"
-            strokeWidth={1.8}
-          />
-          <select
-            value={orderType}
-            onChange={(e) => setOrderType(e.target.value)}
-            aria-label="ប្រភេទការបញ្ជាទិញ"
-            className="h-10 w-full appearance-none rounded-[12px] bg-[var(--color-mint)] pl-10 pr-9 text-sm font-medium text-[var(--color-brand)] focus:outline-none cursor-pointer"
-          >
-            {ORDER_TYPES.map((type) => (
-              <option key={type.id} value={type.id}>
-                {type.label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute right-3 h-4 w-4 text-[var(--color-brand)]"
-            strokeWidth={1.8}
-          />
-        </div>
+        <Select
+          variant="mint"
+          icon={ShoppingBag}
+          aria-label={t('register.orderTypeAria')}
+          value={orderType}
+          onChange={(e) => setOrderType(e.target.value)}
+          options={ORDER_TYPES.map((type) => ({ value: type.id, label: t(type.labelKey) }))}
+        />
       </div>
 
       {/* Cart items or empty state */}
@@ -95,8 +83,8 @@ const CartPanel = ({
             <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--color-mint)] text-[var(--color-brand)]">
               <ShoppingBag className="h-6 w-6" strokeWidth={1.8} />
             </span>
-            <p className="mt-3 text-sm font-bold text-[var(--color-ink)]">កន្ត្រកនៅទទេ</p>
-            <p className="mt-1 text-xs text-[var(--color-muted)]">ជ្រើសទំនិញ ឬស្កេនបាកូដ</p>
+            <p className="mt-3 text-sm font-bold text-[var(--color-ink)]">{t('register.emptyCartTitle')}</p>
+            <p className="mt-1 text-xs text-[var(--color-muted)]">{t('register.emptyCartDesc')}</p>
           </div>
         ) : (
           items.map((item) => (
@@ -110,11 +98,11 @@ const CartPanel = ({
         <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--color-border)]">
           <Button variant="outline" size="sm" onClick={onOpenDiscount}>
             <Tag className="h-3.5 w-3.5 text-[var(--color-brand)]" strokeWidth={1.8} />
-            <span>បញ្ចុះតម្លៃ</span>
+            <span>{t('register.discount')}</span>
           </Button>
           <Button variant="outline" size="sm" onClick={onOpenNote}>
             <FileText className="h-3.5 w-3.5 text-[var(--color-brand)]" strokeWidth={1.8} />
-            <span>ចំណាំ</span>
+            <span>{t('register.note')}</span>
           </Button>
         </div>
       ) : null}
@@ -122,16 +110,16 @@ const CartPanel = ({
       {/* Totals & Actions */}
       <div className="mt-3 border-t border-[var(--color-border)] pt-3 space-y-2">
         <div className="flex items-center justify-between text-xs text-[var(--color-muted)]">
-          <span>សរុបរង</span>
+          <span>{t('register.subtotal')}</span>
           <span>{formatKHR(subtotal)}</span>
         </div>
         <div className="flex items-center justify-between text-xs text-[var(--color-muted)]">
-          <span>បញ្ចុះតម្លៃ</span>
+          <span>{t('register.discount')}</span>
           <span className="text-[var(--color-brand)]">− {formatKHR(discountAmount)}</span>
         </div>
 
         <div className="flex items-baseline justify-between pt-1">
-          <span className="text-sm font-bold text-[var(--color-ink)]">សរុបត្រូវបង់</span>
+          <span className="text-sm font-bold text-[var(--color-ink)]">{t('register.totalPay')}</span>
           <div className="text-right">
             <p className="text-xl font-bold text-[var(--color-brand)]">{formatKHR(total)}</p>
             <p className="text-[11px] text-[var(--color-muted)]">{formatUSD(total)}</p>
@@ -146,7 +134,11 @@ const CartPanel = ({
             className="w-full"
           >
             <Banknote className="h-4 w-4" strokeWidth={1.8} />
-            <span>{items.length > 0 ? `បង់ប្រាក់ · ${formatKHR(total)}` : 'បង់ប្រាក់'}</span>
+            <span>
+              {items.length > 0
+                ? t('register.payWithAmount', { total: formatKHR(total) })
+                : t('register.pay')}
+            </span>
           </Button>
 
           <div className="flex items-center gap-2">
@@ -157,7 +149,7 @@ const CartPanel = ({
               className="flex-1"
             >
               <Clock className="h-4 w-4" strokeWidth={1.8} />
-              <span>រក្សាទុកវិក្កយបត្រ</span>
+              <span>{t('register.holdOrder')}</span>
             </Button>
 
             <Button
@@ -165,13 +157,13 @@ const CartPanel = ({
               size="icon"
               disabled={items.length === 0}
               onClick={onOpenClearCart}
-              aria-label="សម្អាតកន្ត្រក"
+              aria-label={t('register.clearCartAria')}
             >
               <Trash2 className="h-4 w-4" strokeWidth={1.8} />
             </Button>
           </div>
 
-          <p className="text-center text-[11px] text-[var(--color-muted)]">ចុច Enter ដើម្បីបង់ប្រាក់</p>
+          <p className="text-center text-[11px] text-[var(--color-muted)]">{t('register.enterToPay')}</p>
         </div>
       </div>
     </aside>

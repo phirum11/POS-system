@@ -5,9 +5,9 @@ import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import ReceiptView from '../components/shared/ReceiptView'
 import { PrintReceiptDialog, ShareReceiptDialog } from '../features/checkout'
-import { useApp } from '../store/contexts'
-import { useCart } from '../store/contexts'
+import { useApp, useCart } from '../store/contexts'
 import { useCurrency } from '../hooks/useCurrency'
+import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
 
 const ReceiptPage = () => {
@@ -16,6 +16,7 @@ const ReceiptPage = () => {
   const { transactions, notify } = useApp()
   const { lastReceipt } = useCart()
   const { formatKHR, formatUSD } = useCurrency()
+  const { t } = useI18n()
 
   const [printOpen, setPrintOpen] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
@@ -23,9 +24,15 @@ const ReceiptPage = () => {
   const receipt =
     lastReceipt?.id === orderId
       ? lastReceipt
-      : transactions.find((t) => t.id === orderId || t.orderNumber === orderId) || lastReceipt
+      : transactions.find((tx) => tx.id === orderId || tx.orderNumber === orderId) || lastReceipt
 
   const total = Number(receipt?.total) || 0
+  const paymentLabel =
+    receipt?.paymentMethod === 'split'
+      ? t('paymentMethods.splitLabel')
+      : receipt?.paymentMethod && ['khqr', 'cash', 'card'].includes(receipt.paymentMethod)
+        ? t(`paymentMethods.${receipt.paymentMethod}`)
+        : receipt?.paymentMethodLabel
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -34,32 +41,32 @@ const ReceiptPage = () => {
           <Check className="h-7 w-7" strokeWidth={2} />
         </span>
 
-        <h2 className="mt-5 text-2xl font-bold text-[var(--color-ink)]">ទូទាត់ប្រាក់រួចរាល់</h2>
+        <h2 className="mt-5 text-2xl font-bold text-[var(--color-ink)]">{t('receipt.doneTitle')}</h2>
         <p className="mt-2 text-4xl font-bold text-[var(--color-brand)]">{formatKHR(total)}</p>
         <p className="mt-1 text-sm text-[var(--color-muted)]">
-          {[formatUSD(total), receipt?.paymentMethodLabel].filter(Boolean).join(' · ')}
+          {[formatUSD(total), paymentLabel].filter(Boolean).join(' · ')}
         </p>
 
         <div className="mt-7 w-full max-w-md space-y-2.5">
           <div className="grid grid-cols-2 gap-2.5">
             <Button variant="outline" onClick={() => setPrintOpen(true)}>
               <Printer className="h-4 w-4" strokeWidth={1.8} />
-              <span>បោះពុម្ពបង្កាន់ដៃ</span>
+              <span>{t('receipt.printBtn')}</span>
             </Button>
             <Button variant="outline" onClick={() => setShareOpen(true)}>
               <Share className="h-4 w-4" strokeWidth={1.8} />
-              <span>ចែករំលែក</span>
+              <span>{t('receipt.shareBtn')}</span>
             </Button>
           </div>
 
           <Button variant="primary" size="lg" onClick={() => navigate(PATHS.REGISTER)} className="w-full">
             <Plus className="h-4 w-4" strokeWidth={2} />
-            <span>ចាប់ផ្តើមលក់ថ្មី</span>
+            <span>{t('receipt.newSaleBtn')}</span>
           </Button>
 
           <Button variant="mint" size="lg" onClick={() => navigate(PATHS.TRANSACTIONS)} className="w-full">
             <ReceiptText className="h-4 w-4" strokeWidth={1.8} />
-            <span>មើលប្រតិបត្តិការ</span>
+            <span>{t('receipt.viewTransactionsBtn')}</span>
           </Button>
         </div>
       </Card>
@@ -72,7 +79,7 @@ const ReceiptPage = () => {
         receiptNumber={receipt?.orderNumber}
         onPrint={() => {
           setPrintOpen(false)
-          notify('បានបញ្ជូនបង្កាន់ដៃទៅម៉ាស៊ីនបោះពុម្ព')
+          notify(t('receipt.sentToPrinterToast'))
         }}
       />
       <ShareReceiptDialog
@@ -81,7 +88,7 @@ const ReceiptPage = () => {
         receiptNumber={receipt?.orderNumber}
         onShare={() => {
           setShareOpen(false)
-          notify('បានចម្លងតំណចែករំលែកបង្កាន់ដៃ')
+          notify(t('receipt.copiedLinkToast'))
         }}
       />
     </div>

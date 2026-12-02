@@ -3,8 +3,10 @@ import { Check, Package, Pencil } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 
 const AdjustStockDialog = ({ open, onClose, initialItem = null, onConfirm }) => {
+  const { t } = useI18n()
   const [sku, setSku] = useState(initialItem?.sku || '')
   const [quantity, setQuantity] = useState(
     initialItem?.quantity !== undefined ? String(initialItem.quantity) : '',
@@ -21,30 +23,30 @@ const AdjustStockDialog = ({ open, onClose, initialItem = null, onConfirm }) => 
     <Dialog
       open={open}
       onClose={onClose}
-      title="កែចំនួនស្តុក"
-      subtitle="កែសម្រួលចំនួនស្តុកជាក់ស្តែងក្នុងឃ្លាំង"
+      title={t('inventory.adjustDialog.title')}
+      subtitle={t('inventory.adjustDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="adjust-stock-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>រក្សាទុក</span>
+            <span>{t('common.save')}</span>
           </Button>
         </>
       }
     >
       <form id="adjust-stock-form" onSubmit={handleSubmit} className="space-y-3">
         <Input
-          label="ផលិតផល / SKU"
+          label={t('inventory.adjustDialog.skuLabel')}
           icon={Package}
           value={sku}
           onChange={(e) => setSku(e.target.value)}
-          placeholder="បញ្ចូល SKU"
+          placeholder={t('inventory.adjustDialog.skuPlaceholder')}
         />
         <Input
-          label="ចំនួនថ្មី"
+          label={t('inventory.adjustDialog.quantityLabel')}
           icon={Pencil}
           type="number"
           min="0"

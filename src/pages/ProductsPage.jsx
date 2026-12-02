@@ -11,9 +11,11 @@ import {
   ProductTable,
 } from '../features/products'
 import { useApp } from '../store/contexts'
+import { useI18n } from '../i18n'
 
 const ProductsPage = () => {
   const { products, addProduct, updateProduct, notify } = useApp()
+  const { t } = useI18n()
 
   const [query, setQuery] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('all')
@@ -45,10 +47,10 @@ const ProductsPage = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">ផលិតផល</h1>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">
-            គ្រប់គ្រងបញ្ជីទំនិញ ប្រភេទ តម្លៃ វ៉ារ្យ៉ង់ និងបាកូដ
-          </p>
+          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
+            {t('products.title')}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">{t('products.subtitle')}</p>
         </div>
 
         <Button
@@ -59,7 +61,7 @@ const ProductsPage = () => {
           }}
         >
           <Plus className="h-4 w-4" strokeWidth={2} />
-          <span>បន្ថែមផលិតផល</span>
+          <span>{t('products.addProduct')}</span>
         </Button>
       </div>
 
@@ -70,19 +72,19 @@ const ProductsPage = () => {
             setQuery(e.target.value)
             setPage(1)
           }}
-          placeholder="ស្វែងរកឈ្មោះ លេខ SKU ឬបាកូដ"
+          placeholder={t('products.searchPlaceholder')}
         />
         <Button variant="outline" onClick={() => setFilterOpen(true)}>
           <ListFilter className="h-4 w-4" strokeWidth={1.8} />
-          <span>ប្រភេទទាំងអស់</span>
+          <span>{t('products.allCategoriesBtn')}</span>
         </Button>
         <Button variant="outline" onClick={() => setImportOpen(true)}>
           <Download className="h-4 w-4" strokeWidth={1.8} />
-          <span>នាំចូល CSV</span>
+          <span>{t('products.importCsvBtn')}</span>
         </Button>
         <Button variant="outline" onClick={() => setExportOpen(true)}>
           <Upload className="h-4 w-4" strokeWidth={1.8} />
-          <span>នាំចេញ</span>
+          <span>{t('common.export')}</span>
         </Button>
       </div>
 
@@ -113,10 +115,10 @@ const ProductsPage = () => {
         onSubmit={(payload) => {
           if (editingProduct) {
             updateProduct(editingProduct.id, payload)
-            notify('បានកែព័ត៌មានផលិតផល')
+            notify(t('products.updatedToast'))
           } else {
             addProduct(payload)
-            notify('បានបន្ថែមផលិតផលថ្មី')
+            notify(t('products.addedToast'))
           }
         }}
       />
@@ -136,19 +138,19 @@ const ProductsPage = () => {
         onClose={() => setImportOpen(false)}
         onConfirm={() => {
           setImportOpen(false)
-          notify('រួចរាល់សម្រាប់នាំចូល CSV')
+          notify(t('products.importReadyToast'))
         }}
       />
 
       <ExportDialog
         open={exportOpen}
         onClose={() => setExportOpen(false)}
-        title="នាំចេញផលិតផល"
-        subtitle="ទាញយកបញ្ជីផលិតផលជាឯកសារ CSV"
-        countLabel={`ផលិតផលសរុប ${filtered.length}`}
+        title={t('products.exportTitle')}
+        subtitle={t('products.exportSubtitle')}
+        countLabel={t('products.exportCount', { count: filtered.length })}
         onConfirm={() => {
           setExportOpen(false)
-          notify('បាននាំចេញផលិតផលរួចរាល់')
+          notify(t('products.exportedToast'))
         }}
       />
     </div>

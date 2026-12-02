@@ -4,12 +4,21 @@ import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const RefundDialog = ({ open, onClose, transaction, onConfirmRefund }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
   const [reason, setReason] = useState('')
 
   if (!transaction) return null
+
+  const paymentLabel =
+    transaction.paymentMethod === 'split'
+      ? t('paymentMethods.splitLabel')
+      : transaction.paymentMethod && ['khqr', 'cash', 'card'].includes(transaction.paymentMethod)
+        ? t(`paymentMethods.${transaction.paymentMethod}`)
+        : transaction.paymentMethodLabel
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -22,37 +31,44 @@ const RefundDialog = ({ open, onClose, transaction, onConfirmRefund }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="សងប្រាក់វិក្កយបត្រ"
-      subtitle={`វិក្កយបត្រ #${transaction.orderNumber || transaction.id} · ការសងបានកត់ត្រាក្នុងប្រវត្តិ`}
+      title={t('transactions.refundDialog.title')}
+      subtitle={t('transactions.refundDialog.subtitle', {
+        number: transaction.orderNumber || transaction.id,
+      })}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="refund-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>បញ្ជាក់សងប្រាក់</span>
+            <span>{t('transactions.refundDialog.confirm')}</span>
           </Button>
         </>
       }
     >
       <form id="refund-form" onSubmit={handleSubmit} className="space-y-3">
-        <Input label="ចំនួនសងប្រាក់" icon={Banknote} readOnly value={formatKHR(transaction.total)} />
         <Input
-          label="មូលហេតុ"
+          label={t('transactions.refundDialog.amountLabel')}
+          icon={Banknote}
+          readOnly
+          value={formatKHR(transaction.total)}
+        />
+        <Input
+          label={t('transactions.refundDialog.reasonLabel')}
           icon={FileText}
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          placeholder="បញ្ជាក់មូលហេតុនៃការសងប្រាក់"
+          placeholder={t('transactions.refundDialog.reasonPlaceholder')}
         />
         <Input
-          label="វិធីសង"
+          label={t('transactions.refundDialog.methodLabel')}
           icon={QrCode}
           readOnly
           value={
-            transaction.paymentMethodLabel
-              ? `វិធីបង់ដើម · ${transaction.paymentMethodLabel}`
-              : 'វិធីបង់ដើម'
+            paymentLabel
+              ? t('transactions.refundDialog.methodValuePrefix', { method: paymentLabel })
+              : t('transactions.refundDialog.methodValueDefault')
           }
         />
       </form>

@@ -4,6 +4,7 @@ import Badge from '../../../components/ui/Badge'
 import Button from '../../../components/ui/Button'
 import { TableCounterIcon } from '../../../components/shared/Icons'
 import { TABLE_STATUS_META } from '../../../config/constants'
+import { useI18n } from '../../../i18n'
 import { cn } from '../../../utils/cn'
 
 const ICON_BG_BY_STATUS = {
@@ -13,6 +14,7 @@ const ICON_BG_BY_STATUS = {
 }
 
 const TableCard = ({ table, onAction }) => {
+  const { t } = useI18n()
   const meta = TABLE_STATUS_META[table.status] || TABLE_STATUS_META.available
 
   return (
@@ -28,14 +30,16 @@ const TableCard = ({ table, onAction }) => {
         </span>
         <div className="min-w-0">
           <h4 className="text-lg font-bold text-[var(--color-ink)] truncate">{table.name}</h4>
-          <p className="text-xs text-[var(--color-muted)]">{table.subtitle || `កៅអី ${table.seats ?? 0}`}</p>
+          <p className="text-xs text-[var(--color-muted)]">
+            {table.subtitle || t('tables.seats', { count: table.seats ?? 0 })}
+          </p>
         </div>
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <Badge tone={meta.tone}>{meta.label}</Badge>
+        <Badge tone={meta.tone}>{t(meta.labelKey)}</Badge>
         <Button variant="outline" size="sm" onClick={() => onAction?.(table)}>
-          {table.status === 'available' ? 'បើកតុ' : 'មើលការកុម្ម៉ង់'}
+          {table.status === 'available' ? t('tables.openTable') : t('tables.viewOrder')}
         </Button>
       </div>
     </Card>

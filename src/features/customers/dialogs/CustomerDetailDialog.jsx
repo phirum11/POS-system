@@ -4,9 +4,11 @@ import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const CustomerDetailDialog = ({ open, onClose, customer }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
   if (!customer) return null
 
   return (
@@ -14,16 +16,21 @@ const CustomerDetailDialog = ({ open, onClose, customer }) => {
       open={open}
       onClose={onClose}
       title={customer.name}
-      subtitle={`ចំណាយសរុប ${formatKHR(customer.totalSpent || 0)}`}
+      subtitle={t('customers.detailDialog.subtitle', { amount: formatKHR(customer.totalSpent || 0) })}
       footer={
         <Button variant="primary" onClick={onClose} className="w-full">
-          បិទ
+          {t('common.close')}
         </Button>
       }
     >
-      <Input label="ឈ្មោះ" icon={User} readOnly value={customer.name || ''} />
-      <Input label="លេខទូរស័ព្ទ" icon={Phone} readOnly value={customer.phone || ''} />
-      <Input label="ពិន្ទុសមាជិក" icon={Star} readOnly value={`${customer.points ?? 0} ពិន្ទុ`} />
+      <Input label={t('customers.detailDialog.nameLabel')} icon={User} readOnly value={customer.name || ''} />
+      <Input label={t('customers.detailDialog.phoneLabel')} icon={Phone} readOnly value={customer.phone || ''} />
+      <Input
+        label={t('customers.detailDialog.pointsLabel')}
+        icon={Star}
+        readOnly
+        value={t('common.points', { count: customer.points ?? 0 })}
+      />
     </Dialog>
   )
 }

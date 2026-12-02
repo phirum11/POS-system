@@ -1,16 +1,19 @@
 import React from 'react'
 import { Trash2 } from 'lucide-react'
 import ConfirmDialog from '../../../components/shared/ConfirmDialog'
+import { useI18n } from '../../../i18n'
 
 const ClearCartDialog = ({ open, onClose, onConfirm }) => {
+  const { t } = useI18n()
+
   return (
     <ConfirmDialog
       open={open}
       onClose={onClose}
       onConfirm={onConfirm}
-      title="សម្អាតកន្ត្រក"
-      description="ទំនិញទាំងអស់ក្នុងកន្ត្រកនឹងត្រូវលុប។ អ្នកអាចរក្សាទុកវិក្កយបត្រនេះបាន។"
-      confirmLabel="សម្អាតកន្ត្រក"
+      title={t('register.clearCartDialog.title')}
+      description={t('register.clearCartDialog.description')}
+      confirmLabel={t('register.clearCartDialog.confirm')}
       confirmIcon={Trash2}
     />
   )

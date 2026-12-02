@@ -4,6 +4,7 @@ import Card from '../../../components/ui/Card'
 import Button from '../../../components/ui/Button'
 import Table from '../../../components/ui/Table'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 import { formatTime } from '../../../utils/formatDate'
 
 const ShiftSummary = ({
@@ -16,63 +17,82 @@ const ShiftSummary = ({
   onCashOut,
 }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
 
   const summarySource = activeShift || lastClosedShift
   const openingCash = summarySource?.openingCash || 0
   const cashSales = summarySource?.cashSales || 0
   const salesCount = summarySource?.cashSalesCount || 0
 
+  const getMovementTypeLabel = (row) => {
+    if (row.type === 'open' || row.type === 'in' || row.type === 'out') {
+      return t(`shifts.movementTypes.${row.type}`)
+    }
+    return row.label || ''
+  }
+
+  const getMovementNote = (row) => {
+    if (row.note) return row.note
+    if (row.type === 'open') return t('shifts.openingNote')
+    return ''
+  }
+
   const kpis = [
     {
       key: 'open',
-      label: 'សាច់ប្រាក់ពេលបើកវេន',
+      label: t('shifts.kpiOpenCash'),
       value: formatKHR(openingCash),
       sub: summarySource
-        ? [formatTime(summarySource.openedAt), summarySource.cashierName].filter(Boolean).join(' · ') || 'វេន'
-        : 'មិនទាន់មានវេន',
+        ? [formatTime(summarySource.openedAt), summarySource.cashierName].filter(Boolean).join(' · ') ||
+          t('shifts.kpiShiftLabel')
+        : t('shifts.kpiNoShift'),
       icon: Wallet,
       dark: true,
     },
     {
       key: 'cashSales',
-      label: 'លក់ជាសាច់ប្រាក់',
+      label: t('shifts.kpiCashSales'),
       value: formatKHR(cashSales),
-      sub: `វិក្កយបត្រ ${salesCount}`,
+      sub: t('shifts.kpiReceiptsCount', { count: salesCount }),
       icon: Banknote,
       dark: false,
     },
     {
       key: 'movements',
-      label: 'ប្រាក់ចូល / ចេញ',
+      label: t('shifts.kpiMovements'),
       value: formatKHR(netCashMovement),
-      sub: `ប្រតិបត្តិការ ${cashMovements.filter((m) => m.type === 'in' || m.type === 'out').length}`,
+      sub: t('shifts.kpiMovementsCount', {
+        count: cashMovements.filter((m) => m.type === 'in' || m.type === 'out').length,
+      }),
       icon: RefreshCw,
       dark: false,
     },
     {
       key: 'expected',
-      label: 'សាច់ប្រាក់រំពឹងទុក',
+      label: t('shifts.kpiExpectedCash'),
       value: formatKHR(activeShift ? expectedCash : lastClosedShift?.countedCash || 0),
-      sub: activeShift ? activeShift.registerName || 'ថតលុយ' : 'វេនបានបិទ',
+      sub: activeShift
+        ? activeShift.registerName || t('shifts.kpiRegisterFallback')
+        : t('shifts.kpiShiftClosed'),
       icon: Package,
       dark: false,
     },
   ]
 
   const columns = [
-    { key: 'time', label: 'ម៉ោង', render: (row) => formatTime(row.time) },
-    { key: 'label', label: 'ប្រភេទ' },
-    { key: 'note', label: 'កំណត់សម្គាល់', render: (row) => row.note || '' },
+    { key: 'time', label: t('shifts.columns.time'), render: (row) => formatTime(row.time) },
+    { key: 'label', label: t('shifts.columns.type'), render: getMovementTypeLabel },
+    { key: 'note', label: t('shifts.columns.note'), render: getMovementNote },
     {
       key: 'amount',
-      label: 'ចំនួន',
+      label: t('shifts.columns.amount'),
       render: (row) => (
         <span className="font-medium">
           {row.amount >= 0 ? `+${formatKHR(row.amount)}` : formatKHR(row.amount)}
         </span>
       ),
     },
-    { key: 'actor', label: 'អ្នកអនុវត្ត' },
+    { key: 'actor', label: t('shifts.columns.actor') },
   ]
 
   return (
@@ -120,15 +140,15 @@ const ShiftSummary = ({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-xl font-bold text-[var(--color-ink)]">ចលនាសាច់ប្រាក់</h3>
+        <h3 className="text-xl font-bold text-[var(--color-ink)]">{t('shifts.movementsTitle')}</h3>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" disabled={!activeShift} onClick={onCashIn}>
             <Plus className="h-4 w-4" strokeWidth={1.8} />
-            <span>ប្រាក់ចូល</span>
+            <span>{t('shifts.cashInBtn')}</span>
           </Button>
           <Button variant="outline" size="sm" disabled={!activeShift} onClick={onCashOut}>
             <Minus className="h-4 w-4" strokeWidth={1.8} />
-            <span>ប្រាក់ចេញ</span>
+            <span>{t('shifts.cashOutBtn')}</span>
           </Button>
         </div>
       </div>
@@ -136,17 +156,21 @@ const ShiftSummary = ({
       <Table
         columns={columns}
         data={cashMovements}
-        emptyTitle="មិនទាន់មានចលនាសាច់ប្រាក់"
-        emptyDescription="ចលនាបើកវេន ប្រាក់ចូល និងប្រាក់ចេញនឹងបង្ហាញនៅទីនេះ"
+        emptyTitle={t('shifts.emptyTitle')}
+        emptyDescription={t('shifts.emptyDesc')}
       />
 
       {activeShift ? (
         <div className="flex items-center gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-white)] px-5 py-4">
           <Clock className="h-5 w-5 text-[var(--color-brand)]" strokeWidth={1.8} />
           <div>
-            <p className="text-sm font-bold text-[var(--color-ink)]">វេនកំពុងបើក</p>
+            <p className="text-sm font-bold text-[var(--color-ink)]">{t('shifts.activeBannerTitle')}</p>
             <p className="text-xs text-[var(--color-muted)]">
-              {[`វេន #${activeShift.id}`, activeShift.registerName, activeShift.cashierName]
+              {[
+                t('shifts.activeBannerMeta', { id: activeShift.id }),
+                activeShift.registerName,
+                activeShift.cashierName,
+              ]
                 .filter(Boolean)
                 .join(' · ')}
             </p>
@@ -156,9 +180,9 @@ const ShiftSummary = ({
         <div className="flex items-center gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-mint)] px-5 py-4">
           <Check className="h-5 w-5 text-[var(--color-brand)]" strokeWidth={1.8} />
           <div>
-            <p className="text-sm font-bold text-[var(--color-ink)]">វេនបានបិទ</p>
+            <p className="text-sm font-bold text-[var(--color-ink)]">{t('shifts.closedBannerTitle')}</p>
             <p className="text-xs text-[var(--color-muted)]">
-              ប្រាក់រាប់បាន {formatKHR(lastClosedShift.countedCash)}
+              {t('shifts.closedBannerCounted', { amount: formatKHR(lastClosedShift.countedCash) })}
             </p>
           </div>
         </div>

@@ -4,22 +4,25 @@ import Card from '../../../components/ui/Card'
 import Badge from '../../../components/ui/Badge'
 import Button from '../../../components/ui/Button'
 import { KITCHEN_COLUMNS } from '../../../config/constants'
+import { useI18n } from '../../../i18n'
 
 const KitchenTicketBoard = ({ tickets = [], onAdvanceTicket }) => {
+  const { t } = useI18n()
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
       {KITCHEN_COLUMNS.map((col) => {
-        const colTickets = tickets.filter((t) => t.status === col.id)
+        const colTickets = tickets.filter((tk) => tk.status === col.id)
         return (
           <Card key={col.id} className="p-4 space-y-3 min-h-[360px]">
             <div className="flex items-center justify-between gap-2 pb-1">
-              <h3 className="text-lg font-bold text-[var(--color-ink)]">{col.label}</h3>
+              <h3 className="text-lg font-bold text-[var(--color-ink)]">{t(col.labelKey)}</h3>
               <Badge tone={col.badgeTone}>{colTickets.length}</Badge>
             </div>
 
             {colTickets.length === 0 ? (
               <div className="rounded-[12px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)]/50 py-12 text-center text-xs text-[var(--color-muted)]">
-                គ្មានប័ណ្ណបញ្ជាទិញ
+                {t('tables.noTickets')}
               </div>
             ) : (
               colTickets.map((ticket) => (
@@ -31,7 +34,9 @@ const KitchenTicketBoard = ({ tickets = [], onAdvanceTicket }) => {
                     <span className="text-sm font-bold text-[var(--color-ink)]">
                       #{ticket.orderNumber} · {ticket.targetLabel}
                     </span>
-                    <span className="text-xs text-[var(--color-muted)]">{ticket.elapsedLabel || 'ឥឡូវនេះ'}</span>
+                    <span className="text-xs text-[var(--color-muted)]">
+                      {ticket.elapsedLabel || t('tables.justNow')}
+                    </span>
                   </div>
 
                   <ul className="space-y-1 text-sm text-[var(--color-text)]">
@@ -49,7 +54,7 @@ const KitchenTicketBoard = ({ tickets = [], onAdvanceTicket }) => {
                       className="w-full"
                     >
                       <Check className="h-4 w-4" strokeWidth={1.8} />
-                      <span>ចាប់ផ្តើមរៀបចំ</span>
+                      <span>{t('tables.startPreparing')}</span>
                     </Button>
                   ) : col.id === 'preparing' ? (
                     <Button
@@ -58,10 +63,10 @@ const KitchenTicketBoard = ({ tickets = [], onAdvanceTicket }) => {
                       className="w-full"
                     >
                       <Check className="h-4 w-4" strokeWidth={1.8} />
-                      <span>សម្គាល់ថារួចរាល់</span>
+                      <span>{t('tables.markReady')}</span>
                     </Button>
                   ) : (
-                    <Badge tone="mint">អាចយកបាន</Badge>
+                    <Badge tone="mint">{t('tables.readyForPickup')}</Badge>
                   )}
                 </div>
               ))

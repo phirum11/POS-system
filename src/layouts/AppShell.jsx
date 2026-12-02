@@ -7,9 +7,11 @@ import Dialog from '../components/ui/Dialog'
 import Button from '../components/ui/Button'
 import Toast from '../components/ui/Toast'
 import { useApp } from '../store/contexts'
+import { useI18n } from '../i18n'
 
 const AppShell = () => {
   const { notifications } = useApp()
+  const { t } = useI18n()
   const [notifOpen, setNotifOpen] = useState(false)
 
   return (
@@ -39,17 +41,17 @@ const AppShell = () => {
       <Dialog
         open={notifOpen}
         onClose={() => setNotifOpen(false)}
-        title="ការជូនដំណឹង"
-        subtitle="សកម្មភាព និងការព្រមានក្នុងប្រព័ន្ធ"
+        title={t('notificationsDialog.title')}
+        subtitle={t('notificationsDialog.subtitle')}
         footer={
           <Button variant="primary" onClick={() => setNotifOpen(false)} className="w-full">
-            បិទ
+            {t('common.close')}
           </Button>
         }
       >
         {notifications.length === 0 ? (
           <div className="rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center text-sm text-[var(--color-muted)]">
-            មិនទាន់មានការជូនដំណឹងថ្មីទេ
+            {t('notificationsDialog.empty')}
           </div>
         ) : (
           <ul className="space-y-2">

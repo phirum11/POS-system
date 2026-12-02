@@ -3,8 +3,10 @@ import { Check, FileText, Plus } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 
 const CashInDialog = ({ open, onClose, onConfirm }) => {
+  const { t } = useI18n()
   const [amount, setAmount] = useState('')
   const [note, setNote] = useState('')
 
@@ -22,23 +24,23 @@ const CashInDialog = ({ open, onClose, onConfirm }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="ប្រាក់ចូលថតលុយ"
-      subtitle="កត់ត្រាសាច់ប្រាក់បន្ថែមចូលថតលុយ"
+      title={t('shifts.cashInDialog.title')}
+      subtitle={t('shifts.cashInDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="cash-in-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>រក្សាទុក</span>
+            <span>{t('common.save')}</span>
           </Button>
         </>
       }
     >
       <form id="cash-in-form" onSubmit={handleSubmit} className="space-y-3">
         <Input
-          label="ចំនួនប្រាក់"
+          label={t('shifts.cashInDialog.amountLabel')}
           icon={Plus}
           type="number"
           min="0"
@@ -47,11 +49,11 @@ const CashInDialog = ({ open, onClose, onConfirm }) => {
           placeholder="0 ៛"
         />
         <Input
-          label="កំណត់សម្គាល់"
+          label={t('shifts.cashInDialog.noteLabel')}
           icon={FileText}
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="ឧ. បន្ថែមប្រាក់អាប់"
+          placeholder={t('shifts.cashInDialog.notePlaceholder')}
         />
       </form>
     </Dialog>

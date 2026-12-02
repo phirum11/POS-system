@@ -13,7 +13,7 @@ const Badge = ({ children, tone = 'mint', className }) => {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium leading-none whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-lg px-2.5 h-[30px] text-xs font-medium  whitespace-nowrap',
         TONE_CLASSES[tone] || TONE_CLASSES.neutral,
         className,
       )}

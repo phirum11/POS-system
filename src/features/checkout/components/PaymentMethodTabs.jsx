@@ -1,15 +1,18 @@
 import React from 'react'
 import { ArrowLeftRight, Banknote, CreditCard, QrCode } from 'lucide-react'
+import { useI18n } from '../../../i18n'
 import { cn } from '../../../utils/cn'
 
 const METHODS = [
-  { id: 'khqr', label: 'KHQR', icon: QrCode },
-  { id: 'cash', label: 'សាច់ប្រាក់', icon: Banknote },
-  { id: 'card', label: 'កាត', icon: CreditCard },
-  { id: 'split', label: 'បង់រួម', icon: ArrowLeftRight },
+  { id: 'khqr', labelKey: 'paymentMethods.khqr', icon: QrCode },
+  { id: 'cash', labelKey: 'paymentMethods.cash', icon: Banknote },
+  { id: 'card', labelKey: 'paymentMethods.card', icon: CreditCard },
+  { id: 'split', labelKey: 'paymentMethods.split', icon: ArrowLeftRight },
 ]
 
 const PaymentMethodTabs = ({ activeMethod, onChange }) => {
+  const { t } = useI18n()
+
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
       {METHODS.map((method) => {
@@ -28,7 +31,7 @@ const PaymentMethodTabs = ({ activeMethod, onChange }) => {
             )}
           >
             <Icon className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-            <span>{method.label}</span>
+            <span>{t(method.labelKey)}</span>
           </button>
         )
       })}

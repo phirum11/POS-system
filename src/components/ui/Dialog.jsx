@@ -1,8 +1,11 @@
 import React, { useEffect } from 'react'
 import { X } from 'lucide-react'
+import { useI18n } from '../../i18n'
 import { cn } from '../../utils/cn'
 
-const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = 'max-w-[570px]', className }) => {
+const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '670px', className }) => {
+  const { t } = useI18n()
+
   useEffect(() => {
     if (!open) return undefined
     const handleKey = (e) => {
@@ -16,7 +19,8 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#112e25]/35 backdrop-blur-[2px] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ backgroundColor: 'rgba(0, 0, 0, 0.3)' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.()
       }}
@@ -24,9 +28,9 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
       aria-modal="true"
     >
       <div
+        style={{ maxWidth, borderRadius: '24px', overflow: 'hidden' }}
         className={cn(
-          'w-full rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-2xl overflow-hidden',
-          maxWidth,
+          'w-full rounded-[24px]  border border-[var(--color-border)] bg-[var(--color-white)] shadow-2xl overflow-hidden ',
           className,
         )}
       >
@@ -38,7 +42,7 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
           <button
             type="button"
             onClick={onClose}
-            aria-label="បិទ"
+            aria-label={t('common.close')}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer transition-colors"
           >
             <X className="h-4 w-4" strokeWidth={2} />

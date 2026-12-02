@@ -4,9 +4,11 @@ import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const CloseShiftDialog = ({ open, onClose, expectedCash = 0, onConfirm }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
   const [countedCash, setCountedCash] = useState('')
 
   const countedNum = Number(countedCash) || 0
@@ -23,24 +25,29 @@ const CloseShiftDialog = ({ open, onClose, expectedCash = 0, onConfirm }) => {
     <Dialog
       open={open}
       onClose={onClose}
-      title="បិទវេន"
-      subtitle="រាប់សាច់ប្រាក់ និងផ្ទៀងផ្ទាត់មុនបិទវេន"
+      title={t('shifts.closeDialog.title')}
+      subtitle={t('shifts.closeDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="close-shift-form" variant="primary" className="flex-1">
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>បញ្ជាក់បិទវេន</span>
+            <span>{t('shifts.closeDialog.confirm')}</span>
           </Button>
         </>
       }
     >
       <form id="close-shift-form" onSubmit={handleSubmit} className="space-y-3">
-        <Input label="សាច់ប្រាក់រំពឹងទុក" icon={Wallet} readOnly value={formatKHR(expectedCash)} />
         <Input
-          label="សាច់ប្រាក់រាប់បាន"
+          label={t('shifts.closeDialog.expectedLabel')}
+          icon={Wallet}
+          readOnly
+          value={formatKHR(expectedCash)}
+        />
+        <Input
+          label={t('shifts.closeDialog.countedLabel')}
           icon={Banknote}
           type="number"
           min="0"
@@ -48,7 +55,12 @@ const CloseShiftDialog = ({ open, onClose, expectedCash = 0, onConfirm }) => {
           onChange={(e) => setCountedCash(e.target.value)}
           placeholder="0 ៛"
         />
-        <Input label="ភាពខុសគ្នា" icon={Check} readOnly value={formatKHR(difference)} />
+        <Input
+          label={t('shifts.closeDialog.diffLabel')}
+          icon={Check}
+          readOnly
+          value={formatKHR(difference)}
+        />
       </form>
     </Dialog>
   )

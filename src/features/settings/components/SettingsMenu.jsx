@@ -3,49 +3,54 @@ import { ChevronRight, Globe, Printer, RefreshCw, Store, Tag, Users } from 'luci
 import Card from '../../../components/ui/Card'
 import Badge from '../../../components/ui/Badge'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 
 const SettingsMenu = ({ settings, isOnline, onOpenSection }) => {
+  const { t } = useI18n()
+
   const items = [
     {
       id: 'storeInfo',
-      title: 'ព័ត៌មានហាង',
-      description: 'ឈ្មោះហាង ប្រភេទអាជីវកម្ម សាខា និងចំណុចលក់',
-      badge: settings?.storeInfo?.name || 'មិនទាន់កំណត់',
+      title: t('settings.storeInfo.title'),
+      description: t('settings.storeInfo.description'),
+      badge: settings?.storeInfo?.name || t('settings.notConfigured'),
       icon: Store,
     },
     {
       id: 'languageCurrency',
-      title: 'ភាសា និងរូបិយប័ណ្ណ',
-      description: 'ភាសាខ្មែរ · KHR / USD · អត្រាប្តូរប្រាក់',
+      title: t('settings.languageCurrency.title'),
+      description: t('settings.languageCurrency.description'),
       badge: settings?.languageCurrency?.language === 'en' ? 'English' : 'ខ្មែរ',
       icon: Globe,
     },
     {
       id: 'taxPricing',
-      title: 'ពន្ធ និងតម្លៃ',
-      description: 'ពន្ធលើការលក់ បញ្ចុះតម្លៃ និងការបង្គត់តម្លៃ',
-      badge: settings?.taxPricing?.taxMode || 'កំណត់តាមហាង',
+      title: t('settings.taxPricing.title'),
+      description: t('settings.taxPricing.description'),
+      badge: settings?.taxPricing?.taxMode || t('settings.taxPricing.defaultBadge'),
       icon: Tag,
     },
     {
       id: 'hardwareReceipt',
-      title: 'ឧបករណ៍ និងបង្កាន់ដៃ',
-      description: 'ម៉ាស៊ីនបោះពុម្ព ម៉ាស៊ីនស្កេន ថតលុយ និងទម្រង់បង្កាន់ដៃ',
-      badge: settings?.hardwareReceipt?.printer ? 'បានភ្ជាប់' : 'មិនទាន់ភ្ជាប់',
+      title: t('settings.hardwareReceipt.title'),
+      description: t('settings.hardwareReceipt.description'),
+      badge: settings?.hardwareReceipt?.printer
+        ? t('settings.hardwareReceipt.connectedBadge')
+        : t('settings.hardwareReceipt.disconnectedBadge'),
       icon: Printer,
     },
     {
       id: 'staffPermissions',
-      title: 'ក្រុមការងារ និងសិទ្ធិ',
-      description: 'អ្នកគិតលុយ ប្រធានវេន អ្នកគ្រប់គ្រង និងម្ចាស់ហាង',
-      badge: 'តួនាទី ៤',
+      title: t('settings.staffPermissions.title'),
+      description: t('settings.staffPermissions.description'),
+      badge: t('settings.staffPermissions.badge'),
       icon: Users,
     },
     {
       id: 'sync',
-      title: 'ការធ្វើសមកាលកម្ម',
-      description: 'លក់ជាសាច់ប្រាក់ពេលគ្មានអ៊ីនធឺណិត និងធ្វើទិន្នន័យពេលភ្ជាប់វិញ',
-      badge: isOnline ? 'បានធ្វើសមកាលកម្ម' : 'ក្រៅបណ្តាញ',
+      title: t('settings.sync.title'),
+      description: t('settings.sync.description'),
+      badge: isOnline ? t('settings.sync.syncedBadge') : t('settings.sync.offlineBadge'),
       icon: RefreshCw,
     },
   ]
@@ -70,7 +75,7 @@ const SettingsMenu = ({ settings, isOnline, onOpenSection }) => {
               <Badge tone="mint">{item.badge}</Badge>
               <Button variant="outline" size="sm" onClick={() => onOpenSection?.(item.id)}>
                 <ChevronRight className="h-4 w-4" />
-                <span>បើកការកំណត់</span>
+                <span>{t('settings.openSection')}</span>
               </Button>
             </div>
           </Card>

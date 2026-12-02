@@ -15,6 +15,7 @@ import {
 import { INVENTORY_TABS } from '../config/constants'
 import { useApp } from '../store/contexts'
 import { useCurrency } from '../hooks/useCurrency'
+import { useI18n } from '../i18n'
 
 const InventoryPage = () => {
   const {
@@ -29,6 +30,7 @@ const InventoryPage = () => {
     notify,
   } = useApp()
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
 
   const [activeTab, setActiveTab] = useState('stock')
   const [query, setQuery] = useState('')
@@ -39,8 +41,16 @@ const InventoryPage = () => {
   const [poOpen, setPoOpen] = useState(false)
   const [lowOpen, setLowOpen] = useState(false)
 
+  const inventoryTabs = useMemo(
+    () => INVENTORY_TABS.map((item) => ({ ...item, label: t(item.labelKey) })),
+    [t],
+  )
+
   const lowStockItems = useMemo(
-    () => inventory.filter((item) => (Number(item.quantity) || 0) > 0 && (Number(item.quantity) || 0) <= (Number(item.minQuantity) || 5)),
+    () =>
+      inventory.filter(
+        (item) => (Number(item.quantity) || 0) > 0 && (Number(item.quantity) || 0) <= (Number(item.minQuantity) || 5),
+      ),
     [inventory],
   )
   const outOfStockCount = useMemo(
@@ -63,7 +73,7 @@ const InventoryPage = () => {
   const kpis = [
     {
       key: 'count',
-      label: 'ទំនិញក្នុងបញ្ជី',
+      label: t('inventory.kpiInCatalog'),
       value: String(inventory.length),
       sub: branch?.name || '',
       icon: Package,
@@ -71,27 +81,27 @@ const InventoryPage = () => {
     },
     {
       key: 'low',
-      label: 'ស្តុកទាប',
+      label: t('inventory.kpiLow'),
       value: String(lowStockItems.length),
-      sub: 'ត្រូវការបញ្ជាទិញ',
+      sub: t('inventory.kpiLowSub'),
       subTone: 'text-[var(--color-red)]',
       icon: TriangleAlert,
       dark: false,
     },
     {
       key: 'out',
-      label: 'អស់ពីស្តុក',
+      label: t('inventory.kpiOut'),
       value: String(outOfStockCount),
-      sub: 'ត្រូវបំពេញស្តុក',
+      sub: t('inventory.kpiOutSub'),
       subTone: 'text-[var(--color-red)]',
       icon: LayoutGrid,
       dark: false,
     },
     {
       key: 'value',
-      label: 'តម្លៃស្តុក',
+      label: t('inventory.kpiValue'),
       value: formatKHR(totalStockValue),
-      sub: 'តម្លៃទិញសរុប',
+      sub: t('inventory.kpiValueSub'),
       subTone: 'text-[var(--color-brand)]',
       icon: Wallet,
       dark: false,
@@ -102,15 +112,15 @@ const InventoryPage = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">ស្តុកទំនិញ</h1>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">
-            តាមដានស្តុកទំនិញតាមសាខា និងអ្នកផ្គត់ផ្គង់
-          </p>
+          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
+            {t('inventory.title')}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">{t('inventory.subtitle')}</p>
         </div>
 
         <Button variant="primary" onClick={() => setReceiveOpen(true)}>
           <Plus className="h-4 w-4" strokeWidth={2} />
-          <span>ទទួលទំនិញ</span>
+          <span>{t('inventory.receiveStock')}</span>
         </Button>
       </div>
 
@@ -156,26 +166,26 @@ const InventoryPage = () => {
         })}
       </div>
 
-      <Tabs items={INVENTORY_TABS} activeKey={activeTab} onChange={setActiveTab} />
+      <Tabs items={inventoryTabs} activeKey={activeTab} onChange={setActiveTab} />
 
       {activeTab === 'stock' ? (
         <div className="flex flex-wrap items-center gap-2.5">
           <SearchInput
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="ស្វែងរកឈ្មោះ ឬលេខ SKU"
+            placeholder={t('inventory.searchPlaceholder')}
           />
           <Button variant="outline" onClick={() => setLowOpen(true)}>
             <TriangleAlert className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
-            <span>ស្តុកទាប</span>
+            <span>{t('inventory.lowStockBtn')}</span>
           </Button>
           <Button variant="outline" onClick={() => setAdjustOpen(true)}>
             <Pencil className="h-4 w-4" strokeWidth={1.8} />
-            <span>កែចំនួន</span>
+            <span>{t('inventory.adjustBtn')}</span>
           </Button>
           <Button variant="outline" onClick={() => setTransferOpen(true)}>
             <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
-            <span>ផ្ទេរស្តុក</span>
+            <span>{t('inventory.transferBtn')}</span>
           </Button>
         </div>
       ) : null}
@@ -195,7 +205,7 @@ const InventoryPage = () => {
         <div>
           <Button variant="primary" onClick={() => setPoOpen(true)}>
             <Plus className="h-4 w-4" strokeWidth={2} />
-            <span>បញ្ជាទិញពីអ្នកផ្គត់ផ្គង់</span>
+            <span>{t('inventory.poBtn')}</span>
           </Button>
         </div>
       ) : null}
@@ -206,7 +216,7 @@ const InventoryPage = () => {
         branchName={branch?.name || ''}
         onConfirm={(payload) => {
           receiveStock(payload)
-          notify('បានកត់ត្រាការទទួលទំនិញ')
+          notify(t('inventory.receivedToast'))
         }}
       />
       <AdjustStockDialog
@@ -219,7 +229,7 @@ const InventoryPage = () => {
         initialItem={selectedStock}
         onConfirm={(payload) => {
           adjustStock(payload)
-          notify('បានកែចំនួនស្តុក')
+          notify(t('inventory.adjustedToast'))
         }}
       />
       <TransferStockDialog
@@ -227,7 +237,7 @@ const InventoryPage = () => {
         onClose={() => setTransferOpen(false)}
         onConfirm={(payload) => {
           transferStock(payload)
-          notify('បានកត់ត្រាការផ្ទេរស្តុក')
+          notify(t('inventory.transferredToast'))
         }}
       />
       <PurchaseOrderDialog
@@ -235,7 +245,7 @@ const InventoryPage = () => {
         onClose={() => setPoOpen(false)}
         onConfirm={(payload) => {
           addPurchaseOrder(payload)
-          notify('បានបង្កើតការបញ្ជាទិញ')
+          notify(t('inventory.poCreatedToast'))
         }}
       />
       <LowStockDialog open={lowOpen} onClose={() => setLowOpen(false)} items={lowStockItems} />

@@ -1,9 +1,11 @@
 import React from 'react'
 import { Package, Plus } from 'lucide-react'
 import { useCurrency } from '../../../hooks/useCurrency'
+import { useI18n } from '../../../i18n'
 
 const ProductCard = ({ product, onAdd, onSelectOptions }) => {
   const { formatKHR } = useCurrency()
+  const { t } = useI18n()
 
   return (
     <div
@@ -34,7 +36,7 @@ const ProductCard = ({ product, onAdd, onSelectOptions }) => {
               e.stopPropagation()
               onAdd?.(product)
             }}
-            aria-label={`បន្ថែម ${product.name}`}
+            aria-label={t('register.addProductAria', { name: product.name })}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-mint)] text-[var(--color-brand)] hover:bg-[var(--color-brand)] hover:text-white transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" strokeWidth={2} />

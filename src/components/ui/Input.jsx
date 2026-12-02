@@ -10,7 +10,7 @@ const Input = React.forwardRef(
         ) : null}
         <div className="relative flex items-center">
           {Icon ? (
-            <span className="pointer-events-none absolute left-3.5 flex items-center text-[var(--color-muted)]">
+            <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[var(--color-muted)]">
               <Icon className="h-4 w-4" strokeWidth={1.8} />
             </span>
           ) : null}

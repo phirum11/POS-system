@@ -3,20 +3,22 @@ import { Check, ListFilter } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Select from '../../../components/ui/Select'
 import Button from '../../../components/ui/Button'
+import { useI18n } from '../../../i18n'
 
 const MembershipTiersDialog = ({ open, onClose, initialTier = 'all', onApply }) => {
+  const { t } = useI18n()
   const [tier, setTier] = useState(initialTier)
 
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      title="កម្រិតសមាជិក"
-      subtitle="ជ្រើសកម្រិតសមាជិកសម្រាប់ត្រងបញ្ជី"
+      title={t('customers.tiersDialog.title')}
+      subtitle={t('customers.tiersDialog.subtitle')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} className="min-w-[110px]">
-            បោះបង់
+            {t('common.cancel')}
           </Button>
           <Button
             variant="primary"
@@ -27,21 +29,21 @@ const MembershipTiersDialog = ({ open, onClose, initialTier = 'all', onApply }) 
             className="flex-1"
           >
             <Check className="h-4 w-4" strokeWidth={1.8} />
-            <span>អនុវត្ត</span>
+            <span>{t('common.apply')}</span>
           </Button>
         </>
       }
     >
       <Select
-        label="កម្រិតសមាជិក"
+        label={t('customers.tiersDialog.label')}
         icon={ListFilter}
         value={tier}
         onChange={(e) => setTier(e.target.value)}
         options={[
-          { value: 'all', label: 'កម្រិតទាំងអស់' },
-          { value: 'gold', label: 'មាស' },
-          { value: 'silver', label: 'ប្រាក់' },
-          { value: 'basic', label: 'មូលដ្ឋាន' },
+          { value: 'all', label: t('customers.tiers.all') },
+          { value: 'gold', label: t('customers.tiers.gold') },
+          { value: 'silver', label: t('customers.tiers.silver') },
+          { value: 'basic', label: t('customers.tiers.basic') },
         ]}
       />
     </Dialog>

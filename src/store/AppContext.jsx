@@ -1,15 +1,27 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { DEFAULT_EXCHANGE_RATE } from '../config/constants'
+import { normalizeLanguage } from '../i18n'
 import { AppContext } from './contexts'
 
-const INITIAL_SETTINGS = {
+const LANGUAGE_STORAGE_KEY = 'khmer-pos:language'
+
+function readStoredLanguage() {
+  if (typeof window === 'undefined') return 'km'
+  try {
+    return normalizeLanguage(window.localStorage.getItem(LANGUAGE_STORAGE_KEY))
+  } catch {
+    return 'km'
+  }
+}
+
+const createInitialSettings = () => ({
   storeInfo: {
     name: '',
     businessType: '',
     branchSummary: '',
   },
   languageCurrency: {
-    language: 'km',
+    language: readStoredLanguage(),
     currencyDisplay: 'KHR',
     exchangeRate: DEFAULT_EXCHANGE_RATE,
   },
@@ -33,7 +45,7 @@ const INITIAL_SETTINGS = {
     pendingCount: 0,
     lastSyncedAt: null,
   },
-}
+})
 
 export const AppProvider = ({ children }) => {
   const [branch, setBranch] = useState(null)
@@ -52,14 +64,26 @@ export const AppProvider = ({ children }) => {
   const [transfers, setTransfers] = useState([])
   const [tables, setTables] = useState([])
   const [kitchenTickets, setKitchenTickets] = useState([])
-  const [settings, setSettings] = useState(INITIAL_SETTINGS)
+  const [settings, setSettings] = useState(createInitialSettings)
+
+  const activeLanguage = normalizeLanguage(settings.languageCurrency.language)
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = activeLanguage
+    }
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, activeLanguage)
+      } catch {
+        // Ignore storage write restrictions
+      }
+    }
+  }, [activeLanguage])
 
   const notify = useCallback((message, tone = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
     setToasts((prev) => [...prev, { id, message, tone }])
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id))
-    }, 3200)
   }, [])
 
   const dismissToast = useCallback((id) => {
@@ -77,11 +101,16 @@ export const AppProvider = ({ children }) => {
   }, [])
 
   const updateSettingsSection = useCallback((section, payload) => {
+    const normalizedPayload =
+      section === 'languageCurrency' && payload && 'language' in payload
+        ? { ...payload, language: normalizeLanguage(payload.language) }
+        : payload
+
     setSettings((prev) => ({
       ...prev,
       [section]: {
         ...prev[section],
-        ...payload,
+        ...normalizedPayload,
       },
     }))
 
@@ -214,7 +243,7 @@ export const AppProvider = ({ children }) => {
       setSettings,
       updateSettingsSection,
       toggleLanguage,
-      language: settings.languageCurrency.language,
+      language: activeLanguage,
       currency: settings.languageCurrency.currencyDisplay,
       exchangeRate: Number(settings.languageCurrency.exchangeRate) || DEFAULT_EXCHANGE_RATE,
       isOnline: settings.sync.status === 'connected',
@@ -248,6 +277,7 @@ export const AppProvider = ({ children }) => {
       kitchenTickets,
       advanceKitchenTicket,
       settings,
+      activeLanguage,
       updateSettingsSection,
       toggleLanguage,
     ],

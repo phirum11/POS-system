@@ -2,61 +2,78 @@ import React from 'react'
 import { ChevronRight } from 'lucide-react'
 import Table from '../../../components/ui/Table'
 import Badge from '../../../components/ui/Badge'
+import { useI18n } from '../../../i18n'
 
 const InventoryTable = ({ activeTab = 'stock', stockItems = [], suppliers = [], transfers = [], onSelectStock }) => {
+  const { t } = useI18n()
+
   if (activeTab === 'suppliers') {
     const supplierCols = [
-      { key: 'name', label: 'អ្នកផ្គត់ផ្គង់', render: (row) => <span className="font-medium">{row.name}</span> },
-      { key: 'phone', label: 'ទំនាក់ទំនង' },
-      { key: 'categoryLabel', label: 'ប្រភេទទំនិញ' },
-      { key: 'lastOrderAt', label: 'ការទទួលចុងក្រោយ' },
+      {
+        key: 'name',
+        label: t('inventory.supplierCols.name'),
+        render: (row) => <span className="font-medium">{row.name}</span>,
+      },
+      { key: 'phone', label: t('inventory.supplierCols.phone') },
+      { key: 'categoryLabel', label: t('inventory.supplierCols.category') },
+      { key: 'lastOrderAt', label: t('inventory.supplierCols.lastOrder') },
       {
         key: 'status',
-        label: 'ស្ថានភាព',
-        render: (row) => <Badge tone="mint">{row.statusLabel || 'សកម្ម'}</Badge>,
+        label: t('inventory.supplierCols.status'),
+        render: (row) => <Badge tone="mint">{row.statusLabel || t('inventory.statusActive')}</Badge>,
       },
     ]
     return (
       <Table
         columns={supplierCols}
         data={suppliers}
-        emptyTitle="មិនទាន់មានអ្នកផ្គត់ផ្គង់"
-        emptyDescription="បញ្ជីអ្នកផ្គត់ផ្គង់នឹងបង្ហាញនៅទីនេះ"
+        emptyTitle={t('inventory.suppliersEmptyTitle')}
+        emptyDescription={t('inventory.suppliersEmptyDesc')}
       />
     )
   }
 
   if (activeTab === 'transfers') {
     const transferCols = [
-      { key: 'code', label: 'លេខផ្ទេរ', render: (row) => <span className="font-medium">{row.code || row.id}</span> },
-      { key: 'fromBranch', label: 'ពីសាខា' },
-      { key: 'toBranch', label: 'ទៅសាខា' },
-      { key: 'itemSummary', label: 'ទំនិញ' },
+      {
+        key: 'code',
+        label: t('inventory.transferCols.code'),
+        render: (row) => <span className="font-medium">{row.code || row.id}</span>,
+      },
+      { key: 'fromBranch', label: t('inventory.transferCols.fromBranch') },
+      { key: 'toBranch', label: t('inventory.transferCols.toBranch') },
+      { key: 'itemSummary', label: t('inventory.transferCols.items') },
       {
         key: 'status',
-        label: 'ស្ថានភាព',
-        render: (row) => <Badge tone="mint">{row.statusLabel || 'បានផ្ទេរ'}</Badge>,
+        label: t('inventory.transferCols.status'),
+        render: (row) => (
+          <Badge tone="mint">{row.statusLabel || t('inventory.statusTransferred')}</Badge>
+        ),
       },
     ]
     return (
       <Table
         columns={transferCols}
         data={transfers}
-        emptyTitle="មិនទាន់មានប្រវត្តិផ្ទេរស្តុក"
-        emptyDescription="ការផ្ទេរស្តុករវាងសាខានឹងបង្ហាញនៅទីនេះ"
+        emptyTitle={t('inventory.transfersEmptyTitle')}
+        emptyDescription={t('inventory.transfersEmptyDesc')}
       />
     )
   }
 
   const stockCols = [
-    { key: 'name', label: 'ផលិតផល', render: (row) => <span className="font-medium">{row.name}</span> },
-    { key: 'sku', label: 'SKU' },
-    { key: 'branchName', label: 'សាខា' },
-    { key: 'quantity', label: 'ចំនួនមាន' },
-    { key: 'minQuantity', label: 'ចំនួនអប្បបរមា' },
+    {
+      key: 'name',
+      label: t('inventory.stockCols.product'),
+      render: (row) => <span className="font-medium">{row.name}</span>,
+    },
+    { key: 'sku', label: t('inventory.stockCols.sku') },
+    { key: 'branchName', label: t('inventory.stockCols.branch') },
+    { key: 'quantity', label: t('inventory.stockCols.quantity') },
+    { key: 'minQuantity', label: t('inventory.stockCols.minQuantity') },
     {
       key: 'status',
-      label: 'ស្ថានភាព',
+      label: t('inventory.stockCols.status'),
       render: (row) => {
         const qty = Number(row.quantity) || 0
         const min = Number(row.minQuantity) || 5
@@ -65,7 +82,11 @@ const InventoryTable = ({ activeTab = 'stock', stockItems = [], suppliers = [], 
         return (
           <div className="flex items-center justify-between gap-2">
             <Badge tone={isOut ? 'red' : isLow ? 'amber' : 'mint'}>
-              {isOut ? 'អស់ពីស្តុក' : isLow ? 'ស្តុកដែលនៅសល់តិច' : 'មានក្នុងស្តុក'}
+              {isOut
+                ? t('inventory.statusOut')
+                : isLow
+                  ? t('inventory.statusLow')
+                  : t('inventory.statusInStock')}
             </Badge>
             <ChevronRight className="h-4 w-4 text-[var(--color-muted)]" />
           </div>
@@ -79,8 +100,8 @@ const InventoryTable = ({ activeTab = 'stock', stockItems = [], suppliers = [], 
       columns={stockCols}
       data={stockItems}
       onRowClick={onSelectStock}
-      emptyTitle="មិនទាន់មានទិន្នន័យនៅក្នុងស្តុក"
-      emptyDescription="ស្តុកទំនិញតាមសាខានីមួយៗនឹងត្រូវបានបង្ហាញនៅទីនេះ"
+      emptyTitle={t('inventory.stockEmptyTitle')}
+      emptyDescription={t('inventory.stockEmptyDesc')}
     />
   )
 }

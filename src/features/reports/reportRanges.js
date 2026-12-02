@@ -1,9 +1,9 @@
 export const DEFAULT_REPORT_RANGE = '7d'
 
 export const REPORT_RANGES = {
-  today: { label: 'ថ្ងៃនេះ', days: 1 },
-  '7d': { label: '៧ ថ្ងៃចុងក្រោយ', days: 7 },
-  '30d': { label: '៣០ ថ្ងៃចុងក្រោយ', days: 30 },
+  today: { labelKey: 'reportRanges.today', label: 'ថ្ងៃនេះ', days: 1 },
+  '7d': { labelKey: 'reportRanges.7d', label: '៧ ថ្ងៃចុងក្រោយ', days: 7 },
+  '30d': { labelKey: 'reportRanges.30d', label: '៣០ ថ្ងៃចុងក្រោយ', days: 30 },
 }
 
 export function filterTransactionsByRange(transactions, range, now = new Date()) {
