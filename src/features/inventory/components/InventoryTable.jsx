@@ -1,10 +1,19 @@
 import React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
 import Table from '../../../components/ui/Table'
 import Badge from '../../../components/ui/Badge'
+import Button from '../../../components/ui/Button'
 import { useI18n } from '../../../i18n'
 
-const InventoryTable = ({ activeTab = 'stock', stockItems = [], suppliers = [], transfers = [], onSelectStock }) => {
+const InventoryTable = ({
+  activeTab = 'stock',
+  stockItems = [],
+  suppliers = [],
+  transfers = [],
+  onSelectStock,
+  onEditStock,
+  onDeleteStock,
+}) => {
   const { t } = useI18n()
 
   if (activeTab === 'suppliers') {
@@ -80,18 +89,50 @@ const InventoryTable = ({ activeTab = 'stock', stockItems = [], suppliers = [], 
         const isOut = qty <= 0
         const isLow = qty > 0 && qty <= min
         return (
-          <div className="flex items-center justify-between gap-2">
-            <Badge tone={isOut ? 'red' : isLow ? 'amber' : 'mint'}>
-              {isOut
-                ? t('inventory.statusOut')
-                : isLow
-                  ? t('inventory.statusLow')
-                  : t('inventory.statusInStock')}
-            </Badge>
-            <ChevronRight className="h-4 w-4 text-[var(--color-muted)]" />
-          </div>
+          <Badge tone={isOut ? 'red' : isLow ? 'amber' : 'mint'}>
+            {isOut
+              ? t('inventory.statusOut')
+              : isLow
+                ? t('inventory.statusLow')
+                : t('inventory.statusInStock')}
+          </Badge>
         )
       },
+    },
+    {
+      key: 'actions',
+      label: t('inventory.stockCols.actions'),
+      headerClassName: 'text-right',
+      cellClassName: 'text-right',
+      render: (row) => (
+        <div className="flex justify-end gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            title={t('inventory.editStock')}
+            aria-label={t('inventory.editStock')}
+            onClick={(event) => {
+              event.stopPropagation()
+              onEditStock?.(row)
+            }}
+          >
+            <Pencil className="h-4 w-4" strokeWidth={1.8} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-[var(--color-red)]"
+            title={t('inventory.deleteStock')}
+            aria-label={t('inventory.deleteStock')}
+            onClick={(event) => {
+              event.stopPropagation()
+              onDeleteStock?.(row)
+            }}
+          >
+            <Trash2 className="h-4 w-4" strokeWidth={1.8} />
+          </Button>
+        </div>
+      ),
     },
   ]
 

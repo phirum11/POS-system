@@ -2,8 +2,6 @@ import React, { useState } from 'react'
 import { Wallet } from 'lucide-react'
 import Button from '../components/ui/Button'
 import {
-  CashInDialog,
-  CashOutDialog,
   CloseShiftDialog,
   OpenShiftDialog,
   ShiftSummary,
@@ -22,13 +20,10 @@ const ShiftsPage = () => {
     expectedCash,
     openShift,
     closeShift,
-    addCashMovement,
   } = useShift()
 
   const [openModal, setOpenModal] = useState(false)
   const [closeModal, setCloseModal] = useState(false)
-  const [cashInOpen, setCashInOpen] = useState(false)
-  const [cashOutOpen, setCashOutOpen] = useState(false)
 
   return (
     <div className="space-y-4">
@@ -55,8 +50,6 @@ const ShiftsPage = () => {
         cashMovements={cashMovements}
         netCashMovement={netCashMovement}
         expectedCash={expectedCash}
-        onCashIn={() => setCashInOpen(true)}
-        onCashOut={() => setCashOutOpen(true)}
       />
 
       <OpenShiftDialog
@@ -82,23 +75,6 @@ const ShiftsPage = () => {
         }}
       />
 
-      <CashInDialog
-        open={cashInOpen}
-        onClose={() => setCashInOpen(false)}
-        onConfirm={(payload) => {
-          addCashMovement({ ...payload, actor: currentUser?.name || '' })
-          notify(t('shifts.cashInToast'))
-        }}
-      />
-
-      <CashOutDialog
-        open={cashOutOpen}
-        onClose={() => setCashOutOpen(false)}
-        onConfirm={(payload) => {
-          addCashMovement({ ...payload, actor: currentUser?.name || '' })
-          notify(t('shifts.cashOutToast'))
-        }}
-      />
     </div>
   )
 }

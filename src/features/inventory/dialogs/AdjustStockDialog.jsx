@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Check, Package, Pencil } from 'lucide-react'
+import { Boxes, Check, Hash, Package, Pencil, Store } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
@@ -7,15 +7,44 @@ import { useI18n } from '../../../i18n'
 
 const AdjustStockDialog = ({ open, onClose, initialItem = null, onConfirm }) => {
   const { t } = useI18n()
-  const [sku, setSku] = useState(initialItem?.sku || '')
+  const [name, setName] = useState(initialItem?.name ?? '')
+  const [sku, setSku] = useState(initialItem?.sku ?? '')
+  const [branchName, setBranchName] = useState(initialItem?.branchName ?? '')
   const [quantity, setQuantity] = useState(
     initialItem?.quantity !== undefined ? String(initialItem.quantity) : '',
+  )
+  const [minQuantity, setMinQuantity] = useState(
+    initialItem?.minQuantity !== undefined ? String(initialItem.minQuantity) : '',
   )
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!sku.trim()) return
-    onConfirm?.({ sku: sku.trim(), quantity: Number(quantity) || 0 })
+    const nextQuantity = Number(quantity)
+    const nextMinQuantity = Number(minQuantity)
+    if (
+      !name.trim() ||
+      !sku.trim() ||
+      !branchName.trim() ||
+      quantity.trim() === '' ||
+      minQuantity.trim() === '' ||
+      !Number.isFinite(nextQuantity) ||
+      !Number.isFinite(nextMinQuantity) ||
+      nextQuantity < 0 ||
+      nextMinQuantity < 0
+    ) {
+      return
+    }
+
+    onConfirm?.({
+      inventoryId: initialItem?.id,
+      productId: initialItem?.productId,
+      originalSku: initialItem?.sku ?? sku.trim(),
+      name: name.trim(),
+      sku: sku.trim(),
+      branchName: branchName.trim(),
+      quantity: nextQuantity,
+      minQuantity: nextMinQuantity,
+    })
     onClose?.()
   }
 
@@ -37,22 +66,47 @@ const AdjustStockDialog = ({ open, onClose, initialItem = null, onConfirm }) => 
         </>
       }
     >
-      <form id="adjust-stock-form" onSubmit={handleSubmit} className="space-y-3">
+      <form id="adjust-stock-form" onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Input
-          label={t('inventory.adjustDialog.skuLabel')}
+          label={t('inventory.stockCols.product')}
           icon={Package}
-          value={sku}
-          onChange={(e) => setSku(e.target.value)}
-          placeholder={t('inventory.adjustDialog.skuPlaceholder')}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
         />
         <Input
-          label={t('inventory.adjustDialog.quantityLabel')}
+          label={t('inventory.stockCols.sku')}
+          icon={Hash}
+          value={sku}
+          onChange={(e) => setSku(e.target.value)}
+          required
+        />
+        <Input
+          label={t('inventory.stockCols.branch')}
+          icon={Store}
+          value={branchName}
+          onChange={(e) => setBranchName(e.target.value)}
+          required
+        />
+        <Input
+          label={t('inventory.stockCols.quantity')}
           icon={Pencil}
           type="number"
           min="0"
           value={quantity}
           onChange={(e) => setQuantity(e.target.value)}
           placeholder="0"
+          required
+        />
+        <Input
+          label={t('inventory.stockCols.minQuantity')}
+          icon={Boxes}
+          type="number"
+          min="0"
+          value={minQuantity}
+          onChange={(e) => setMinQuantity(e.target.value)}
+          placeholder="0"
+          required
         />
       </form>
     </Dialog>

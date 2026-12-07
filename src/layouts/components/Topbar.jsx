@@ -15,6 +15,8 @@ const Topbar = ({ onOpenNotifications }) => {
 
   const branchName = branch?.name || settings?.storeInfo?.branchSummary || ''
   const registerName = registerLabel || settings?.hardwareReceipt?.cashDrawer || ''
+  const languageFlag = language === 'km' ? '/flags/kh.svg' : '/flags/gb.svg'
+  const languageLabel = language === 'km' ? 'ខ្មែរ' : 'EN'
 
   return (
     <>
@@ -45,7 +47,6 @@ const Topbar = ({ onOpenNotifications }) => {
               <span>{branchName}</span>
             </button>
           ) : null}
-          {registerName ? <span className="text-sm text-[var(--color-muted)]">{registerName}</span> : null}
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -73,7 +74,10 @@ const Topbar = ({ onOpenNotifications }) => {
             aria-label={t('common.switchLanguage')}
             className="flex h-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
           >
-            {language === 'km' ? 'ខ្មែរ' : 'EN'}
+            <span className="flex items-center gap-2">
+              <img src={languageFlag} alt="" className="h-4 w-6 rounded-[2px] object-cover" />
+              <span>{languageLabel}</span>
+            </span>
           </button>
         </div>
       </header>
@@ -99,7 +103,10 @@ const Topbar = ({ onOpenNotifications }) => {
             aria-label={t('common.switchLanguage')}
             className="flex h-9 items-center justify-center rounded-[10px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-2.5 text-xs font-medium text-white cursor-pointer"
           >
-            {language === 'km' ? 'ខ្មែរ' : 'EN'}
+            <span className="flex items-center gap-2">
+              <img src={languageFlag} alt="" className="h-4 w-6 rounded-[2px] object-cover" />
+              <span>{languageLabel}</span>
+            </span>
           </button>
 
           <button

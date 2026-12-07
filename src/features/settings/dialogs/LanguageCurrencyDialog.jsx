@@ -50,8 +50,24 @@ const LanguageCurrencyDialog = ({ open, onClose, initialValue, onSave }) => {
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
           options={[
-            { value: 'km', label: 'ខ្មែរ' },
-            { value: 'en', label: 'English' },
+            {
+              value: 'km',
+              label: (
+                <span className="flex items-center gap-2">
+                  <img src="/flags/kh.svg" alt="" className="h-4 w-6 rounded-[2px] object-cover" />
+                  <span>ខ្មែរ</span>
+                </span>
+              ),
+            },
+            {
+              value: 'en',
+              label: (
+                <span className="flex items-center gap-2">
+                  <img src="/flags/gb.svg" alt="" className="h-4 w-6 rounded-[2px] object-cover" />
+                  <span>English</span>
+                </span>
+              ),
+            },
           ]}
         />
         <Select

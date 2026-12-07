@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
-import { Banknote, Check, Clock, Minus, Package, Plus, RefreshCw, Wallet } from 'lucide-react'
+import { Banknote, Check, Clock, Package, RefreshCw, Wallet } from 'lucide-react'
 import Card from '../../../components/ui/Card'
-import Button from '../../../components/ui/Button'
 import Table from '../../../components/ui/Table'
 import Pagination from '../../../components/ui/Pagination'
 import { useCurrency } from '../../../hooks/useCurrency'
@@ -14,8 +13,6 @@ const ShiftSummary = ({
   cashMovements = [],
   netCashMovement = 0,
   expectedCash = 0,
-  onCashIn,
-  onCashOut,
 }) => {
   const { formatKHR } = useCurrency()
   const [page, setPage] = useState(1)
@@ -147,16 +144,6 @@ const ShiftSummary = ({
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-xl font-bold text-[var(--color-ink)]">{t('shifts.movementsTitle')}</h3>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" disabled={!activeShift} onClick={onCashIn}>
-            <Plus className="h-4 w-4" strokeWidth={1.8} />
-            <span>{t('shifts.cashInBtn')}</span>
-          </Button>
-          <Button variant="outline" size="sm" disabled={!activeShift} onClick={onCashOut}>
-            <Minus className="h-4 w-4" strokeWidth={1.8} />
-            <span>{t('shifts.cashOutBtn')}</span>
-          </Button>
-        </div>
       </div>
 
       <Table

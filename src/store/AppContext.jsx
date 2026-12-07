@@ -211,9 +211,16 @@ export const AppProvider = ({ children }) => {
   const receiveStock = useCallback(
     (payload) => {
       const delta = Number(payload.quantity || 0)
+      const branchName =
+        payload.branchName || branch?.name || branches[0]?.name || 'សាខា បឹងកេងកង'
+      const matchesProduct = (row) =>
+        payload.productId
+          ? row.productId === payload.productId || (!row.productId && row.sku === payload.sku)
+          : row.sku === payload.sku
+
       setInventory((prev) => {
         const hasMatch = prev.some(
-          (row) => row.sku === payload.sku || (payload.productId && row.productId === payload.productId),
+          (row) => matchesProduct(row) && row.branchName === branchName,
         )
         if (!hasMatch) {
           return [
@@ -222,16 +229,16 @@ export const AppProvider = ({ children }) => {
               productId: payload.productId || payload.sku,
               name: payload.name || payload.sku,
               sku: payload.sku,
-              branchName: payload.branchName || branch?.name || branches[0]?.name || 'សាខា បឹងកេងកង',
+              branchName,
               quantity: Math.max(0, delta),
-              minQuantity: 10,
+              minQuantity: Number(payload.minQuantity) || 10,
               cost: Number(payload.cost) || 0,
             },
             ...prev,
           ]
         }
         return prev.map((row) =>
-          row.sku === payload.sku || (payload.productId && row.productId === payload.productId)
+          matchesProduct(row) && row.branchName === branchName
             ? { ...row, quantity: (Number(row.quantity) || 0) + delta }
             : row,
         )
@@ -247,24 +254,78 @@ export const AppProvider = ({ children }) => {
     [branch, branches],
   )
 
-  const adjustStock = useCallback((payload) => {
-    setInventory((prev) =>
-      prev.map((row) =>
-        row.sku === payload.sku || (payload.productId && row.productId === payload.productId)
-          ? { ...row, quantity: Number(payload.quantity ?? row.quantity) }
-          : row,
-      ),
-    )
-    if (payload.quantity !== undefined && payload.quantity !== null) {
+  const adjustStock = useCallback(
+    (payload) => {
+      const originalSku = payload.originalSku ?? payload.sku
+      const updatedInventory = inventory.map((row) => {
+        const matchesItem = payload.inventoryId
+          ? row.id === payload.inventoryId
+          : row.sku === originalSku
+        if (!matchesItem) return row
+
+        return {
+          ...row,
+          name: payload.name ?? row.name,
+          sku: payload.sku ?? row.sku,
+          branchName: payload.branchName ?? row.branchName,
+          quantity: Number(payload.quantity ?? row.quantity),
+          minQuantity: Number(payload.minQuantity ?? row.minQuantity),
+        }
+      })
+
+      setInventory(updatedInventory)
       setProducts((prev) =>
-        prev.map((item) =>
-          item.sku === payload.sku || (payload.productId && item.id === payload.productId)
-            ? { ...item, stock: Math.max(0, Number(payload.quantity)) }
-            : item,
-        ),
+        prev.map((item) => {
+          const matchesProduct = payload.productId
+            ? item.id === payload.productId
+            : item.sku === originalSku
+          if (!matchesProduct) return item
+
+          const totalStock = updatedInventory
+            .filter((row) =>
+              row.productId ? row.productId === item.id : row.sku === (payload.sku ?? item.sku),
+            )
+            .reduce((sum, row) => sum + (Number(row.quantity) || 0), 0)
+
+          return {
+            ...item,
+            name: payload.name ?? item.name,
+            sku: payload.sku ?? item.sku,
+            stock: totalStock,
+            minStock: Number(payload.minQuantity ?? item.minStock),
+          }
+        }),
       )
-    }
-  }, [])
+    },
+    [inventory],
+  )
+
+  const deleteInventoryItem = useCallback(
+    (inventoryId) => {
+      const deletedItem = inventory.find((item) => item.id === inventoryId)
+      if (!deletedItem) return
+
+      const remainingInventory = inventory.filter((item) => item.id !== inventoryId)
+      setInventory(remainingInventory)
+      setProducts((prev) =>
+        prev.map((product) => {
+          const matchesProduct = deletedItem.productId
+            ? product.id === deletedItem.productId
+            : product.sku === deletedItem.sku
+          if (!matchesProduct) return product
+
+          const remainingQuantity = remainingInventory
+            .filter((item) =>
+              item.productId ? item.productId === product.id : item.sku === product.sku,
+            )
+            .reduce((sum, item) => sum + (Number(item.quantity) || 0), 0)
+
+          return { ...product, stock: remainingQuantity }
+        }),
+      )
+    },
+    [inventory],
+  )
 
   const transferStock = useCallback((transfer) => {
     setTransfers((prev) => [transfer, ...prev])
@@ -316,6 +377,7 @@ export const AppProvider = ({ children }) => {
       setInventory,
       receiveStock,
       adjustStock,
+      deleteInventoryItem,
       suppliers,
       setSuppliers,
       transfers,
@@ -357,6 +419,7 @@ export const AppProvider = ({ children }) => {
       inventory,
       receiveStock,
       adjustStock,
+      deleteInventoryItem,
       suppliers,
       transfers,
       transferStock,

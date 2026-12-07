@@ -6,13 +6,13 @@ import { useApp } from '../../store/contexts'
 import { useI18n } from '../../i18n'
 import { NavIcon } from '../../components/shared/Icons'
 import { cn } from '../../utils/cn'
-
+import logo from '../../assets/khmer-pos-icon.png'
 const Sidebar = () => {
   const { settings, currentUser, isOnline } = useApp()
   const { t } = useI18n()
-  const storeName = settings?.storeInfo?.name || ' '
-  const userName = currentUser?.name || ' '
-  const userRole = currentUser?.role || ' '
+  const storeName = settings?.storeInfo?.name ?? ' '
+  const userName = currentUser?.name ?? ' '
+  const userRole = currentUser?.role ?? ' '
   const userInitial = currentUser?.name ? currentUser.name.trim().slice(0, 1) : ' '
 
   const tabletItems = SIDEBAR_NAV_ITEMS.filter((item) => TABLET_NAV_IDS.includes(item.id))
@@ -22,8 +22,8 @@ const Sidebar = () => {
       {/* Desktop full sidebar (lg+) */}
       <aside className="hidden lg:flex lg:sticky lg:top-0 lg:self-start lg:h-screen lg:w-[220px] lg:shrink-0 lg:flex-col bg-[var(--color-dark)] text-white select-none">
         <div className="flex items-center gap-3 px-4 pt-5 pb-6">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-lime)] text-[var(--color-dark)]">
-            <ReceiptText className="h-5 w-5" strokeWidth={2} />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] text-[var(--color-dark)]">
+            <img src={logo} alt="Logo" className="h-full w-full" />
           </div>
           <div className="min-w-0">
             <p className="text-[17px] font-bold leading-tight text-white truncate">{t('common.appName')}</p>
@@ -46,15 +46,10 @@ const Sidebar = () => {
                 )
               }
             >
-              {({ isActive }) => (
-                <>
-                  <NavIcon name={item.icon} className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} />
-                  <span className="flex-1 truncate">{t(item.labelKey)}</span>
-                  {isActive ? (
-                    <span className="h-4 w-[3px] rounded-full bg-[var(--color-dark)]" aria-hidden="true" />
-                  ) : null}
-                </>
-              )}
+              <>
+                <NavIcon name={item.icon} className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} />
+                <span className="flex-1 truncate">{t(item.labelKey)}</span>
+              </>
             </NavLink>
           ))}
         </nav>
@@ -91,9 +86,11 @@ const Sidebar = () => {
               key={item.id}
               to={item.path}
               end={item.path === '/'}
+              aria-label={t(item.compactLabelKey)}
+              title={t(item.compactLabelKey)}
               className={({ isActive }) =>
                 cn(
-                  'flex w-full flex-col items-center justify-center gap-1 rounded-[12px] px-1.5 py-2.5 text-[11px] font-medium transition-colors text-center',
+                  'flex w-full flex-col items-center justify-center rounded-[12px] px-1.5 py-2.5 text-[11px] font-medium transition-colors text-center',
                   isActive
                     ? 'bg-[var(--color-lime)] text-[var(--color-dark)]'
                     : 'bg-[var(--color-dark-hover)]/60 text-[var(--color-dark-text)] hover:bg-[var(--color-dark-hover)]',
@@ -101,7 +98,6 @@ const Sidebar = () => {
               }
             >
               <NavIcon name={item.icon} className="h-[18px] w-[18px]" strokeWidth={1.8} />
-              <span className="truncate max-w-full">{t(item.compactLabelKey)}</span>
             </NavLink>
           ))}
         </nav>

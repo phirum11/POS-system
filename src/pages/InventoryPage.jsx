@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowRight, LayoutGrid, Package, Pencil, Plus, TriangleAlert, Wallet } from 'lucide-react'
+import { ArrowRight, LayoutGrid, Package, Plus, Trash2, TriangleAlert, Wallet } from 'lucide-react'
 import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import SearchInput from '../components/ui/SearchInput'
 import Tabs from '../components/ui/Tabs'
 import Pagination from '../components/ui/Pagination'
+import ConfirmDialog from '../components/shared/ConfirmDialog'
 import {
   AdjustStockDialog,
   InventoryTable,
@@ -22,10 +23,12 @@ const InventoryPage = () => {
   const {
     branch,
     inventory,
+    products,
     suppliers,
     transfers,
     receiveStock,
     adjustStock,
+    deleteInventoryItem,
     transferStock,
     addPurchaseOrder,
     notify,
@@ -38,6 +41,7 @@ const InventoryPage = () => {
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
   const [selectedStock, setSelectedStock] = useState(null)
+  const [stockToDelete, setStockToDelete] = useState(null)
   const [receiveOpen, setReceiveOpen] = useState(false)
   const [adjustOpen, setAdjustOpen] = useState(false)
   const [transferOpen, setTransferOpen] = useState(false)
@@ -129,11 +133,7 @@ const InventoryPage = () => {
           </h1>
           <p className="mt-1 text-sm text-[var(--color-muted)]">{t('inventory.subtitle')}</p>
         </div>
-
-        <Button variant="primary" onClick={() => setReceiveOpen(true)}>
-          <Plus className="h-4 w-4" strokeWidth={2} />
-          <span>{t('inventory.receiveStock')}</span>
-        </Button>
+        
       </div>
 
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
@@ -177,16 +177,25 @@ const InventoryPage = () => {
           )
         })}
       </div>
+      
+      <div className="flex justify-between items-center gap-2.5">
+        <Tabs
+          items={inventoryTabs}
+          activeKey={activeTab}
+          onChange={(tab) => {
+            setActiveTab(tab)
+            setPage(1)
+          }}
+        />
+        {activeTab === 'suppliers' ? (
+          <Button variant="primary" onClick={() => setPoOpen(true)}>
+            <Plus className="h-4 w-4" strokeWidth={2} />
+            <span>{t('inventory.poBtn')}</span>
+          </Button>
+        ) : null}
+      </div>
 
-      <Tabs
-        items={inventoryTabs}
-        activeKey={activeTab}
-        onChange={(tab) => {
-          setActiveTab(tab)
-          setPage(1)
-        }}
-      />
-
+      
       {activeTab === 'stock' ? (
         <div className="flex flex-wrap items-center gap-2.5">
           <SearchInput
@@ -201,9 +210,9 @@ const InventoryPage = () => {
             <TriangleAlert className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
             <span>{t('inventory.lowStockBtn')}</span>
           </Button>
-          <Button variant="outline" onClick={() => setAdjustOpen(true)}>
-            <Pencil className="h-4 w-4" strokeWidth={1.8} />
-            <span>{t('inventory.adjustBtn')}</span>
+          <Button variant="primary" onClick={() => setReceiveOpen(true)}>
+            <Plus className="h-4 w-4" strokeWidth={1.8} />
+            <span>{t('inventory.addStockBtn')}</span>
           </Button>
           <Button variant="outline" onClick={() => setTransferOpen(true)}>
             <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
@@ -221,6 +230,11 @@ const InventoryPage = () => {
           setSelectedStock(row)
           setAdjustOpen(true)
         }}
+        onEditStock={(row) => {
+          setSelectedStock(row)
+          setAdjustOpen(true)
+        }}
+        onDeleteStock={setStockToDelete}
       />
 
       <Pagination
@@ -237,21 +251,24 @@ const InventoryPage = () => {
         }}
       />
 
-      {activeTab === 'suppliers' ? (
-        <div>
-          <Button variant="primary" onClick={() => setPoOpen(true)}>
-            <Plus className="h-4 w-4" strokeWidth={2} />
-            <span>{t('inventory.poBtn')}</span>
-          </Button>
-        </div>
-      ) : null}
-
       <ReceiveStockDialog
         open={receiveOpen}
         onClose={() => setReceiveOpen(false)}
         branchName={branch?.name || ''}
         onConfirm={(payload) => {
-          receiveStock(payload)
+          const searchValue = payload.sku.trim().toLowerCase()
+          const product = products.find(
+            (item) =>
+              item.sku?.toLowerCase() === searchValue || item.name?.toLowerCase() === searchValue,
+          )
+          receiveStock({
+            ...payload,
+            sku: product?.sku || payload.sku,
+            productId: product?.id,
+            name: product?.name,
+            cost: product?.cost,
+            minQuantity: product?.minStock,
+          })
           notify(t('inventory.receivedToast'))
         }}
       />
@@ -285,6 +302,21 @@ const InventoryPage = () => {
         }}
       />
       <LowStockDialog open={lowOpen} onClose={() => setLowOpen(false)} items={lowStockItems} />
+      <ConfirmDialog
+        open={Boolean(stockToDelete)}
+        onClose={() => setStockToDelete(null)}
+        onConfirm={() => {
+          if (!stockToDelete) return
+          deleteInventoryItem(stockToDelete.id)
+          notify(t('inventory.deletedToast'))
+          setStockToDelete(null)
+        }}
+        title={t('inventory.deleteStockDialog.title')}
+        description={t('inventory.deleteStockDialog.description')}
+        confirmLabel={t('inventory.deleteStockDialog.confirm')}
+        confirmIcon={Trash2}
+        confirmVariant="danger"
+      />
     </div>
   )
 }

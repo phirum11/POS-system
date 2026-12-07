@@ -15,7 +15,12 @@ const ReceiveStockDialog = ({ open, onClose, branchName = '', onConfirm }) => {
     e.preventDefault()
     const qty = Number(quantity) || 0
     if (!sku.trim() || qty <= 0) return
-    onConfirm?.({ supplier: supplier.trim(), sku: sku.trim(), quantity: qty })
+    onConfirm?.({
+      supplier: supplier.trim(),
+      sku: sku.trim(),
+      quantity: qty,
+      branchName,
+    })
     setSupplier('')
     setSku('')
     setQuantity('')
