@@ -1,9 +1,10 @@
 import React from 'react'
-import { Check, QrCode, TriangleAlert } from 'lucide-react'
+import { Check, TriangleAlert } from 'lucide-react'
 import Button from '../../../components/ui/Button'
 import Badge from '../../../components/ui/Badge'
 import { useCurrency } from '../../../hooks/useCurrency'
 import { useI18n } from '../../../i18n'
+import khQrImage from '../../../assets/kh-qr.jpg'
 
 const KhqrPaymentPanel = ({ total = 0, qrValue = '', onConfirm, onReportUnconfirmed }) => {
   const { formatKHR, formatUSD } = useCurrency()
@@ -13,16 +14,11 @@ const KhqrPaymentPanel = ({ total = 0, qrValue = '', onConfirm, onReportUnconfir
     <div className="flex flex-col justify-between gap-8 pt-6">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
         <div className="w-[172px] shrink-0 overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-[var(--color-white)]">
-          <div className="bg-[#a83232] py-2 text-center text-xs font-bold tracking-wider text-white">
-            KHQR
-          </div>
-          <div className="flex h-[156px] flex-col items-center justify-center p-4 text-[var(--color-ink)]">
-            {qrValue ? (
-              <img src={qrValue} alt="KHQR" className="h-full w-full object-contain" />
-            ) : (
-              <QrCode className="h-28 w-28" strokeWidth={1.4} />
-            )}
-          </div>
+          <img
+            src={qrValue || khQrImage}
+            alt="KHQR"
+            className="block h-auto w-full object-contain"
+          />
         </div>
 
         <div className="space-y-2 text-center sm:text-left">

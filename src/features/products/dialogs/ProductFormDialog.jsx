@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Check, LayoutGrid, Package, Tag } from 'lucide-react'
+import { Check, ImagePlus, LayoutGrid, Package, Tag, X } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
 import Select from '../../../components/ui/Select'
@@ -16,6 +16,31 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
   const [price, setPrice] = useState(initialProduct?.price ? String(initialProduct.price) : '')
   const [unit, setUnit] = useState(initialProduct?.unit || '')
   const [category, setCategory] = useState(initialProduct?.category || 'coffee')
+  const [image, setImage] = useState(initialProduct?.image || '')
+  const [imageError, setImageError] = useState('')
+
+  const handleImageChange = (event) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    if (!file.type.startsWith('image/')) {
+      setImageError(t('products.formDialog.invalidImage'))
+      return
+    }
+
+    setImageError('')
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setImage(reader.result)
+      } else {
+        setImageError(t('products.formDialog.invalidImage'))
+      }
+    }
+    reader.onerror = () => setImageError(t('products.formDialog.invalidImage'))
+    reader.readAsDataURL(file)
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -31,6 +56,7 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
       unit: unit.trim(),
       category,
       categoryLabel,
+      image,
       stock: initialProduct?.stock ?? 0,
       minStock: initialProduct?.minStock ?? 5,
     })
@@ -56,6 +82,58 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
       }
     >
       <form id="product-form" onSubmit={handleSubmit} className="space-y-3">
+        <div className="space-y-1.5">
+          <label className="block text-sm font-medium text-[var(--color-muted)]">
+            {t('products.formDialog.imageLabel')}
+          </label>
+          <div className="flex items-center gap-3 rounded-[12px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)] p-3">
+            {image ? (
+              <img
+                src={image}
+                alt={name || t('products.formDialog.imageLabel')}
+                className="h-16 w-16 shrink-0 rounded-[10px] object-cover"
+              />
+            ) : (
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-mint)] text-[var(--color-brand)]">
+                <ImagePlus className="h-6 w-6" strokeWidth={1.8} />
+              </div>
+            )}
+            <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
+              <p className="text-sm text-[var(--color-muted)]">
+                {image
+                  ? t('products.formDialog.imageSelected')
+                  : t('products.formDialog.imageHint')}
+              </p>
+              <div className="flex shrink-0 items-center gap-2">
+                <label className="inline-flex h-9 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-[13px] font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-subtle)]">
+                  {image
+                    ? t('products.formDialog.changeImage')
+                    : t('products.formDialog.chooseImage')}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageChange}
+                    className="sr-only"
+                  />
+                </label>
+                {image ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setImage('')
+                      setImageError('')
+                    }}
+                    aria-label={t('products.formDialog.removeImage')}
+                    className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-muted)] transition-colors hover:bg-[var(--color-subtle)]"
+                  >
+                    <X className="h-4 w-4" strokeWidth={1.8} />
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          </div>
+          {imageError ? <p className="text-xs text-[var(--color-red)]">{imageError}</p> : null}
+        </div>
         <Input
           label={t('products.formDialog.nameLabel')}
           icon={Package}
