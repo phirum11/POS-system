@@ -1,13 +1,16 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff, LockKeyhole, ReceiptText, UserRound } from 'lucide-react'
 import Button from '../components/ui/Button'
 import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
+import { useApp } from '../store/contexts'
 import '../styles/login.css'
 
 const LoginPage = () => {
   const { language, t } = useI18n()
+  const { currentUser, setCurrentUser } = useApp()
+  const navigate = useNavigate()
   const [showPassword, setShowPassword] = useState(false)
   const [feedback, setFeedback] = useState(null)
 
@@ -31,9 +34,16 @@ const LoginPage = () => {
       return
     }
 
+    setCurrentUser((previous) => ({
+      ...previous,
+      id: username.value.trim(),
+      name: username.value.trim(),
+      role: previous?.role ?? currentUser?.role ?? ' ',
+    }))
     password.value = ''
     setShowPassword(false)
-    setFeedback('unavailable')
+    setFeedback(null)
+    navigate(PATHS.DASHBOARD)
   }
 
   return (
@@ -121,11 +131,6 @@ const LoginPage = () => {
                 <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
               </Button>
 
-              {feedback === 'unavailable' && (
-                <p className="login-notice" role="status">
-                  {t('login.unavailable')}
-                </p>
-              )}
             </form>
 
             <footer className="login-footer">

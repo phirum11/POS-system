@@ -1,15 +1,19 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom'
-import { ChevronDown, ReceiptText } from 'lucide-react'
+import React, { useState } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { ChevronDown, LogOut } from 'lucide-react'
 import { SIDEBAR_NAV_ITEMS, TABLET_NAV_IDS } from '../../config/navigation'
 import { useApp } from '../../store/contexts'
 import { useI18n } from '../../i18n'
 import { NavIcon } from '../../components/shared/Icons'
 import { cn } from '../../utils/cn'
 import logo from '../../assets/khmer-pos-icon.png'
+import { PATHS } from '../../router/paths'
+
 const Sidebar = () => {
-  const { settings, currentUser, isOnline } = useApp()
+  const { settings, currentUser, setCurrentUser } = useApp()
+  const [logoutOpen, setLogoutOpen] = useState(false)
   const { t } = useI18n()
+  const navigate = useNavigate()
   const storeName = settings?.storeInfo?.name ?? ' '
   const userName = currentUser?.name ?? ' '
   const userRole = currentUser?.role ?? ' '
@@ -54,26 +58,41 @@ const Sidebar = () => {
           ))}
         </nav>
 
-        <div className="mt-auto border-t border-[var(--color-dark-line)] px-3 py-3 space-y-3">
-          <div className="flex items-center gap-2 px-1 text-xs text-[var(--color-dark-text)]">
-            <span
-              className={cn(
-                'h-2 w-2 rounded-full',
-                isOnline ? 'bg-[var(--color-lime)]' : 'bg-[var(--color-amber-bg)]',
-              )}
-            />
-            <span>{isOnline ? t('common.online') : t('common.offline')}</span>
-          </div>
-
-          <div className="flex items-center gap-2.5 rounded-[14px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-3 py-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-lime)] text-xs font-bold text-[var(--color-dark)]">
-              {userInitial}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-white truncate">{userName}</p>
-              <p className="text-[11px] text-[var(--color-dark-text)] truncate">{userRole}</p>
-            </div>
-            <ChevronDown className="h-4 w-4 text-[var(--color-dark-text)] shrink-0" />
+        <div className="mt-auto border-t border-[var(--color-dark-line)] px-3 py-3">
+          <div className="relative">
+            {logoutOpen && (
+              <div id="sidebar-account-menu" className="absolute inset-x-0 bottom-full z-20 mb-2 rounded-[12px] border border-[var(--color-dark-line)] bg-[var(--color-dark)] p-1 shadow-lg">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentUser(null)
+                    setLogoutOpen(false)
+                    navigate(PATHS.LOGIN)
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-[9px] px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-dark-hover)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-lime)]"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  <span>{t('login.logout')}</span>
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => setLogoutOpen((open) => !open)}
+              className="flex w-full items-center gap-2.5 rounded-[14px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-3 py-2.5 text-left cursor-pointer transition-colors hover:border-[var(--color-lime)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-lime)]"
+              aria-expanded={logoutOpen}
+              aria-controls="sidebar-account-menu"
+              aria-label={userName}
+            >
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-lime)] text-xs font-bold text-[var(--color-dark)]">
+                {userInitial}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-white truncate">{userName}</p>
+                <p className="text-[11px] text-[var(--color-dark-text)] truncate">{userRole}</p>
+              </div>
+              <ChevronDown className={cn('h-4 w-4 shrink-0 text-[var(--color-dark-text)] transition-transform', logoutOpen && 'rotate-180')} />
+            </button>
           </div>
         </div>
       </aside>

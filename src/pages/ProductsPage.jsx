@@ -10,6 +10,7 @@ import {
   ProductImportDialog,
   ProductTable,
 } from '../features/products'
+import { PRODUCT_CATEGORIES } from '../config/constants'
 import { useApp } from '../store/contexts'
 import { useI18n } from '../i18n'
 import { downloadCsv } from '../utils/exportCsv'
@@ -28,10 +29,20 @@ const ProductsPage = () => {
   const [importOpen, setImportOpen] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
 
+  const activeCategoryLabel = useMemo(() => {
+    if (categoryFilter === 'all') return t('products.allCategoriesBtn')
+    const match = PRODUCT_CATEGORIES.find((cat) => cat.id === categoryFilter)
+    return match ? t(match.labelKey) : t('products.allCategoriesBtn')
+  }, [categoryFilter, t])
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return products.filter((p) => {
-      if (categoryFilter !== 'all' && p.category !== categoryFilter) return false
+      if (categoryFilter === 'favorites') {
+        if (!p.isFavorite) return false
+      } else if (categoryFilter !== 'all' && p.category !== categoryFilter) {
+        return false
+      }
       if (!q) return true
       return (
         p.name?.toLowerCase().includes(q) ||
@@ -46,10 +57,10 @@ const ProductsPage = () => {
   const paginated = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
+          <h1 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-[var(--color-ink)]">
             {t('products.title')}
           </h1>
           <p className="mt-1 text-sm text-[var(--color-muted)]">{t('products.subtitle')}</p>
@@ -67,7 +78,7 @@ const ProductsPage = () => {
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5 rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)] p-3">
         <SearchInput
           value={query}
           onChange={(e) => {
@@ -75,19 +86,25 @@ const ProductsPage = () => {
             setPage(1)
           }}
           placeholder={t('products.searchPlaceholder')}
+          className="min-w-[220px]"
         />
-        <Button variant="outline" onClick={() => setFilterOpen(true)}>
-          <ListFilter className="h-4 w-4" strokeWidth={1.8} />
-          <span>{t('products.allCategoriesBtn')}</span>
-        </Button>
-        <Button variant="outline" onClick={() => setImportOpen(true)}>
-          <Download className="h-4 w-4" strokeWidth={1.8} />
-          <span>{t('products.importCsvBtn')}</span>
-        </Button>
-        <Button variant="outline" onClick={() => setExportOpen(true)}>
-          <Upload className="h-4 w-4" strokeWidth={1.8} />
-          <span>{t('common.export')}</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant={categoryFilter !== 'all' ? 'mint' : 'outline'}
+            onClick={() => setFilterOpen(true)}
+          >
+            <ListFilter className="h-4 w-4" strokeWidth={1.8} />
+            <span>{activeCategoryLabel}</span>
+          </Button>
+          <Button variant="outline" onClick={() => setImportOpen(true)}>
+            <Download className="h-4 w-4" strokeWidth={1.8} />
+            <span>{t('products.importCsvBtn')}</span>
+          </Button>
+          <Button variant="outline" onClick={() => setExportOpen(true)}>
+            <Upload className="h-4 w-4" strokeWidth={1.8} />
+            <span>{t('common.export')}</span>
+          </Button>
+        </div>
       </div>
 
       <ProductTable
@@ -96,6 +113,11 @@ const ProductsPage = () => {
           setEditingProduct(product)
           setFormOpen(true)
         }}
+        onUpdateImage={(product, nextImage) => {
+          updateProduct(product.id, { image: nextImage })
+          notify(t('products.imageUpdatedToast'))
+        }}
+        onImageError={(message) => notify(message, 'error')}
       />
 
       <Pagination
@@ -132,6 +154,7 @@ const ProductsPage = () => {
       />
 
       <ProductFilterDialog
+        key={filterOpen ? categoryFilter : 'closed'}
         open={filterOpen}
         onClose={() => setFilterOpen(false)}
         initialCategory={categoryFilter}

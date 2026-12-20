@@ -19,8 +19,8 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ backgroundColor: 'rgba(0, 0, 0, 0.3)' }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]"
+      style={{ backgroundColor: 'rgba(17, 46, 37, 0.34)' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.()
       }}
@@ -28,31 +28,31 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
       aria-modal="true"
     >
       <div
-        style={{ maxWidth, borderRadius: '24px', overflow: 'hidden' }}
+        style={{ maxWidth, borderRadius: '24px' }}
         className={cn(
-          'w-full rounded-[24px]  border border-[var(--color-border)] bg-[var(--color-white)] shadow-2xl overflow-hidden ',
+          'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-[0_24px_60px_rgba(17,46,37,0.18)]',
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border)]/70 px-6 pt-5 pb-4">
           <div className="min-w-0">
-            <h2 className="text-[22px] font-bold text-[var(--color-ink)] leading-snug">{title}</h2>
+            <h2 className="text-[20px] font-bold text-[var(--color-ink)] leading-snug">{title}</h2>
             {subtitle ? <p className="mt-1 text-sm text-[var(--color-muted)]">{subtitle}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t('common.close')}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer transition-colors"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-muted)] hover:bg-[var(--color-subtle)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
           >
             <X className="h-4 w-4" strokeWidth={2} />
           </button>
         </div>
 
-        <div className="px-6 pb-6 space-y-4">{children}</div>
+        <div className="overflow-y-auto px-6 py-5 space-y-4">{children}</div>
 
         {footer ? (
-          <div className="flex items-center gap-3 border-t border-[var(--color-border)] px-6 py-4 bg-[var(--color-white)]">
+          <div className="flex items-center gap-3 border-t border-[var(--color-border)]/80 bg-[var(--color-subtle)]/45 px-6 py-4">
             {footer}
           </div>
         ) : null}

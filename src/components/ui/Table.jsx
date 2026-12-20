@@ -18,22 +18,25 @@ const Table = ({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)]',
+        'overflow-hidden rounded-[18px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-[0_1px_2px_rgba(17,46,37,0.04)]',
         className,
       )}
     >
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[var(--color-border)] bg-[var(--color-subtle)] text-[13px] font-medium text-[var(--color-muted)]">
+            <tr className="border-b border-[var(--color-border)] bg-[var(--color-subtle)]/80 text-[12.5px] font-semibold text-[var(--color-muted)]">
               {columns.map((col) => (
-                <th key={col.key} className={cn('px-5 py-3.5 font-medium whitespace-nowrap', col.headerClassName)}>
+                <th
+                  key={col.key}
+                  className={cn('px-5 py-3.5 font-semibold whitespace-nowrap', col.headerClassName)}
+                >
                   {col.label}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--color-border)]">
+          <tbody className="divide-y divide-[var(--color-border)]/75">
             {data.length === 0 ? (
               <tr>
                 <td colSpan={Math.max(1, columns.length)} className="px-6 py-12 text-center">
@@ -49,11 +52,14 @@ const Table = ({
                   onClick={() => onRowClick?.(row)}
                   className={cn(
                     'transition-colors',
-                    onRowClick ? 'cursor-pointer hover:bg-[var(--color-subtle)]/60' : '',
+                    onRowClick ? 'cursor-pointer hover:bg-[var(--color-subtle)]/55' : '',
                   )}
                 >
                   {columns.map((col) => (
-                    <td key={col.key} className={cn('px-5 py-3.5 text-[var(--color-ink)]', col.cellClassName)}>
+                    <td
+                      key={col.key}
+                      className={cn('px-5 py-3.5 align-middle text-[var(--color-ink)]', col.cellClassName)}
+                    >
                       {col.render ? col.render(row) : row[col.key] ?? ''}
                     </td>
                   ))}
