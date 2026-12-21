@@ -35,7 +35,7 @@ const TableFloorPlan = ({ tables = [], onTableAction }) => {
 
       {tables.length === 0 ? (
         <Card className="p-12 flex flex-col items-center justify-center text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--color-mint)] text-[var(--color-brand)]">
+          <span className="flex h-12 w-12 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)]">
             <TableCounterIcon className="h-6 w-6" strokeWidth={1.8} />
           </span>
           <p className="mt-3 text-base font-bold text-[var(--color-ink)]">{t('tables.emptyTitle')}</p>

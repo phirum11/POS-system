@@ -69,7 +69,7 @@ const CashPaymentPanel = ({ total = 0, onConfirm }) => {
           })}
         </div>
 
-        <div className="rounded-[14px] bg-[var(--color-mint)] px-5 py-4">
+        <div className="rounded-[6px] bg-[var(--color-mint)] px-5 py-4">
           <p className="text-xs font-medium text-[var(--color-brand)]">{t('checkout.cashChangeLabel')}</p>
           <p className="mt-1 text-2xl font-bold text-[var(--color-brand)]">{formatKHR(changeKHR)}</p>
           <p className="text-xs text-[var(--color-muted)]">{formatUSD(changeKHR)}</p>

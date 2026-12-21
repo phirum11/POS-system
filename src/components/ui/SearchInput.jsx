@@ -20,7 +20,7 @@ const SearchInput = React.forwardRef(
             value={value}
             onChange={onChange}
             placeholder={resolvedPlaceholder}
-            className="h-11 w-full rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)] pl-10 pr-4 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-quiet)] focus:border-[var(--color-brand)] focus:outline-none transition-colors"
+            className="h-10 w-full rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] pl-10 pr-4 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-quiet)] focus:border-[var(--color-brand)] focus:outline-none"
             {...props}
           />
         </div>

@@ -13,7 +13,7 @@ const KhqrPaymentPanel = ({ total = 0, qrValue = '', onConfirm, onReportUnconfir
   return (
     <div className="flex flex-col justify-between gap-8 pt-6">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-        <div className="w-[172px] shrink-0 overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-[var(--color-white)]">
+        <div className="w-[172px] shrink-0 overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)]">
           <img
             src={qrValue || khQrImage}
             alt="KHQR"

@@ -25,7 +25,7 @@ const ExportDialog = ({ open, onClose, onConfirm, title, subtitle, countLabel })
         </>
       }
     >
-      <div className="flex items-center gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] px-4 py-3 text-sm text-[var(--color-text)]">
+      <div className="flex items-center gap-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] px-4 py-3 text-sm text-[var(--color-text)]">
         <Download className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
         <span>{countLabel || t('common.exportCsvDefault')}</span>
       </div>

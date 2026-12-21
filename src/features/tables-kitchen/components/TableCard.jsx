@@ -8,7 +8,7 @@ import { useI18n } from '../../../i18n'
 import { cn } from '../../../utils/cn'
 
 const ICON_BG_BY_STATUS = {
-  available: 'bg-[var(--color-mint)] text-[var(--color-brand)]',
+  available: 'bg-[var(--color-success-bg)] text-[var(--color-success)]',
   occupied: 'bg-[var(--color-amber-bg)] text-[var(--color-amber)]',
   billing: 'bg-[var(--color-blue-bg)] text-[var(--color-blue)]',
 }
@@ -22,7 +22,7 @@ const TableCard = ({ table, onAction }) => {
       <div className="flex items-start gap-3">
         <span
           className={cn(
-            'flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]',
+            'flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px]',
             ICON_BG_BY_STATUS[table.status] || ICON_BG_BY_STATUS.available,
           )}
         >

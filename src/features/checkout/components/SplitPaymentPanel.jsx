@@ -21,7 +21,7 @@ const SplitPaymentPanel = ({ total = 0, onConfirm }) => {
       <div className="space-y-4">
         <h3 className="text-lg font-bold text-[var(--color-ink)]">{t('checkout.splitTitle')}</h3>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-4">
           <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--color-ink)]">
             <Banknote className="h-5 w-5 text-[var(--color-brand)]" strokeWidth={1.8} />
             <span>{t('paymentMethods.cash')}</span>
@@ -36,7 +36,7 @@ const SplitPaymentPanel = ({ total = 0, onConfirm }) => {
           />
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-4">
           <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--color-ink)]">
             <QrCode className="h-5 w-5 text-[var(--color-brand)]" strokeWidth={1.8} />
             <span>KHQR</span>

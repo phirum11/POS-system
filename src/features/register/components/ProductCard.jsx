@@ -10,7 +10,7 @@ const ProductCard = ({ product, onAdd, onSelectOptions }) => {
   return (
     <div
       onClick={() => onSelectOptions?.(product)}
-      className="group flex flex-col overflow-hidden rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)] transition-colors hover:border-[var(--color-brand)]/40 cursor-pointer"
+      className="group flex flex-col overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] transition-colors hover:border-[var(--color-brand)]/40 cursor-pointer"
     >
       <div className="h-28 w-full overflow-hidden bg-[var(--color-subtle)] flex items-center justify-center">
         {product.image ? (
@@ -37,7 +37,7 @@ const ProductCard = ({ product, onAdd, onSelectOptions }) => {
               onAdd?.(product)
             }}
             aria-label={t('register.addProductAria', { name: product.name })}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-mint)] text-[var(--color-brand)] hover:bg-[var(--color-brand)] hover:text-white transition-colors cursor-pointer"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)] hover:bg-[var(--color-brand)] hover:text-white transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" strokeWidth={2} />
           </button>

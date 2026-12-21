@@ -52,7 +52,7 @@ const ProductOptionsDialog = ({ open, onClose, product, onAdd }) => {
       }
     >
       <div className="flex flex-col sm:flex-row gap-4">
-        <div className="h-32 w-full sm:w-44 shrink-0 overflow-hidden rounded-[14px] bg-[var(--color-subtle)] flex items-center justify-center">
+        <div className="h-32 w-full sm:w-44 shrink-0 overflow-hidden rounded-[6px] bg-[var(--color-subtle)] flex items-center justify-center">
           {product.image ? (
             <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
           ) : (

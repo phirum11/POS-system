@@ -37,7 +37,11 @@ export const routeDefinitions = [
       {
         path: PATHS.REGISTER.slice(1),
         element: <RegisterPage />,
-        children: [{ path: 'select-customer', element: <SelectCustomerPage /> }],
+        children: [
+          { 
+            path: 'select-customer', element: <SelectCustomerPage /> 
+          }
+        ],
       },
       { path: PATHS.TRANSACTIONS.slice(1), element: <TransactionsPage /> },
       { path: PATHS.PRODUCTS.slice(1), element: <ProductsPage /> },

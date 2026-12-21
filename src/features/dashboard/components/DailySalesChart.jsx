@@ -39,7 +39,7 @@ function SalesTooltip({ active, payload, formatKHR, formatUSD, t }) {
   if (!point) return null
 
   return (
-    <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)]/95 px-3 py-2 shadow-[0_8px_24px_rgba(17,46,37,0.12)] backdrop-blur-xs whitespace-nowrap">
+    <div className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 py-2 whitespace-nowrap">
       <p className="text-[11px] font-medium text-[var(--color-muted)]">
         {point.fullLabel || point.label}
       </p>
@@ -106,7 +106,7 @@ const DailySalesChart = ({ points = [], subtitle }) => {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="flex items-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-0.5">
+          <div className="flex items-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-0.5">
             {metricTabs.map((tab) => {
               const active = metric === tab.id
               return (
@@ -115,9 +115,9 @@ const DailySalesChart = ({ points = [], subtitle }) => {
                   type="button"
                   onClick={() => setMetric(tab.id)}
                   className={cn(
-                    'rounded-[8px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
+                    'rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
                     active
-                      ? 'bg-[var(--color-white)] text-[var(--color-brand)] shadow-xs'
+                      ? 'bg-[var(--color-white)] text-[var(--color-brand)] '
                       : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
                   )}
                 >
@@ -127,16 +127,16 @@ const DailySalesChart = ({ points = [], subtitle }) => {
             })}
           </div>
 
-          <div className="flex items-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-0.5">
+          <div className="flex items-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-0.5">
             <button
               type="button"
               onClick={() => setChartType('area')}
               aria-label={t('dashboard.chartTypeArea')}
               aria-pressed={chartType === 'area'}
               className={cn(
-                'flex h-7 w-7 items-center justify-center rounded-[8px] transition-colors cursor-pointer',
+                'flex h-7 w-7 items-center justify-center rounded-[6px] transition-colors cursor-pointer',
                 chartType === 'area'
-                  ? 'bg-[var(--color-white)] text-[var(--color-brand)] shadow-xs'
+                  ? 'bg-[var(--color-white)] text-[var(--color-brand)] '
                   : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
               )}
             >
@@ -148,9 +148,9 @@ const DailySalesChart = ({ points = [], subtitle }) => {
               aria-label={t('dashboard.chartTypeBar')}
               aria-pressed={chartType === 'bar'}
               className={cn(
-                'flex h-7 w-7 items-center justify-center rounded-[8px] transition-colors cursor-pointer',
+                'flex h-7 w-7 items-center justify-center rounded-[6px] transition-colors cursor-pointer',
                 chartType === 'bar'
-                  ? 'bg-[var(--color-white)] text-[var(--color-brand)] shadow-xs'
+                  ? 'bg-[var(--color-white)] text-[var(--color-brand)] '
                   : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
               )}
             >
@@ -165,7 +165,7 @@ const DailySalesChart = ({ points = [], subtitle }) => {
       </div>
 
       {chartData.length === 0 ? (
-        <div className="mt-5 flex h-[216px] flex-col items-center justify-center rounded-[12px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)]/50 text-center px-4">
+        <div className="mt-5 flex h-[216px] flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)]/50 text-center px-4">
           <p className="text-sm font-medium text-[var(--color-ink)]">{t('dashboard.dailySalesEmptyTitle')}</p>
           <p className="mt-1 text-xs text-[var(--color-muted)]">{t('dashboard.dailySalesEmptyDesc')}</p>
         </div>

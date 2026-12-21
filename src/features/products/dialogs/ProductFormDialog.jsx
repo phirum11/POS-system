@@ -131,14 +131,14 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
               }
             }}
             className={cn(
-              'group flex cursor-pointer items-center gap-4 rounded-[14px] border border-dashed p-3.5 transition-all',
+              'group flex cursor-pointer items-center gap-4 rounded-[6px] border border-dashed p-3.5 transition-all',
               isDragging
                 ? 'border-[var(--color-brand)] bg-[var(--color-mint)]/60'
                 : 'border-[var(--color-border)] bg-[var(--color-subtle)]/75 hover:border-[var(--color-brand)]/60 hover:bg-[var(--color-subtle)]',
             )}
           >
             {image ? (
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-xs">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] ">
                 <img
                   src={image}
                   alt={name || t('products.formDialog.imageLabel')}
@@ -146,7 +146,7 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
                 />
               </div>
             ) : (
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-mint)] text-[var(--color-brand)] transition-transform duration-150 group-hover:scale-[1.03]">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)] transition-transform duration-150 group-hover:scale-[1.03]">
                 <ImagePlus className="h-6 w-6" strokeWidth={1.8} />
               </div>
             )}
@@ -189,7 +189,7 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
                     }}
                     aria-label={t('products.formDialog.removeImage')}
                     title={t('products.formDialog.removeImage')}
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-muted)] transition-colors hover:border-[var(--color-red)]/30 hover:bg-[var(--color-red-bg)] hover:text-[var(--color-red)]"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-muted)] transition-colors hover:border-[var(--color-red)]/30 hover:bg-[var(--color-red-bg)] hover:text-[var(--color-red)]"
                   >
                     <X className="h-4 w-4" strokeWidth={1.8} />
                   </button>

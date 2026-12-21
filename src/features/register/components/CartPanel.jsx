@@ -40,7 +40,7 @@ const CartPanel = ({
   const { t } = useI18n()
 
   return (
-    <aside className="flex h-full flex-col rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)] p-4">
+    <aside className="flex h-full flex-col rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] p-4">
       {/* Header */}
       <div className="flex items-center justify-between gap-2 pb-3">
         <div className="flex items-center gap-2">
@@ -57,7 +57,7 @@ const CartPanel = ({
         <button
           type="button"
           onClick={onSelectCustomer}
-          className="flex h-10 w-full items-center justify-between rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)] px-3.5 text-sm text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
+          className="flex h-10 w-full items-center justify-between rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] px-3.5 text-sm text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
         >
           <span className="flex items-center gap-2 truncate">
             <User className="h-4 w-4 text-[var(--color-muted)]" strokeWidth={1.8} />
@@ -80,7 +80,7 @@ const CartPanel = ({
       <div className="flex-1 overflow-y-auto divide-y divide-[var(--color-border)] min-h-[180px]">
         {items.length === 0 ? (
           <div className="flex h-full min-h-[220px] flex-col items-center justify-center text-center px-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--color-mint)] text-[var(--color-brand)]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)]">
               <ShoppingBag className="h-6 w-6" strokeWidth={1.8} />
             </span>
             <p className="mt-3 text-sm font-bold text-[var(--color-ink)]">{t('register.emptyCartTitle')}</p>

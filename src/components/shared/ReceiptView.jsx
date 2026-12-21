@@ -17,7 +17,7 @@ const ReceiptView = ({ receipt }) => {
   const locationMeta = [branch?.name, registerLabel].filter(Boolean).join(' · ')
 
   return (
-    <div className="rounded-[18px] border border-[var(--color-border)] bg-[var(--color-white)] p-6">
+    <div className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] p-6">
       <div className="text-center border-b border-[var(--color-border)] pb-4">
         <h3 className="text-xl font-bold text-[var(--color-ink)]">{storeName}</h3>
         {locationMeta ? <p className="mt-1 text-xs text-[var(--color-muted)]">{locationMeta}</p> : null}

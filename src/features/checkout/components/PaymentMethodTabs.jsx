@@ -24,7 +24,7 @@ const PaymentMethodTabs = ({ activeMethod, onChange }) => {
             type="button"
             onClick={() => onChange?.(method.id)}
             className={cn(
-              'flex h-12 items-center gap-2.5 rounded-[12px] border px-4 text-sm font-medium transition-colors cursor-pointer',
+              'flex h-12 items-center gap-2.5 rounded-[6px] border px-4 text-sm font-medium transition-colors cursor-pointer',
               isActive
                 ? 'bg-[var(--color-brand)] border-transparent text-white'
                 : 'bg-[var(--color-white)] border-[var(--color-border)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)]',

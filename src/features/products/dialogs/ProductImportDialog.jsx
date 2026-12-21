@@ -122,7 +122,7 @@ const ProductImportDialog = ({ open, onClose, onConfirm }) => {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-mint)]/35"
+          className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[6px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-mint)]/35"
         >
           {parsedProducts.length > 0 ? (
             <FileSpreadsheet className="h-6 w-6 text-[var(--color-brand)]" strokeWidth={1.8} />
@@ -138,7 +138,7 @@ const ProductImportDialog = ({ open, onClose, onConfirm }) => {
         </button>
 
         {parsedProducts.length > 0 ? (
-          <div className="rounded-[10px] bg-[var(--color-mint)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-brand)]">
+          <div className="rounded-[6px] bg-[var(--color-mint)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-brand)]">
             {t('products.importDialog.parsedCount', {
               count: formatNumberByLanguage(parsedProducts.length, language),
             })}
@@ -146,7 +146,7 @@ const ProductImportDialog = ({ open, onClose, onConfirm }) => {
         ) : null}
 
         {errorMsg ? (
-          <div className="rounded-[10px] bg-[#fee2e2] px-3.5 py-2.5 text-sm font-medium text-[#b91c1c]">
+          <div className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-ink)]">
             {errorMsg}
           </div>
         ) : null}

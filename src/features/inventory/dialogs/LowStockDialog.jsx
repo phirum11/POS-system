@@ -21,7 +21,7 @@ const LowStockDialog = ({ open, onClose, items = [] }) => {
       }
     >
       {items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center">
+        <div className="flex flex-col items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center">
           <TriangleAlert className="h-6 w-6 text-[var(--color-muted)]" />
           <p className="mt-2 text-sm text-[var(--color-muted)]">{t('inventory.lowStockDialog.empty')}</p>
         </div>

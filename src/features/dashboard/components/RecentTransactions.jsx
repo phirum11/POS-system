@@ -38,7 +38,7 @@ const RecentTransactions = ({ transactions = [] }) => {
         </Button>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-[12px] border border-[var(--color-border)]">
+      <div className="mt-4 overflow-x-auto rounded-[6px] border border-[var(--color-border)]">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-[var(--color-border)] bg-[var(--color-subtle)] text-xs font-medium text-[var(--color-muted)]">

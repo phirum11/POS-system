@@ -25,7 +25,7 @@ const ShareReceiptDialog = ({ open, onClose, receiptNumber, onShare }) => {
         </>
       }
     >
-      <div className="flex items-center gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-4 text-sm text-[var(--color-ink)]">
+      <div className="flex items-center gap-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-4 text-sm text-[var(--color-ink)]">
         <Share className="h-4 w-4 text-[var(--color-brand)]" strokeWidth={1.8} />
         <span>{t('receipt.shareDialogDesc')}</span>
       </div>

@@ -62,7 +62,7 @@ const SelectCustomerPage = () => {
       onClick={goBack}
     >
       <section
-        className="flex h-[min(560px,calc(100vh-1.5rem))] w-full max-w-5xl flex-col overflow-hidden rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-2xl sm:h-[min(560px,calc(100vh-3rem))]"
+        className="flex h-[min(560px,calc(100vh-1.5rem))] w-full max-w-5xl flex-col overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)]  sm:h-[min(560px,calc(100vh-3rem))]"
         onClick={(event) => event.stopPropagation()}
       >
         <header className="flex shrink-0 items-center gap-3 border-b border-[var(--color-border)] px-4 py-4 sm:px-6">
@@ -70,7 +70,7 @@ const SelectCustomerPage = () => {
             type="button"
             onClick={goBack}
             aria-label={t('common.back')}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
           </button>
@@ -109,7 +109,7 @@ const SelectCustomerPage = () => {
                     onClick={() => setPicked(entry)}
                     aria-pressed={isSelected}
                     className={cn(
-                      'w-full flex items-center justify-between gap-3 px-3 py-3 text-left text-sm transition-colors cursor-pointer rounded-[10px]',
+                      'w-full flex items-center justify-between gap-3 px-3 py-3 text-left text-sm transition-colors cursor-pointer rounded-[6px]',
                       isSelected ? 'bg-[var(--color-mint)]' : 'hover:bg-[var(--color-subtle)]',
                     )}
                   >

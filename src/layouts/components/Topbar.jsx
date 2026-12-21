@@ -60,7 +60,7 @@ const Topbar = ({ onOpenNotifications }) => {
             type="button"
             onClick={onOpenNotifications}
             aria-label={t('common.notifications')}
-            className="relative flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
+            className="relative flex h-9 w-9 items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
           >
             <Bell className="h-4 w-4" strokeWidth={1.8} />
             {notifications.length > 0 ? (
@@ -72,7 +72,7 @@ const Topbar = ({ onOpenNotifications }) => {
             type="button"
             onClick={toggleLanguage}
             aria-label={t('common.switchLanguage')}
-            className="flex h-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
+            className="flex h-9 items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <img src={languageFlag} alt="" className="h-4 w-6 rounded-[2px] object-cover" />
@@ -85,7 +85,7 @@ const Topbar = ({ onOpenNotifications }) => {
       {/* Tablet & Mobile Dark Header */}
       <header className="flex lg:hidden h-[58px] shrink-0 items-center justify-between bg-[var(--color-dark)] px-4 text-white">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-lime)] text-[var(--color-dark)]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-lime)] text-[var(--color-dark)]">
             <ReceiptText className="h-4 w-4" strokeWidth={2} />
           </div>
           <div className="min-w-0">
@@ -101,7 +101,7 @@ const Topbar = ({ onOpenNotifications }) => {
             type="button"
             onClick={toggleLanguage}
             aria-label={t('common.switchLanguage')}
-            className="flex h-9 items-center justify-center rounded-[10px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-2.5 text-xs font-medium text-white cursor-pointer"
+            className="flex h-9 items-center justify-center rounded-[6px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-2.5 text-xs font-medium text-white cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <img src={languageFlag} alt="" className="h-4 w-6 rounded-[2px] object-cover" />
@@ -113,7 +113,7 @@ const Topbar = ({ onOpenNotifications }) => {
             type="button"
             onClick={onOpenNotifications}
             aria-label={t('common.notifications')}
-            className="relative flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--color-brand)] text-white cursor-pointer"
+            className="relative flex h-9 w-9 items-center justify-center rounded-[6px] bg-[var(--color-brand)] text-white cursor-pointer"
           >
             <Bell className="h-4 w-4" strokeWidth={1.8} />
             {notifications.length > 0 ? (

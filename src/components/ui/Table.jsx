@@ -18,7 +18,7 @@ const Table = ({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-[18px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-[0_1px_2px_rgba(17,46,37,0.04)]',
+        'overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)]',
         className,
       )}
     >
@@ -29,7 +29,7 @@ const Table = ({
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={cn('px-5 py-3.5 font-semibold whitespace-nowrap', col.headerClassName)}
+                  className={cn('px-4 py-3 font-semibold whitespace-nowrap', col.headerClassName)}
                 >
                   {col.label}
                 </th>
@@ -58,7 +58,7 @@ const Table = ({
                   {columns.map((col) => (
                     <td
                       key={col.key}
-                      className={cn('px-5 py-3.5 align-middle text-[var(--color-ink)]', col.cellClassName)}
+                      className={cn('px-4 py-3 align-middle text-[var(--color-ink)]', col.cellClassName)}
                     >
                       {col.render ? col.render(row) : row[col.key] ?? ''}
                     </td>

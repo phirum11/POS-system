@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { ChevronDown, LogOut } from 'lucide-react'
+import { ChevronDown, ChevronUp, LogOut } from 'lucide-react'
 import { SIDEBAR_NAV_ITEMS, TABLET_NAV_IDS } from '../../config/navigation'
 import { useApp } from '../../store/contexts'
 import { useI18n } from '../../i18n'
@@ -43,9 +43,9 @@ const Sidebar = () => {
               end={item.path === '/'}
               className={({ isActive }) =>
                 cn(
-                  'group relative flex items-center gap-3 rounded-[12px] px-3.5 py-2.5 text-[14px] font-medium transition-colors',
+                  'group relative flex items-center gap-3 rounded-[6px] px-3.5 py-2.5 text-[14px] font-medium transition-colors',
                   isActive
-                    ? 'bg-[var(--color-lime)] text-[var(--color-dark)]'
+                    ? 'bg-[var(--color-dark-hover)] text-white font-semibold'
                     : 'text-[var(--color-dark-text)] hover:bg-[var(--color-dark-hover)] hover:text-white',
                 )
               }
@@ -61,7 +61,7 @@ const Sidebar = () => {
         <div className="mt-auto border-t border-[var(--color-dark-line)] px-3 py-3">
           <div className="relative">
             {logoutOpen && (
-              <div id="sidebar-account-menu" className="absolute inset-x-0 bottom-full z-20 mb-2 rounded-[12px] border border-[var(--color-dark-line)] bg-[var(--color-dark)] p-1 shadow-lg">
+              <div id="sidebar-account-menu" className="absolute inset-x-0 bottom-full z-20 mb-2 rounded-[6px] border border-[var(--color-dark-line)] bg-[var(--color-dark)] p-1 ">
                 <button
                   type="button"
                   onClick={() => {
@@ -69,7 +69,7 @@ const Sidebar = () => {
                     setLogoutOpen(false)
                     navigate(PATHS.LOGIN)
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[9px] px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-dark-hover)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-lime)]"
+                  className="flex w-full items-center gap-2.5 rounded-[6px] px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-dark-hover)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-lime)]"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   <span>{t('login.logout')}</span>
@@ -79,19 +79,23 @@ const Sidebar = () => {
             <button
               type="button"
               onClick={() => setLogoutOpen((open) => !open)}
-              className="flex w-full items-center gap-2.5 rounded-[14px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-3 py-2.5 text-left cursor-pointer transition-colors hover:border-[var(--color-lime)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-lime)]"
+              className="flex w-full items-center gap-2.5 rounded-[6px] border border-[var(--color-dark-line)] bg-[var(--color-dark-hover)] px-3 py-2.5 text-left cursor-pointer transition-colors hover:border-[var(--color-lime)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-lime)]"
               aria-expanded={logoutOpen}
               aria-controls="sidebar-account-menu"
               aria-label={userName}
             >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-lime)] text-xs font-bold text-[var(--color-dark)]">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-lime)] text-xs font-bold text-[var(--color-dark)]">
                 {userInitial}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-white truncate">{userName}</p>
                 <p className="text-[11px] text-[var(--color-dark-text)] truncate">{userRole}</p>
               </div>
-              <ChevronDown className={cn('h-4 w-4 shrink-0 text-[var(--color-dark-text)] transition-transform', logoutOpen && 'rotate-180')} />
+              {logoutOpen ? (
+                <ChevronUp className="h-4 w-4 shrink-0 text-[var(--color-dark-text)]" />
+              ) : (
+                <ChevronDown className="h-4 w-4 shrink-0 text-[var(--color-dark-text)]" />
+              )}
             </button>
           </div>
         </div>
@@ -109,9 +113,9 @@ const Sidebar = () => {
               title={t(item.compactLabelKey)}
               className={({ isActive }) =>
                 cn(
-                  'flex w-full flex-col items-center justify-center rounded-[12px] px-1.5 py-2.5 text-[11px] font-medium transition-colors text-center',
+                  'flex w-full flex-col items-center justify-center rounded-[6px] px-1.5 py-2.5 text-[11px] font-medium transition-colors text-center',
                   isActive
-                    ? 'bg-[var(--color-lime)] text-[var(--color-dark)]'
+                    ? 'bg-[var(--color-dark-hover)] text-white font-semibold'
                     : 'bg-[var(--color-dark-hover)]/60 text-[var(--color-dark-text)] hover:bg-[var(--color-dark-hover)]',
                 )
               }

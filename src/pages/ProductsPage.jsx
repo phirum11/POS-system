@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Download, ListFilter, Plus, Upload } from 'lucide-react'
+import { ChevronDown, ChevronUp, Download, ListFilter, Plus, Upload } from 'lucide-react'
 import Button from '../components/ui/Button'
 import SearchInput from '../components/ui/SearchInput'
 import Pagination from '../components/ui/Pagination'
@@ -78,7 +78,7 @@ const ProductsPage = () => {
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5 rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)] p-3">
+      <div className="flex flex-wrap items-center gap-2.5 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] p-3">
         <SearchInput
           value={query}
           onChange={(e) => {
@@ -89,13 +89,33 @@ const ProductsPage = () => {
           className="min-w-[220px]"
         />
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant={categoryFilter !== 'all' ? 'mint' : 'outline'}
-            onClick={() => setFilterOpen(true)}
-          >
-            <ListFilter className="h-4 w-4" strokeWidth={1.8} />
-            <span>{activeCategoryLabel}</span>
-          </Button>
+          <div className="relative">
+            <Button
+              variant={categoryFilter !== 'all' ? 'primary' : 'outline'}
+              aria-haspopup="listbox"
+              aria-expanded={filterOpen}
+              aria-controls="product-category-options"
+              onClick={() => setFilterOpen((prev) => !prev)}
+            >
+              <ListFilter className="h-4 w-4" strokeWidth={1.8} />
+              <span>{activeCategoryLabel}</span>
+              {filterOpen ? (
+                <ChevronUp className="h-4 w-4" strokeWidth={1.8} />
+              ) : (
+                <ChevronDown className="h-4 w-4" strokeWidth={1.8} />
+              )}
+            </Button>
+            <ProductFilterDialog
+              key={filterOpen ? categoryFilter : 'closed'}
+              open={filterOpen}
+              onClose={() => setFilterOpen(false)}
+              initialCategory={categoryFilter}
+              onApply={(cat) => {
+                setCategoryFilter(cat)
+                setPage(1)
+              }}
+            />
+          </div>
           <Button variant="outline" onClick={() => setImportOpen(true)}>
             <Download className="h-4 w-4" strokeWidth={1.8} />
             <span>{t('products.importCsvBtn')}</span>
@@ -150,17 +170,6 @@ const ProductsPage = () => {
             addProduct(payload)
             notify(t('products.addedToast'))
           }
-        }}
-      />
-
-      <ProductFilterDialog
-        key={filterOpen ? categoryFilter : 'closed'}
-        open={filterOpen}
-        onClose={() => setFilterOpen(false)}
-        initialCategory={categoryFilter}
-        onApply={(cat) => {
-          setCategoryFilter(cat)
-          setPage(1)
         }}
       />
 

@@ -75,7 +75,7 @@ const ReceiptPage = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       <Card className="p-8 flex flex-col items-center text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-[18px] bg-[var(--color-mint)] text-[var(--color-brand)]">
+        <span className="flex h-16 w-16 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)]">
           <Check className="h-7 w-7" strokeWidth={2} />
         </span>
 

@@ -10,8 +10,8 @@ const CardPaymentPanel = ({ total = 0, terminalName, onConfirm }) => {
 
   return (
     <div className="flex flex-col justify-between gap-10 pt-6">
-      <div className="flex items-start gap-4 rounded-[16px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-white)] text-[var(--color-brand)] border border-[var(--color-border)]">
+      <div className="flex items-start gap-4 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-5">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-white)] text-[var(--color-brand)] border border-[var(--color-border)]">
           <CreditCard className="h-5 w-5" strokeWidth={1.8} />
         </span>
 

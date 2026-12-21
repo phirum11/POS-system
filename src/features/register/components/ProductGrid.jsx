@@ -12,8 +12,8 @@ const ProductGrid = ({ products = [], onAddProduct, onOpenOptions }) => {
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-[16px] border border-dashed border-[var(--color-border)] bg-[var(--color-white)] py-16 px-4 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--color-mint)] text-[var(--color-brand)]">
+      <div className="flex flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--color-border)] bg-[var(--color-white)] py-16 px-4 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)]">
           <Package className="h-6 w-6" strokeWidth={1.8} />
         </span>
         <h4 className="mt-3 text-base font-bold text-[var(--color-ink)]">{t('register.emptyTitle')}</h4>

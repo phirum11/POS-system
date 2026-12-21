@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 import { useI18n } from '../../i18n'
 import { cn } from '../../utils/cn'
 
@@ -158,9 +158,9 @@ const Select = ({
           className={cn(
             'w-full flex items-center justify-between text-left text-sm font-normal transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none',
             isMint
-              ? 'h-10 rounded-[12px] border border-transparent bg-[var(--color-mint)] text-[var(--color-brand)] hover:bg-[#d8ecde]'
+              ? 'h-10 rounded-[6px] border border-[var(--color-brand)] bg-[var(--color-brand)] text-white hover:bg-[var(--color-dark-hover)]'
               : cn(
-                  'h-11 rounded-[12px] border bg-[var(--color-white)] text-[var(--color-ink)]',
+                  'h-10 rounded-[6px] border bg-[var(--color-white)] text-[var(--color-ink)]',
                   open
                     ? 'border-[var(--color-brand)]'
                     : 'border-[var(--color-border)] hover:border-[var(--color-brand)]/60',
@@ -176,12 +176,15 @@ const Select = ({
 
         <span
           className={cn(
-            'pointer-events-none absolute inset-y-0 right-3 flex items-center transition-transform duration-150',
+            'pointer-events-none absolute inset-y-0 right-3 flex items-center',
             isMint ? 'text-[var(--color-brand)]' : 'text-[var(--color-muted)]',
-            open && 'rotate-180',
           )}
         >
-          <ChevronDown className="h-4 w-4" strokeWidth={1.8} />
+          {open ? (
+            <ChevronUp className="h-4 w-4" strokeWidth={1.8} />
+          ) : (
+            <ChevronDown className="h-4 w-4" strokeWidth={1.8} />
+          )}
         </span>
       </div>
 
@@ -202,7 +205,7 @@ const Select = ({
                 maxHeight: coords.maxHeight,
                 zIndex: 80,
               }}
-              className="overflow-y-auto rounded-[14px] border border-[var(--color-border)] bg-[var(--color-white)] p-1.5 shadow-[0_12px_32px_rgba(17,46,37,0.12)]"
+              className="overflow-y-auto rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] p-1"
             >
               {options.map((opt, idx) => {
                 const isSelected = String(opt.value) === String(value)
@@ -216,9 +219,9 @@ const Select = ({
                     onMouseEnter={() => setHighlightedIndex(idx)}
                     onClick={() => selectOption(opt)}
                     className={cn(
-                      'flex w-full items-center justify-between gap-2 rounded-[10px] px-3 py-2 text-left text-sm font-normal transition-colors cursor-pointer',
+                      'flex w-full items-center justify-between gap-2 rounded-[4px] px-3 py-2 text-left text-sm font-normal cursor-pointer',
                       isSelected
-                        ? 'bg-[var(--color-mint)] text-[var(--color-brand)]'
+                        ? 'bg-[var(--color-brand)] text-white'
                         : isHighlighted
                           ? 'bg-[var(--color-subtle)] text-[var(--color-ink)]'
                           : 'text-[var(--color-ink)] hover:bg-[var(--color-subtle)]',

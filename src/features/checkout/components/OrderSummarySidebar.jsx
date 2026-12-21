@@ -52,7 +52,7 @@ const OrderSummarySidebar = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-[12px] bg-[var(--color-subtle)] px-4 py-3 text-xs">
+        <div className="flex items-center gap-3 rounded-[6px] bg-[var(--color-subtle)] px-4 py-3 text-xs">
           <RefreshCw className="h-4 w-4 shrink-0 text-[var(--color-brand)]" strokeWidth={1.8} />
           <div>
             <p className="text-[var(--color-muted)]">{t('checkout.storeRate')}</p>

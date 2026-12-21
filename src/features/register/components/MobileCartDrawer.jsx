@@ -16,7 +16,7 @@ const MobileCartDrawer = ({ open, onOpen, onClose, onCheckout }) => {
       {/* Floating Cart Bar on Mobile */}
       {!open ? (
         <div className="md:hidden fixed bottom-[68px] inset-x-4 z-30">
-          <Button variant="primary" onClick={onOpen} className="w-full justify-between px-4 shadow-lg">
+          <Button variant="primary" onClick={onOpen} className="w-full justify-between px-4 ">
             <span className="flex items-center gap-2">
               <ShoppingBag className="h-4 w-4" strokeWidth={1.8} />
               <span>{t('register.cartSummaryMobile', { total: formatKHR(total) })}</span>
@@ -34,14 +34,14 @@ const MobileCartDrawer = ({ open, onOpen, onClose, onCheckout }) => {
               type="button"
               onClick={onClose}
               aria-label={t('common.back')}
-              className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)]"
+              className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)]"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
             </button>
             <h2 className="text-xl font-bold text-[var(--color-ink)]">{t('register.cartTitle')}</h2>
           </div>
 
-          <div className="flex-1 overflow-y-auto rounded-[18px] border border-[var(--color-border)] bg-[var(--color-white)] p-4 flex flex-col justify-between">
+          <div className="flex-1 overflow-y-auto rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] p-4 flex flex-col justify-between">
             <div className="divide-y divide-[var(--color-border)]">
               {items.length === 0 ? (
                 <p className="py-12 text-center text-sm text-[var(--color-muted)]">

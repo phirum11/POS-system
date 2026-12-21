@@ -118,8 +118,8 @@ const ShiftSummary = ({
                 <span
                   className={
                     card.dark
-                      ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-dark-hover)] text-[var(--color-lime)]'
-                      : 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-mint)] text-[var(--color-brand)]'
+                      ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-dark-hover)] text-[var(--color-lime)]'
+                      : 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)]'
                   }
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.8} />
@@ -170,7 +170,7 @@ const ShiftSummary = ({
       ) : null}
 
       {activeShift ? (
-        <div className="flex items-center gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-white)] px-5 py-4">
+        <div className="flex items-center gap-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] px-5 py-4">
           <Clock className="h-5 w-5 text-[var(--color-brand)]" strokeWidth={1.8} />
           <div>
             <p className="text-sm font-bold text-[var(--color-ink)]">{t('shifts.activeBannerTitle')}</p>
@@ -186,7 +186,7 @@ const ShiftSummary = ({
           </div>
         </div>
       ) : lastClosedShift ? (
-        <div className="flex items-center gap-3 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-mint)] px-5 py-4">
+        <div className="flex items-center gap-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-mint)] px-5 py-4">
           <Check className="h-5 w-5 text-[var(--color-brand)]" strokeWidth={1.8} />
           <div>
             <p className="text-sm font-bold text-[var(--color-ink)]">{t('shifts.closedBannerTitle')}</p>

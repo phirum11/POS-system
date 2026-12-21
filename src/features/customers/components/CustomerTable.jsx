@@ -3,11 +3,12 @@ import Table from '../../../components/ui/Table'
 import Badge from '../../../components/ui/Badge'
 import { useCurrency } from '../../../hooks/useCurrency'
 import { useI18n } from '../../../i18n'
+import { getCustomerTierLabel } from '../../../utils/custumerTier'
 
-const TIER_MAP = {
-  gold: { labelKey: 'customers.tiers.gold', tone: 'amber' },
-  silver: { labelKey: 'customers.tiers.silver', tone: 'neutral' },
-  basic: { labelKey: 'customers.tiers.basic', tone: 'mint' },
+const TIER_TONES = {
+  gold: 'amber',
+  silver: 'neutral',
+  basic: 'mint',
 }
 
 const CustomerTable = ({ customers = [], onSelect }) => {
@@ -25,8 +26,8 @@ const CustomerTable = ({ customers = [], onSelect }) => {
       key: 'tier',
       label: t('customers.columns.tier'),
       render: (row) => {
-        const tier = TIER_MAP[row.tier] || TIER_MAP.basic
-        return <Badge tone={tier.tone}>{t(tier.labelKey)}</Badge>
+        const tone = TIER_TONES[row.tier] || TIER_TONES.basic
+        return <Badge tone={tone}>{getCustomerTierLabel(row.tier, t)}</Badge>
       },
     },
     { key: 'points', label: t('customers.columns.points'), render: (row) => row.points ?? 0 },

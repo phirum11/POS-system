@@ -3,24 +3,24 @@ import { cn } from '../../utils/cn'
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-[var(--color-brand)] text-white hover:bg-[var(--color-green)] border border-transparent shadow-xs',
+    'bg-[var(--color-brand)] text-white hover:bg-[var(--color-dark-hover)] border border-[var(--color-brand)]',
   outline:
     'bg-[var(--color-white)] text-[var(--color-ink)] border border-[var(--color-border)] hover:bg-[var(--color-subtle)]',
   mint:
-    'bg-[var(--color-mint)] text-[var(--color-brand)] border border-transparent hover:bg-[#d8ecde]',
+    'bg-[var(--color-subtle)] text-[var(--color-ink)] border border-[var(--color-border)] hover:bg-[#e4e4e7]',
   subtle:
-    'bg-[var(--color-subtle)] text-[var(--color-text)] border border-transparent hover:bg-[#e7ede5]',
+    'bg-[var(--color-subtle)] text-[var(--color-text)] border border-[var(--color-border)] hover:bg-[#e4e4e7]',
   ghost:
     'bg-transparent text-[var(--color-text)] border border-transparent hover:bg-[var(--color-subtle)]',
   danger:
-    'bg-[var(--color-red-bg)] text-[var(--color-red)] border border-transparent hover:bg-[#f6dcd7]',
+    'bg-[var(--color-subtle)] text-[var(--color-ink)] border border-[var(--color-border)] hover:bg-[#e4e4e7]',
 }
 
 const SIZE_CLASSES = {
-  sm: 'h-9 px-3 text-[13px] rounded-[10px]',
-  md: 'h-11 px-4 text-sm rounded-[12px]',
-  lg: 'h-12 px-5 text-[15px] rounded-[12px]',
-  icon: 'h-10 w-10 p-0 rounded-[12px]',
+  sm: 'h-8 px-3 text-[13px] rounded-[4px]',
+  md: 'h-10 px-4 text-sm rounded-[6px]',
+  lg: 'h-11 px-5 text-[15px] rounded-[6px]',
+  icon: 'h-9 w-9 p-0 rounded-[6px]',
 }
 
 const Button = ({

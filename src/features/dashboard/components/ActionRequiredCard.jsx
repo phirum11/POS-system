@@ -29,7 +29,9 @@ const ActionRequiredCard = ({ lowStockCount = 0, heldOrdersCount = 0, activeShif
     {
       id: 'shift-status',
       icon: Wallet,
-      iconBg: 'bg-[var(--color-mint)] text-[var(--color-brand)]',
+      iconBg: activeShift
+        ? 'bg-[var(--color-success-bg)] text-[var(--color-success)]'
+        : 'bg-[var(--color-subtle)] text-[var(--color-muted)]',
       title: activeShift ? t('dashboard.shiftOpenTitle') : t('dashboard.shiftClosedTitle'),
       subtitle: activeShift
         ? [activeShift.cashierName, activeShift.registerName].filter(Boolean).join(' · ') ||
@@ -50,9 +52,9 @@ const ActionRequiredCard = ({ lowStockCount = 0, heldOrdersCount = 0, activeShif
               key={row.id}
               type="button"
               onClick={() => navigate(row.to)}
-              className="w-full flex items-center gap-3.5 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)]/70 px-4 py-3 text-left hover:bg-[var(--color-subtle)] transition-colors cursor-pointer"
+              className="w-full flex items-center gap-3.5 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)]/70 px-4 py-3 text-left hover:bg-[var(--color-subtle)] transition-colors cursor-pointer"
             >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] ${row.iconBg}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] ${row.iconBg}`}>
                 <Icon className="h-4 w-4" strokeWidth={1.8} />
               </span>
               <div className="min-w-0 flex-1">

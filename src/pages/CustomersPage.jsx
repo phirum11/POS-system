@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Download, ListFilter, Plus, RefreshCw, Star, Users } from 'lucide-react'
+import { ChevronDown, ChevronUp, Download, Plus, RefreshCw, Star, Users } from 'lucide-react'
 import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import SearchInput from '../components/ui/SearchInput'
@@ -9,7 +9,6 @@ import {
   AddCustomerDialog,
   CustomerDetailDialog,
   CustomerTable,
-  MembershipTiersDialog,
 } from '../features/customers'
 import { useApp } from '../store/contexts'
 import { useI18n } from '../i18n'
@@ -18,13 +17,14 @@ import { downloadCsv } from '../utils/exportCsv'
 const CustomersPage = () => {
   const { customers, addCustomer, notify } = useApp()
   const { t } = useI18n()
-
+  
   const [query, setQuery] = useState('')
   const [tierFilter, setTierFilter] = useState('all')
+  const [tierDropdownOpen, setTierDropdownOpen] = useState(false)
   const [page, setPage] = useState(1)
   const [addOpen, setAddOpen] = useState(false)
   const [selectedCustomer, setSelectedCustomer] = useState(null)
-  const [tiersOpen, setTiersOpen] = useState(false)
+
   const [exportOpen, setExportOpen] = useState(false)
 
   const filtered = useMemo(() => {
@@ -36,7 +36,7 @@ const CustomersPage = () => {
     })
   }, [customers, tierFilter, query])
 
-  const [pageSize, setPageSize] = useState(8)
+  const [pageSize, setPageSize] = useState(10)
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
   const safePage = Math.min(page, totalPages)
   const paginated = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
@@ -105,8 +105,8 @@ const CustomersPage = () => {
                 <span
                   className={
                     card.dark
-                      ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-dark-hover)] text-[var(--color-lime)]'
-                      : 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-mint)] text-[var(--color-brand)]'
+                      ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-dark-hover)] text-[var(--color-lime)]'
+                      : 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)]'
                   }
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.8} />
@@ -138,10 +138,65 @@ const CustomersPage = () => {
           }}
           placeholder={t('customers.searchPlaceholder')}
         />
-        <Button variant="outline" onClick={() => setTiersOpen(true)}>
-          <ListFilter className="h-4 w-4" strokeWidth={1.8} />
-          <span>{t('customers.tiersBtn')}</span>
-        </Button>
+        <div
+          className="relative"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setTierDropdownOpen(false)
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setTierDropdownOpen(false)
+          }}
+        >
+          <Button
+            variant={tierFilter !== 'all' ? 'primary' : 'outline'}
+            aria-haspopup="true"
+            aria-expanded={tierDropdownOpen}
+            aria-controls="customer-tier-options"
+            onClick={() => setTierDropdownOpen((open) => !open)}
+          >
+           
+            <span>{t('customers.tiersBtn')}</span>
+            {tierDropdownOpen ? (
+              <ChevronUp className="h-4 w-4" strokeWidth={1.8} />
+            ) : (
+              <ChevronDown className="h-4 w-4" strokeWidth={1.8} />
+            )}
+          </Button>
+          {tierDropdownOpen && (
+            <ul
+              id="customer-tier-options"
+              className="absolute left-0 top-full z-30 mt-1 min-w-full w-max rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] p-1 "
+            >
+              {[
+                ['all', t('customers.tiers.all')],
+                ['gold', t('customers.tiers.gold')],
+                ['silver', t('customers.tiers.silver')],
+                ['basic', t('customers.tiers.basic')],
+              ].map(([tier, label]) => (
+                <li key={tier}>
+                  <button
+                    type="button"
+                    aria-pressed={tierFilter === tier}
+                    className={`w-full rounded-[6px] px-3 py-2 text-left text-sm ${
+                      tierFilter === tier
+                        ? 'bg-[var(--color-brand)] text-white font-medium'
+                        : 'text-[var(--color-ink)] hover:bg-[var(--color-subtle)]'
+                    }`}
+                    onClick={() => {
+                      setTierFilter(tier)
+                      setPage(1)
+                      setTierDropdownOpen(false)
+                    }}
+                  >
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         <Button variant="outline" onClick={() => setExportOpen(true)}>
           <Download className="h-4 w-4" strokeWidth={1.8} />
           <span>{t('common.export')}</span>
@@ -176,15 +231,6 @@ const CustomersPage = () => {
         open={Boolean(selectedCustomer)}
         onClose={() => setSelectedCustomer(null)}
         customer={selectedCustomer}
-      />
-      <MembershipTiersDialog
-        open={tiersOpen}
-        onClose={() => setTiersOpen(false)}
-        initialTier={tierFilter}
-        onApply={(tier) => {
-          setTierFilter(tier)
-          setPage(1)
-        }}
       />
       <ExportDialog
         open={exportOpen}

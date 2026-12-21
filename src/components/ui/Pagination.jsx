@@ -78,7 +78,7 @@ const Pagination = ({
           onClick={() => onPageChange?.(Math.max(1, safePage - 1))}
           disabled={safePage <= 1}
           aria-label={t('common.prevPage')}
-          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed transition-colors"
+          className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed transition-colors"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
         </button>
@@ -101,8 +101,8 @@ const Pagination = ({
               aria-current={item === safePage ? 'page' : undefined}
               className={
                 item === safePage
-                  ? 'flex h-9 min-w-9 items-center justify-center rounded-[10px] border border-[var(--color-brand)]/25 bg-[var(--color-mint)] px-3 text-sm font-semibold text-[var(--color-brand)] cursor-default'
-                  : 'flex h-9 min-w-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer transition-colors'
+                  ? 'flex h-9 min-w-9 items-center justify-center rounded-[6px] border border-[var(--color-brand)] bg-[var(--color-brand)] px-3 text-sm font-semibold text-white cursor-default'
+                  : 'flex h-9 min-w-9 items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-subtle)] cursor-pointer transition-colors'
               }
             >
               {formatNumberByLanguage(item, language)}
@@ -115,7 +115,7 @@ const Pagination = ({
           onClick={() => onPageChange?.(Math.min(safeTotal, safePage + 1))}
           disabled={safePage >= safeTotal}
           aria-label={t('common.nextPage')}
-          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed transition-colors"
+          className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink)] hover:bg-[var(--color-subtle)] disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed transition-colors"
         >
           <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
         </button>

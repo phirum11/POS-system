@@ -60,7 +60,7 @@ const ProductTable = ({ products = [], onEdit, onUpdateImage, onImageError }) =>
             onClick={(e) => triggerImagePick(e, row)}
             title={row.image ? t('products.changeImage') : t('products.uploadImage')}
             aria-label={row.image ? t('products.changeImage') : t('products.uploadImage')}
-            className="group/thumb relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[12px] border border-[var(--color-border)] bg-[var(--color-subtle)] transition-all hover:border-[var(--color-brand)]/50 hover:shadow-xs cursor-pointer"
+            className="group/thumb relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] transition-all hover:border-[var(--color-brand)]/50 hover: cursor-pointer"
           >
             {row.image ? (
               <img
@@ -95,7 +95,7 @@ const ProductTable = ({ products = [], onEdit, onUpdateImage, onImageError }) =>
       key: 'sku',
       label: t('products.columns.sku'),
       render: (row) => (
-        <span className="inline-flex items-center rounded-[8px] bg-[var(--color-subtle)] px-2 py-1 font-mono text-xs font-medium text-[var(--color-muted)]">
+        <span className="inline-flex items-center rounded-[6px] bg-[var(--color-subtle)] px-2 py-1 font-mono text-xs font-medium text-[var(--color-muted)]">
           {row.sku || '—'}
         </span>
       ),
@@ -104,7 +104,7 @@ const ProductTable = ({ products = [], onEdit, onUpdateImage, onImageError }) =>
       key: 'categoryLabel',
       label: t('products.columns.category'),
       render: (row) => (
-        <span className="inline-flex items-center rounded-[8px] border border-[var(--color-border)] bg-[var(--color-white)] px-2.5 py-1 text-xs font-medium text-[var(--color-text)]">
+        <span className="inline-flex items-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] px-2.5 py-1 text-xs font-medium text-[var(--color-text)]">
           {getCategoryLabel(row)}
         </span>
       ),
@@ -145,16 +145,6 @@ const ProductTable = ({ products = [], onEdit, onUpdateImage, onImageError }) =>
         const isLow = qty > 0 && qty <= min
         return (
           <Badge tone={isOut ? 'red' : isLow ? 'amber' : 'mint'}>
-            <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{
-                backgroundColor: isOut
-                  ? 'var(--color-red)'
-                  : isLow
-                    ? 'var(--color-amber)'
-                    : 'var(--color-brand)',
-              }}
-            />
             {isOut
               ? t('products.statusOut')
               : isLow

@@ -50,9 +50,9 @@ const ReportsOverview = ({
                     <span className="text-[var(--color-ink)]">{t(bar.labelKey)}</span>
                     <span className="font-medium text-[var(--color-muted)]">{pct}%</span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-subtle)]">
+                  <div className="h-2.5 w-full overflow-hidden rounded-[4px] bg-[var(--color-subtle)]">
                     <div
-                      className="h-full rounded-full transition-all"
+                      className="h-full rounded-[4px] transition-all"
                       style={{ width: `${pct}%`, backgroundColor: bar.color }}
                     />
                   </div>
@@ -72,9 +72,9 @@ const ReportsOverview = ({
             {topProducts.slice(0, 3).map((item) => (
               <div
                 key={item.id || item.name}
-                className="flex items-center gap-3 rounded-[14px] bg-[var(--color-subtle)] p-3"
+                className="flex items-center gap-3 rounded-[6px] bg-[var(--color-subtle)] p-3"
               >
-                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[10px] bg-[var(--color-white)] flex items-center justify-center">
+                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[6px] bg-[var(--color-white)] flex items-center justify-center">
                   {item.image ? (
                     <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                   ) : (

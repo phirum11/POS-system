@@ -62,7 +62,7 @@ const SettingsMenu = ({ settings, isOnline, onOpenSection }) => {
         return (
           <Card key={item.id} className="p-5 flex flex-col justify-between gap-5">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-mint)] text-[var(--color-brand)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)]">
                 <Icon className="h-5 w-5" strokeWidth={1.8} />
               </span>
               <div className="min-w-0">

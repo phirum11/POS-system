@@ -5,7 +5,7 @@ const Card = ({ children, dark = false, className, ...props }) => {
   return (
     <div
       className={cn(
-        'rounded-[16px] border transition-colors',
+        'rounded-[6px] border',
         dark
           ? 'bg-[var(--color-dark)] border-[var(--color-dark-line)] text-white'
           : 'bg-[var(--color-white)] border-[var(--color-border)] text-[var(--color-ink)]',

@@ -18,9 +18,9 @@ const MobileNav = () => {
           end={item.path === '/'}
           className={({ isActive }) =>
             cn(
-              'flex flex-col items-center justify-center gap-0.5 rounded-[12px] py-1.5 text-[11px] font-medium transition-colors',
+              'flex flex-col items-center justify-center gap-0.5 rounded-[6px] py-1.5 text-[11px] font-medium transition-colors',
               isActive
-                ? 'bg-[var(--color-mint)] text-[var(--color-brand)]'
+                ? 'bg-[var(--color-brand)] text-white'
                 : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
             )
           }

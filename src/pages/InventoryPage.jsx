@@ -154,8 +154,8 @@ const InventoryPage = () => {
                 <span
                   className={
                     card.dark
-                      ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-dark-hover)] text-[var(--color-lime)]'
-                      : 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-mint)] text-[var(--color-brand)]'
+                      ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-dark-hover)] text-[var(--color-lime)]'
+                      : 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-mint)] text-[var(--color-brand)]'
                   }
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.8} />

@@ -50,7 +50,7 @@ const AppShell = () => {
         }
       >
         {notifications.length === 0 ? (
-          <div className="rounded-[14px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center text-sm text-[var(--color-muted)]">
+          <div className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center text-sm text-[var(--color-muted)]">
             {t('notificationsDialog.empty')}
           </div>
         ) : (
@@ -58,7 +58,7 @@ const AppShell = () => {
             {notifications.map((n, idx) => (
               <li
                 key={n.id || idx}
-                className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-white)] px-4 py-3 text-sm text-[var(--color-ink)]"
+                className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] px-4 py-3 text-sm text-[var(--color-ink)]"
               >
                 {n.message}
               </li>

@@ -20,7 +20,7 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]"
-      style={{ backgroundColor: 'rgba(17, 46, 37, 0.34)' }}
+      style={{ backgroundColor: 'rgba(24, 24, 27, 0.4)' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.()
       }}
@@ -30,7 +30,7 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
       <div
         style={{ maxWidth, borderRadius: '24px' }}
         className={cn(
-          'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-[0_24px_60px_rgba(17,46,37,0.18)]',
+          'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)]',
           className,
         )}
       >
@@ -43,7 +43,7 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
             type="button"
             onClick={onClose}
             aria-label={t('common.close')}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-muted)] hover:bg-[var(--color-subtle)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-muted)] hover:bg-[var(--color-subtle)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
           >
             <X className="h-4 w-4" strokeWidth={2} />
           </button>

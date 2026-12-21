@@ -9,8 +9,8 @@ const TOAST_DURATION = 4500
 const TOAST_TONES = {
   success: {
     Icon: Check,
-    badgeClass: 'bg-[var(--color-mint)] text-[var(--color-brand)]',
-    barClass: 'bg-[var(--color-brand)]',
+    badgeClass: 'bg-[var(--color-success-bg)] text-[var(--color-success)]',
+    barClass: 'bg-[var(--color-success)]',
   },
   error: {
     Icon: TriangleAlert,
@@ -68,12 +68,12 @@ const ToastItem = ({ toast, dismissToast }) => {
       role="status"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-[0_6px_20px_rgba(17,46,37,0.08)]"
+      className="overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] "
     >
       <div className="flex items-center gap-3 px-3.5 py-3">
         <span
           className={cn(
-            'flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px]',
+            'flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px]',
             tone.badgeClass,
           )}
         >
@@ -88,7 +88,7 @@ const ToastItem = ({ toast, dismissToast }) => {
           type="button"
           onClick={() => dismissToast(toast.id)}
           aria-label={t('common.close')}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--color-quiet)] transition-colors hover:bg-[var(--color-subtle)] hover:text-[var(--color-ink)] cursor-pointer"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] text-[var(--color-quiet)] transition-colors hover:bg-[var(--color-subtle)] hover:text-[var(--color-ink)] cursor-pointer"
         >
           <X className="h-4 w-4" strokeWidth={1.6} />
         </button>

@@ -43,7 +43,7 @@ export const KITCHEN_COLUMNS = [
 ]
 
 export const TABLE_STATUS_META = {
-  available: { labelKey: 'tableStatus.available', label: 'ទំនេរ', tone: 'mint', dotColor: 'var(--color-brand)' },
+  available: { labelKey: 'tableStatus.available', label: 'ទំនេរ', tone: 'mint', dotColor: 'var(--color-success)' },
   occupied: { labelKey: 'tableStatus.occupied', label: 'កំពុងប្រើ', tone: 'amber', dotColor: 'var(--color-amber)' },
   billing: { labelKey: 'tableStatus.billing', label: 'ត្រៀមបង់', tone: 'blue', dotColor: 'var(--color-blue)' },
 }

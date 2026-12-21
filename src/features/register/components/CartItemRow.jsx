@@ -10,7 +10,7 @@ const CartItemRow = ({ item, onChangeQuantity }) => {
 
   return (
     <div className="flex items-start gap-3 py-3">
-      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[10px] border border-[var(--color-border)] bg-[var(--color-subtle)] flex items-center justify-center">
+      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] flex items-center justify-center">
         {item.image ? (
           <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
         ) : (
@@ -31,7 +31,7 @@ const CartItemRow = ({ item, onChangeQuantity }) => {
             {formatKHR(item.price)} / {unitLabel}
           </span>
 
-          <div className="flex items-center gap-1 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-white)] p-0.5">
+          <div className="flex items-center gap-1 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] p-0.5">
             <button
               type="button"
               onClick={() => onChangeQuantity?.(item.lineKey, -1)}

@@ -12,10 +12,10 @@ const Tabs = ({ items = [], activeKey, onChange, variant = 'solid', className })
             type="button"
             onClick={() => onChange?.(item.id)}
             className={cn(
-              'inline-flex h-10 items-center justify-center gap-2 rounded-[12px] px-4 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap',
+              'inline-flex h-10 items-center justify-center gap-2 rounded-[6px] px-4 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap',
               variant === 'soft'
                 ? isActive
-                  ? 'bg-[var(--color-mint)] text-[var(--color-brand)] border border-transparent'
+                ? 'bg-[var(--color-brand)] text-white border border-[var(--color-brand)]'
                   : 'bg-[var(--color-white)] text-[var(--color-ink)] border border-[var(--color-border)] hover:bg-[var(--color-subtle)]'
                 : isActive
                   ? 'bg-[var(--color-brand)] text-white border border-transparent'

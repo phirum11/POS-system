@@ -21,14 +21,14 @@ const KitchenTicketBoard = ({ tickets = [], onAdvanceTicket }) => {
             </div>
 
             {colTickets.length === 0 ? (
-              <div className="rounded-[12px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)]/50 py-12 text-center text-xs text-[var(--color-muted)]">
+              <div className="rounded-[6px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)]/50 py-12 text-center text-xs text-[var(--color-muted)]">
                 {t('tables.noTickets')}
               </div>
             ) : (
               colTickets.map((ticket) => (
                 <div
                   key={ticket.id}
-                  className="rounded-[14px] border border-[var(--color-border)] bg-[var(--color-white)] p-4 space-y-3"
+                  className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] p-4 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-bold text-[var(--color-ink)]">
