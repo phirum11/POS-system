@@ -1,5 +1,5 @@
 import React from 'react'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const TONE_CLASSES = {
   mint: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border border-[var(--color-success-border)]',
@@ -12,7 +12,7 @@ const TONE_CLASSES = {
 const Badge = ({ children, tone = 'mint', className }) => {
   return (
     <span
-      className={cn(
+      className={combineClassNames(
         'inline-flex items-center gap-1.5 rounded-[4px] px-2 h-7 text-xs font-medium whitespace-nowrap',
         TONE_CLASSES[tone] || TONE_CLASSES.neutral,
         className,

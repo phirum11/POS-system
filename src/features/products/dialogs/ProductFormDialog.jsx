@@ -7,7 +7,7 @@ import Button from '../../../components/ui/Button'
 import { BarcodeScanIcon } from '../../../components/shared/Icons'
 import { PRODUCT_CATEGORIES } from '../../../config/constants'
 import { useI18n } from '../../../i18n'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 
 const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) => {
   const { t } = useI18n()
@@ -130,7 +130,7 @@ const ProductFormDialog = ({ open, onClose, initialProduct = null, onSubmit }) =
                 fileInputRef.current?.click()
               }
             }}
-            className={cn(
+            className={combineClassNames(
               'group flex cursor-pointer items-center gap-4 rounded-[6px] border border-dashed p-3.5 transition-all',
               isDragging
                 ? 'border-[var(--color-brand)] bg-[var(--color-mint)]/60'

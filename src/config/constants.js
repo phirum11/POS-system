@@ -20,7 +20,6 @@ export const PAYMENT_METHODS = [
   { id: 'khqr', labelKey: 'paymentMethods.khqr', label: 'KHQR' },
   { id: 'cash', labelKey: 'paymentMethods.cash', label: 'សាច់ប្រាក់' },
   { id: 'card', labelKey: 'paymentMethods.card', label: 'កាត' },
-  { id: 'split', labelKey: 'paymentMethods.split', label: 'បង់រួម' },
 ]
 
 export const TRANSACTION_STATUS_TABS = [

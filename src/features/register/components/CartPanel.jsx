@@ -67,7 +67,6 @@ const CartPanel = ({
         </button>
 
         <Select
-          variant="mint"
           icon={ShoppingBag}
           aria-label={t('register.orderTypeAria')}
           value={orderType}

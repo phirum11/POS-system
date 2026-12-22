@@ -5,7 +5,7 @@ import Button from '../../../components/ui/Button'
 import Table from '../../../components/ui/Table'
 import { KITCHEN_COLUMNS } from '../../../config/constants'
 import { useI18n } from '../../../i18n'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 
 const STATUS_ORDER = { new: 0, preparing: 1, ready: 2 }
 
@@ -156,7 +156,7 @@ const KitchenTicketBoard = ({ tickets = [], onAdvanceTicket }) => {
               key={item.id}
               type="button"
               onClick={() => setStatusFilter(item.id)}
-              className={cn(
+              className={combineClassNames(
                 'inline-flex items-center gap-2 rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                 isActive
                   ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-white'
@@ -165,7 +165,7 @@ const KitchenTicketBoard = ({ tickets = [], onAdvanceTicket }) => {
             >
               <span>{item.label}</span>
               <span
-                className={cn(
+                className={combineClassNames(
                   'rounded-[4px] px-1.5 py-0.5 text-[11px] leading-none',
                   isActive
                     ? 'bg-white/20 text-white'

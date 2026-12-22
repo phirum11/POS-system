@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 import { useI18n } from '../../i18n'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const Select = ({
   label,
@@ -126,7 +126,7 @@ const Select = ({
   }, [highlightedIndex, open, options, selectOption, updatePosition])
 
   return (
-    <div className={cn('space-y-1.5', containerClassName)}>
+    <div className={combineClassNames('space-y-1.5', containerClassName)}>
       {label ? (
         <label htmlFor={triggerId} className="block text-sm font-medium text-[var(--color-muted)]">
           {label}
@@ -136,7 +136,7 @@ const Select = ({
       <div className="relative flex items-center">
         {Icon ? (
           <span
-            className={cn(
+            className={combineClassNames(
               'pointer-events-none absolute inset-y-0 left-3.5 flex items-center',
               isMint ? 'text-[var(--color-brand)]' : 'text-[var(--color-muted)]',
               iconClassName,
@@ -155,11 +155,11 @@ const Select = ({
           aria-haspopup="listbox"
           aria-expanded={open}
           onClick={() => (open ? setOpen(false) : openMenu())}
-          className={cn(
+          className={combineClassNames(
             'w-full flex items-center justify-between text-left text-sm font-normal transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none',
             isMint
               ? 'h-10 rounded-[6px] border border-[var(--color-brand)] bg-[var(--color-brand)] text-white hover:bg-[var(--color-dark-hover)]'
-              : cn(
+              : combineClassNames(
                   'h-10 rounded-[6px] border bg-[var(--color-white)] text-[var(--color-ink)]',
                   open
                     ? 'border-[var(--color-brand)]'
@@ -169,13 +169,13 @@ const Select = ({
             className,
           )}
         >
-          <span className={cn('truncate', !selectedOption && 'text-[var(--color-quiet)]')}>
+          <span className={combineClassNames('truncate', !selectedOption && 'text-[var(--color-quiet)]')}>
             {selectedOption ? selectedOption.label : resolvedPlaceholder}
           </span>
         </button>
 
         <span
-          className={cn(
+          className={combineClassNames(
             'pointer-events-none absolute inset-y-0 right-3 flex items-center',
             isMint ? 'text-[var(--color-brand)]' : 'text-[var(--color-muted)]',
           )}
@@ -218,7 +218,7 @@ const Select = ({
                     aria-selected={isSelected}
                     onMouseEnter={() => setHighlightedIndex(idx)}
                     onClick={() => selectOption(opt)}
-                    className={cn(
+                    className={combineClassNames(
                       'flex w-full items-center justify-between gap-2 rounded-[4px] px-3 py-2 text-left text-sm font-normal cursor-pointer',
                       isSelected
                         ? 'bg-[var(--color-brand)] text-white'

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Search } from 'lucide-react'
 import { useI18n } from '../../i18n'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const SearchInput = React.forwardRef(
   ({ value, onChange, placeholder, className, icon: Icon = Search, ...props }, ref) => {
@@ -9,7 +9,7 @@ const SearchInput = React.forwardRef(
     const resolvedPlaceholder = placeholder ?? t('common.searchPlaceholder')
 
     return (
-      <div className={cn('relative flex-1 min-w-[200px]', className)}>
+      <div className={combineClassNames('relative flex-1 min-w-[200px]', className)}>
         <div className="relative flex items-center">
           <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[var(--color-muted)]">
             <Icon className="h-4 w-4" strokeWidth={1.8} />

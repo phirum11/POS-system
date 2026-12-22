@@ -1,10 +1,10 @@
 import React from 'react'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const Input = React.forwardRef(
   ({ label, icon: Icon, hint, error, className, containerClassName, ...props }, ref) => {
     return (
-      <div className={cn('space-y-1.5', containerClassName)}>
+      <div className={combineClassNames('space-y-1.5', containerClassName)}>
         {label ? (
           <label className="block text-sm font-medium text-[var(--color-muted)]">{label}</label>
         ) : null}
@@ -16,7 +16,7 @@ const Input = React.forwardRef(
           ) : null}
           <input
             ref={ref}
-            className={cn(
+            className={combineClassNames(
               'h-10 w-full rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] text-sm text-[var(--color-ink)] placeholder:text-[var(--color-quiet)] focus:border-[var(--color-brand)] focus:outline-none',
               Icon ? 'pl-10 pr-3.5' : 'px-3.5',
               error ? 'border-[var(--color-red)]' : '',

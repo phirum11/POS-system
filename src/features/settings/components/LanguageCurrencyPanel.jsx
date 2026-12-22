@@ -3,7 +3,7 @@ import { Check, Globe, RefreshCw } from 'lucide-react'
 import Input from '../../../components/ui/Input'
 import { DEFAULT_EXCHANGE_RATE } from '../../../config/constants'
 import { useI18n } from '../../../i18n'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 import SettingsPanelFrame from './SettingsPanelFrame'
 
 const RATE_PRESETS = [4000, 4050, 4100]
@@ -79,7 +79,7 @@ const LanguageCurrencyPanel = ({ value, onSave }) => {
                 key={lang.id}
                 type="button"
                 onClick={() => setLanguage(lang.id)}
-                className={cn(
+                className={combineClassNames(
                   'flex items-center justify-between gap-3 rounded-[6px] border p-3.5 text-left transition-colors cursor-pointer',
                   selected
                     ? 'border-[var(--color-brand)] bg-[var(--color-subtle)]'
@@ -120,7 +120,7 @@ const LanguageCurrencyPanel = ({ value, onSave }) => {
                 key={curr.id}
                 type="button"
                 onClick={() => setCurrencyDisplay(curr.id)}
-                className={cn(
+                className={combineClassNames(
                   'flex flex-col justify-between gap-2 rounded-[6px] border p-3.5 text-left transition-colors cursor-pointer',
                   selected
                     ? 'border-[var(--color-brand)] bg-[var(--color-subtle)]'
@@ -157,7 +157,7 @@ const LanguageCurrencyPanel = ({ value, onSave }) => {
                 key={rate}
                 type="button"
                 onClick={() => setExchangeRate(String(rate))}
-                className={cn(
+                className={combineClassNames(
                   'rounded-[4px] border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                   numericRate === rate
                     ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-white'

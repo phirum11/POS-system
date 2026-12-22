@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { X } from 'lucide-react'
 import { useI18n } from '../../i18n'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '670px', className }) => {
   const { t } = useI18n()
@@ -29,7 +29,7 @@ const Dialog = ({ open, onClose, title, subtitle, children, footer, maxWidth = '
     >
       <div
         style={{ maxWidth, borderRadius: '24px' }}
-        className={cn(
+        className={combineClassNames(
           'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)]',
           className,
         )}

@@ -18,7 +18,7 @@ import Button from '../../../components/ui/Button'
 import { useCurrency } from '../../../hooks/useCurrency'
 import { useI18n } from '../../../i18n'
 import { PATHS } from '../../../router/paths'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 
 function formatCompactAxis(val, isOrders) {
   if (isOrders) return String(Math.round(val))
@@ -163,7 +163,7 @@ const DailySalesChart = ({ points = [], subtitle, showReportsLink = true }) => {
                   key={tab.id}
                   type="button"
                   onClick={() => setMetric(tab.id)}
-                  className={cn(
+                  className={combineClassNames(
                     'rounded-[4px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
                     active
                       ? 'bg-[var(--color-white)] text-[var(--color-ink)] shadow-xs'
@@ -182,7 +182,7 @@ const DailySalesChart = ({ points = [], subtitle, showReportsLink = true }) => {
               onClick={() => setChartType('bar')}
               aria-label={t('dashboard.chartTypeBar')}
               aria-pressed={chartType === 'bar'}
-              className={cn(
+              className={combineClassNames(
                 'flex h-7 w-7 items-center justify-center rounded-[4px] transition-colors cursor-pointer',
                 chartType === 'bar'
                   ? 'bg-[var(--color-white)] text-[var(--color-ink)] shadow-xs'
@@ -196,7 +196,7 @@ const DailySalesChart = ({ points = [], subtitle, showReportsLink = true }) => {
               onClick={() => setChartType('area')}
               aria-label={t('dashboard.chartTypeArea')}
               aria-pressed={chartType === 'area'}
-              className={cn(
+              className={combineClassNames(
                 'flex h-7 w-7 items-center justify-center rounded-[4px] transition-colors cursor-pointer',
                 chartType === 'area'
                   ? 'bg-[var(--color-white)] text-[var(--color-ink)] shadow-xs'

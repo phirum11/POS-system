@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Check, Tag } from 'lucide-react'
 import { useI18n } from '../../../i18n'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 import SettingsPanelFrame from './SettingsPanelFrame'
 
 const TaxPricingPanel = ({ value, onSave }) => {
@@ -69,7 +69,7 @@ const TaxPricingPanel = ({ value, onSave }) => {
                 key={option}
                 type="button"
                 onClick={() => setTaxMode(option)}
-                className={cn(
+                className={combineClassNames(
                   'flex items-center justify-between gap-2 rounded-[6px] border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer',
                   selected
                     ? 'border-[var(--color-brand)] bg-[var(--color-subtle)] text-[var(--color-ink)]'
@@ -100,7 +100,7 @@ const TaxPricingPanel = ({ value, onSave }) => {
                 key={option}
                 type="button"
                 onClick={() => setRounding(option)}
-                className={cn(
+                className={combineClassNames(
                   'flex items-center justify-center rounded-[6px] border px-3 py-2.5 text-sm font-medium transition-colors cursor-pointer',
                   selected
                     ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-white'
@@ -126,7 +126,7 @@ const TaxPricingPanel = ({ value, onSave }) => {
                 key={option}
                 type="button"
                 onClick={() => setDiscountPermission(option)}
-                className={cn(
+                className={combineClassNames(
                   'flex items-center justify-between gap-2 rounded-[6px] border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer',
                   selected
                     ? 'border-[var(--color-brand)] bg-[var(--color-subtle)] text-[var(--color-ink)]'

@@ -3,7 +3,7 @@ import { Building2, LayoutGrid, Plus, Store, X } from 'lucide-react'
 import Input from '../../../components/ui/Input'
 import Button from '../../../components/ui/Button'
 import { useI18n } from '../../../i18n'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 import SettingsPanelFrame from './SettingsPanelFrame'
 
 const parseBranches = (raw) =>
@@ -95,7 +95,7 @@ const StoreInfoPanel = ({ value, onSave }) => {
               key={preset}
               type="button"
               onClick={() => setBusinessType(preset)}
-              className={cn(
+              className={combineClassNames(
                 'rounded-[4px] border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
                 active
                   ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-white'

@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { MOBILE_NAV_IDS, SIDEBAR_NAV_ITEMS } from '../../config/navigation'
 import { useI18n } from '../../i18n'
 import { NavIcon } from '../../components/shared/Icons'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const MobileNav = () => {
   const { t } = useI18n()
@@ -17,7 +17,7 @@ const MobileNav = () => {
           to={item.path}
           end={item.path === '/'}
           className={({ isActive }) =>
-            cn(
+            combineClassNames(
               'flex flex-col items-center justify-center gap-0.5 rounded-[6px] py-1.5 text-[11px] font-medium transition-colors',
               isActive
                 ? 'bg-[var(--color-brand)] text-white'

@@ -8,7 +8,6 @@ import {
   OrderSummarySidebar,
   PaymentMethodTabs,
   PaymentUnconfirmedDialog,
-  SplitPaymentPanel,
 } from '../features/checkout'
 import { useApp, useCart, useShift } from '../store/contexts'
 import { useI18n } from '../i18n'
@@ -62,12 +61,7 @@ const CheckoutPage = () => {
     }
 
     addTransaction(receipt)
-    const cashAdded =
-      paymentInfo.method === 'cash'
-        ? total
-        : paymentInfo.method === 'split'
-          ? Number(paymentInfo.split?.cashKHR) || 0
-          : 0
+    const cashAdded = paymentInfo.method === 'cash' ? total : 0
     if (cashAdded > 0) {
       recordCashSale(cashAdded)
     }
@@ -95,10 +89,8 @@ const CheckoutPage = () => {
           />
         ) : method === 'cash' ? (
           <CashPaymentPanel total={total} onConfirm={handleConfirmPayment} />
-        ) : method === 'card' ? (
-          <CardPaymentPanel total={total} onConfirm={handleConfirmPayment} />
         ) : (
-          <SplitPaymentPanel total={total} onConfirm={handleConfirmPayment} />
+          <CardPaymentPanel total={total} onConfirm={handleConfirmPayment} />
         )}
       </Card>
 

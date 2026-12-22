@@ -1,7 +1,7 @@
 import React from 'react'
 import { Globe, Printer, RefreshCw, Store, Tag, Users } from 'lucide-react'
 import { useI18n } from '../../../i18n'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 
 const SettingsNav = ({ activeSection, onSelect, settings, isOnline }) => {
   const { t } = useI18n()
@@ -73,7 +73,7 @@ const SettingsNav = ({ activeSection, onSelect, settings, isOnline }) => {
               key={item.id}
               type="button"
               onClick={() => onSelect(item.id)}
-              className={cn(
+              className={combineClassNames(
                 'flex shrink-0 items-center gap-2 rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                 isActive
                   ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-white'
@@ -95,7 +95,7 @@ const SettingsNav = ({ activeSection, onSelect, settings, isOnline }) => {
         {groups.map((group, groupIndex) => (
           <div
             key={group.id}
-            className={cn(
+            className={combineClassNames(
               'space-y-0.5',
               groupIndex > 0 && 'mt-2.5 border-t border-[var(--color-border)] pt-2.5',
             )}
@@ -111,7 +111,7 @@ const SettingsNav = ({ activeSection, onSelect, settings, isOnline }) => {
                   key={item.id}
                   type="button"
                   onClick={() => onSelect(item.id)}
-                  className={cn(
+                  className={combineClassNames(
                     'flex w-full items-center gap-2.5 rounded-[5px] px-2.5 py-2 text-left text-[13.5px] font-normal transition-colors cursor-pointer',
                     isActive
                       ? 'bg-[var(--color-subtle)] text-[var(--color-ink)]'
@@ -119,7 +119,7 @@ const SettingsNav = ({ activeSection, onSelect, settings, isOnline }) => {
                   )}
                 >
                   <Icon
-                    className={cn(
+                    className={combineClassNames(
                       'h-4 w-4 shrink-0',
                       isActive ? 'text-[var(--color-ink)]' : 'text-[var(--color-quiet)]',
                     )}
@@ -128,7 +128,7 @@ const SettingsNav = ({ activeSection, onSelect, settings, isOnline }) => {
                   <span className="truncate flex-1">{item.title}</span>
                   {item.dotTone ? (
                     <span
-                      className={cn(
+                      className={combineClassNames(
                         'h-1.5 w-1.5 shrink-0 rounded-full',
                         item.dotTone === 'success' && 'bg-[var(--color-success)]',
                         item.dotTone === 'amber' && 'bg-[var(--color-amber)]',

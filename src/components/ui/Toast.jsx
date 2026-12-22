@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Check, Info, TriangleAlert, X } from 'lucide-react'
 import { useApp } from '../../store/contexts'
 import { useI18n } from '../../i18n'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const TOAST_DURATION = 4500
 
@@ -72,7 +72,7 @@ const ToastItem = ({ toast, dismissToast }) => {
     >
       <div className="flex items-center gap-3 px-3.5 py-3">
         <span
-          className={cn(
+          className={combineClassNames(
             'flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px]',
             tone.badgeClass,
           )}
@@ -96,7 +96,7 @@ const ToastItem = ({ toast, dismissToast }) => {
 
       <div className="h-[2px] w-full bg-[var(--color-subtle)]">
         <div
-          className={cn('h-full transition-[width] duration-75 ease-linear', tone.barClass)}
+          className={combineClassNames('h-full transition-[width] duration-75 ease-linear', tone.barClass)}
           style={{ width: `${progress}%` }}
         />
       </div>

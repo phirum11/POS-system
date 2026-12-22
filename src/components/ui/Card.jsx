@@ -1,10 +1,10 @@
 import React from 'react'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const Card = ({ children, dark = false, className, ...props }) => {
   return (
     <div
-      className={cn(
+      className={combineClassNames(
         'rounded-[6px] border',
         dark
           ? 'bg-[var(--color-dark)] border-[var(--color-dark-line)] text-white'

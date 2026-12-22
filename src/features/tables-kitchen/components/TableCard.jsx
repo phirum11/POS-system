@@ -5,7 +5,7 @@ import Button from '../../../components/ui/Button'
 import { TableCounterIcon } from '../../../components/shared/Icons'
 import { TABLE_STATUS_META } from '../../../config/constants'
 import { useI18n } from '../../../i18n'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 
 const ICON_BG_BY_STATUS = {
   available: 'bg-[var(--color-success-bg)] text-[var(--color-success)]',
@@ -21,7 +21,7 @@ const TableCard = ({ table, onAction }) => {
     <Card className="p-5 flex flex-col justify-between gap-4">
       <div className="flex items-start gap-3">
         <span
-          className={cn(
+          className={combineClassNames(
             'flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px]',
             ICON_BG_BY_STATUS[table.status] || ICON_BG_BY_STATUS.available,
           )}

@@ -7,7 +7,7 @@ import Pagination from '../components/ui/Pagination'
 import { useApp, useCart } from '../store/contexts'
 import { useI18n } from '../i18n'
 import { PATHS } from '../router/paths'
-import { cn } from '../utils/cn'
+import { combineClassNames } from '../utils/combineClassNames'
 
 const SelectCustomerPage = () => {
   const navigate = useNavigate()
@@ -108,7 +108,7 @@ const SelectCustomerPage = () => {
                     type="button"
                     onClick={() => setPicked(entry)}
                     aria-pressed={isSelected}
-                    className={cn(
+                    className={combineClassNames(
                       'w-full flex items-center justify-between gap-3 px-3 py-3 text-left text-sm transition-colors cursor-pointer rounded-[6px]',
                       isSelected ? 'bg-[var(--color-mint)]' : 'hover:bg-[var(--color-subtle)]',
                     )}

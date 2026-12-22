@@ -1,9 +1,9 @@
 import React from 'react'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const Tabs = ({ items = [], activeKey, onChange, variant = 'solid', className }) => {
   return (
-    <div className={cn('flex flex-wrap items-center gap-2', className)}>
+    <div className={combineClassNames('flex flex-wrap items-center gap-2', className)}>
       {items.map((item) => {
         const isActive = item.id === activeKey
         return (
@@ -11,7 +11,7 @@ const Tabs = ({ items = [], activeKey, onChange, variant = 'solid', className })
             key={item.id}
             type="button"
             onClick={() => onChange?.(item.id)}
-            className={cn(
+            className={combineClassNames(
               'inline-flex h-10 items-center justify-center gap-2 rounded-[6px] px-4 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap',
               variant === 'soft'
                 ? isActive

@@ -64,7 +64,7 @@ npm run build
 
 - **Dashboard (`/`)**: Daily sales summary KPIs, interactive revenue/profit/order chart, low-stock & held-order alerts, and recent receipts.
 - **POS Register (`/register`)**: Product grid with 100 seeded items (`src/assets/images/products`), category filters, barcode entry (`F2`), quick search (`F4`), item options, weighted items, held orders, customer picker (`/register/select-customer`), and checkout shortcut (`Enter`).
-- **Checkout & Receipts (`/checkout`, `/checkout/receipt/:orderId`)**: `KHQR`, `Cash`, `Card`, and `Split` payment flows, thermal `80mm` print styles (`@media print`), and receipt text share/copy.
+- **Checkout & Receipts (`/checkout`, `/checkout/receipt/:orderId`)**: `KHQR`, `Cash`, and `Card` payment flows, thermal `80mm` print styles (`@media print`), and receipt text share/copy.
 - **Transactions (`/transactions`)**: Status tabs (`All`, `Paid`, `Held`, `Refunded`), date range & branch filters, held-order resume, refunds, and UTF-8 BOM CSV export.
 - **Products (`/products`)**: Catalog search, category filters, create/edit dialogs, CSV batch import, CSV export, and pagination.
 - **Inventory (`/inventory`)**: Multi-branch stock levels, low-stock inspection, stock receive/adjust/transfer, supplier purchase orders, and pagination.

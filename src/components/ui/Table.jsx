@@ -1,6 +1,6 @@
 import React from 'react'
 import { useI18n } from '../../i18n'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const Table = ({
   columns = [],
@@ -17,7 +17,7 @@ const Table = ({
 
   return (
     <div
-      className={cn(
+      className={combineClassNames(
         'overflow-hidden rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)]',
         className,
       )}
@@ -29,7 +29,7 @@ const Table = ({
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={cn('px-4 py-3 font-semibold whitespace-nowrap', col.headerClassName)}
+                  className={combineClassNames('px-4 py-3 font-semibold whitespace-nowrap', col.headerClassName)}
                 >
                   {col.label}
                 </th>
@@ -50,7 +50,7 @@ const Table = ({
                 <tr
                   key={row.id || idx}
                   onClick={() => onRowClick?.(row)}
-                  className={cn(
+                  className={combineClassNames(
                     'transition-colors',
                     onRowClick ? 'cursor-pointer hover:bg-[var(--color-subtle)]/55' : '',
                   )}
@@ -58,7 +58,7 @@ const Table = ({
                   {columns.map((col) => (
                     <td
                       key={col.key}
-                      className={cn('px-4 py-3 align-middle text-[var(--color-ink)]', col.cellClassName)}
+                      className={combineClassNames('px-4 py-3 align-middle text-[var(--color-ink)]', col.cellClassName)}
                     >
                       {col.render ? col.render(row) : row[col.key] ?? ''}
                     </td>

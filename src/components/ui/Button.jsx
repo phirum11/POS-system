@@ -1,5 +1,5 @@
 import React from 'react'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 
 const VARIANT_CLASSES = {
   primary:
@@ -36,7 +36,7 @@ const Button = ({
     <button
       type={type}
       disabled={disabled}
-      className={cn(
+      className={combineClassNames(
         'inline-flex items-center justify-center gap-2 font-medium transition-colors cursor-pointer select-none whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed',
         VARIANT_CLASSES[variant] || VARIANT_CLASSES.outline,
         SIZE_CLASSES[size] || SIZE_CLASSES.md,

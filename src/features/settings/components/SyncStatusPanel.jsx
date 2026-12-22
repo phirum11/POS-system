@@ -3,7 +3,7 @@ import { CheckCircle2, Clock, RefreshCw, Wifi, WifiOff } from 'lucide-react'
 import Badge from '../../../components/ui/Badge'
 import Button from '../../../components/ui/Button'
 import { useI18n } from '../../../i18n'
-import { cn } from '../../../utils/cn'
+import { combineClassNames } from '../../../utils/combineClassNames'
 import SettingsPanelFrame from './SettingsPanelFrame'
 
 const SyncStatusPanel = ({ sync, onUpdateSync, onNotify }) => {
@@ -48,7 +48,7 @@ const SyncStatusPanel = ({ sync, onUpdateSync, onNotify }) => {
       }
     >
       <div
-        className={cn(
+        className={combineClassNames(
           'flex flex-wrap items-center justify-between gap-4 rounded-[6px] border p-4',
           isConnected
             ? 'border-[var(--color-success-border)] bg-[var(--color-success-bg)]'
@@ -57,7 +57,7 @@ const SyncStatusPanel = ({ sync, onUpdateSync, onNotify }) => {
       >
         <div className="flex items-center gap-3">
           <span
-            className={cn(
+            className={combineClassNames(
               'flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] bg-[var(--color-white)] border',
               isConnected
                 ? 'border-[var(--color-success-border)] text-[var(--color-success)]'

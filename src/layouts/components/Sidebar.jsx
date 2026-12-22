@@ -5,7 +5,7 @@ import { SIDEBAR_NAV_ITEMS, TABLET_NAV_IDS } from '../../config/navigation'
 import { useApp } from '../../store/contexts'
 import { useI18n } from '../../i18n'
 import { NavIcon } from '../../components/shared/Icons'
-import { cn } from '../../utils/cn'
+import { combineClassNames } from '../../utils/combineClassNames'
 import logo from '../../assets/khmer-pos-icon.png'
 import { PATHS } from '../../router/paths'
 
@@ -42,7 +42,7 @@ const Sidebar = () => {
               to={item.path}
               end={item.path === '/'}
               className={({ isActive }) =>
-                cn(
+                combineClassNames(
                   'group relative flex items-center gap-3 rounded-[6px] px-3.5 py-2.5 text-[14px] font-medium transition-colors',
                   isActive
                     ? 'bg-[var(--color-dark-hover)] text-white'
@@ -112,7 +112,7 @@ const Sidebar = () => {
               aria-label={t(item.compactLabelKey)}
               title={t(item.compactLabelKey)}
               className={({ isActive }) =>
-                cn(
+                combineClassNames(
                   'flex w-full flex-col items-center justify-center rounded-[6px] px-1.5 py-2.5 text-[11px] font-medium transition-colors text-center',
                   isActive
                     ? 'bg-[var(--color-dark-hover)] text-white'
