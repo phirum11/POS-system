@@ -45,7 +45,7 @@ const Sidebar = () => {
                 cn(
                   'group relative flex items-center gap-3 rounded-[6px] px-3.5 py-2.5 text-[14px] font-medium transition-colors',
                   isActive
-                    ? 'bg-[var(--color-dark-hover)] text-white font-semibold'
+                    ? 'bg-[var(--color-dark-hover)] text-white'
                     : 'text-[var(--color-dark-text)] hover:bg-[var(--color-dark-hover)] hover:text-white',
                 )
               }
@@ -115,7 +115,7 @@ const Sidebar = () => {
                 cn(
                   'flex w-full flex-col items-center justify-center rounded-[6px] px-1.5 py-2.5 text-[11px] font-medium transition-colors text-center',
                   isActive
-                    ? 'bg-[var(--color-dark-hover)] text-white font-semibold'
+                    ? 'bg-[var(--color-dark-hover)] text-white'
                     : 'bg-[var(--color-dark-hover)]/60 text-[var(--color-dark-text)] hover:bg-[var(--color-dark-hover)]',
                 )
               }

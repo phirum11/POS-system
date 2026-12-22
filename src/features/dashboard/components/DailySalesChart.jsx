@@ -7,6 +7,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -33,43 +34,55 @@ function formatCompactAxis(val, isOrders) {
   return String(Math.round(val))
 }
 
-function SalesTooltip({ active, payload, formatKHR, formatUSD, t }) {
+function SalesTooltip({ active, payload, metric, formatKHR, formatUSD, t }) {
   if (!active || !payload?.length) return null
   const point = payload[0]?.payload
   if (!point) return null
 
+  const primaryAmount = metric === 'profit' ? point.profit : point.value
+
   return (
-    <div className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-white)] px-3 py-2 whitespace-nowrap">
-      <p className="text-[11px] font-medium text-[var(--color-muted)]">
+    <div className="rounded-[8px] border border-[var(--color-border)] bg-[var(--color-white)] px-3.5 py-2.5 shadow-md whitespace-nowrap">
+      <p className="text-[11px] font-medium text-[var(--color-quiet)]">
         {point.fullLabel || point.label}
       </p>
-      <div className="mt-0.5 flex items-baseline gap-2">
-        <span className="text-sm font-bold text-[var(--color-brand)]">
-          {formatKHR(point.value)}
-        </span>
-        <span className="text-[11px] text-[var(--color-muted)]">
-          {formatUSD(point.value)}
-        </span>
-      </div>
-      <div className="mt-0.5 flex items-center gap-2 text-[11px] text-[var(--color-muted)]">
+      {metric === 'orders' ? (
+        <p className="mt-1 text-sm font-bold text-[var(--color-ink)] tabular-nums">
+          {t('dashboard.chartOrdersCount', { count: point.orders })}
+        </p>
+      ) : (
+        <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+          <span className="text-sm font-bold text-[var(--color-ink)]">
+            {formatKHR(primaryAmount)}
+          </span>
+          <span className="text-[11px] text-[var(--color-muted)]">
+            {formatUSD(primaryAmount)}
+          </span>
+        </div>
+      )}
+      <div className="mt-1.5 flex items-center gap-2 border-t border-[var(--color-border)] pt-1.5 text-[11px] text-[var(--color-muted)] tabular-nums">
         <span>
-          {t('dashboard.metricProfit')}: {formatKHR(point.profit)}
+          {metric === 'profit' ? t('dashboard.metricSales') : t('dashboard.metricProfit')}:{' '}
+          <strong className="font-medium text-[var(--color-ink)]">
+            {formatKHR(metric === 'profit' ? point.value : point.profit)}
+          </strong>
         </span>
-        <span>·</span>
+        <span className="text-[var(--color-border)]">|</span>
         <span>{t('dashboard.chartOrdersCount', { count: point.orders })}</span>
       </div>
     </div>
   )
 }
 
-const DailySalesChart = ({ points = [], subtitle }) => {
+const DailySalesChart = ({ points = [], subtitle, showReportsLink = true }) => {
   const navigate = useNavigate()
   const gradientId = useId()
   const { formatKHR, formatUSD } = useCurrency()
   const { t } = useI18n()
 
-  const [chartType, setChartType] = useState('area')
+  const [chartType, setChartType] = useState('bar')
   const [metric, setMetric] = useState('value')
+  const [hoveredIndex, setHoveredIndex] = useState(null)
 
   const resolvedSubtitle = subtitle ?? t('dashboard.dailySalesSubtitle')
   const isOrders = metric === 'orders'
@@ -85,6 +98,25 @@ const DailySalesChart = ({ points = [], subtitle }) => {
     [points],
   )
 
+  const summaryTotal = useMemo(
+    () => chartData.reduce((sum, item) => sum + (Number(item[metric]) || 0), 0),
+    [chartData, metric],
+  )
+
+  const peakIndex = useMemo(() => {
+    if (chartData.length === 0) return -1
+    let bestIdx = 0
+    let bestVal = -Infinity
+    chartData.forEach((item, idx) => {
+      const val = Number(item[metric]) || 0
+      if (val > bestVal) {
+        bestVal = val
+        bestIdx = idx
+      }
+    })
+    return bestVal > 0 ? bestIdx : -1
+  }, [chartData, metric])
+
   const metricTabs = [
     { id: 'value', label: t('dashboard.metricSales') },
     { id: 'profit', label: t('dashboard.metricProfit') },
@@ -92,17 +124,34 @@ const DailySalesChart = ({ points = [], subtitle }) => {
   ]
 
   const renderTooltip = (props) => (
-    <SalesTooltip {...props} formatKHR={formatKHR} formatUSD={formatUSD} t={t} />
+    <SalesTooltip
+      {...props}
+      metric={metric}
+      formatKHR={formatKHR}
+      formatUSD={formatUSD}
+      t={t}
+    />
   )
 
-  const commonMargin = { top: 12, right: 12, left: 0, bottom: 0 }
+  const commonMargin = { top: 8, right: 8, left: -8, bottom: 0 }
 
   return (
-    <Card className="p-5 flex flex-col justify-between min-h-[322px]">
-      <div className="flex flex-wrap items-start justify-between gap-2.5">
+    <Card className="p-5 flex flex-col justify-between min-h-[340px]">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[var(--color-ink)]">{t('dashboard.dailySalesTitle')}</h3>
-          <p className="mt-0.5 text-xs text-[var(--color-muted)]">{resolvedSubtitle}</p>
+          <div className="flex items-baseline gap-2.5 flex-wrap">
+            <h3 className="text-base font-bold text-[var(--color-ink)]">
+              {t('dashboard.dailySalesTitle')}
+            </h3>
+            {chartData.length > 0 ? (
+              <span className="text-xs font-medium text-[var(--color-muted)] tabular-nums">
+                {isOrders
+                  ? t('dashboard.chartOrdersCount', { count: summaryTotal })
+                  : formatKHR(summaryTotal)}
+              </span>
+            ) : null}
+          </div>
+          <p className="mt-0.5 text-xs text-[var(--color-quiet)]">{resolvedSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -115,9 +164,9 @@ const DailySalesChart = ({ points = [], subtitle }) => {
                   type="button"
                   onClick={() => setMetric(tab.id)}
                   className={cn(
-                    'rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
+                    'rounded-[4px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
                     active
-                      ? 'bg-[var(--color-white)] text-[var(--color-brand)] '
+                      ? 'bg-[var(--color-white)] text-[var(--color-ink)] shadow-xs'
                       : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
                   )}
                 >
@@ -130,139 +179,151 @@ const DailySalesChart = ({ points = [], subtitle }) => {
           <div className="flex items-center rounded-[6px] border border-[var(--color-border)] bg-[var(--color-subtle)] p-0.5">
             <button
               type="button"
-              onClick={() => setChartType('area')}
-              aria-label={t('dashboard.chartTypeArea')}
-              aria-pressed={chartType === 'area'}
-              className={cn(
-                'flex h-7 w-7 items-center justify-center rounded-[6px] transition-colors cursor-pointer',
-                chartType === 'area'
-                  ? 'bg-[var(--color-white)] text-[var(--color-brand)] '
-                  : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
-              )}
-            >
-              <TrendingUp className="h-3.5 w-3.5" strokeWidth={1.9} />
-            </button>
-            <button
-              type="button"
               onClick={() => setChartType('bar')}
               aria-label={t('dashboard.chartTypeBar')}
               aria-pressed={chartType === 'bar'}
               className={cn(
-                'flex h-7 w-7 items-center justify-center rounded-[6px] transition-colors cursor-pointer',
+                'flex h-7 w-7 items-center justify-center rounded-[4px] transition-colors cursor-pointer',
                 chartType === 'bar'
-                  ? 'bg-[var(--color-white)] text-[var(--color-brand)] '
+                  ? 'bg-[var(--color-white)] text-[var(--color-ink)] shadow-xs'
                   : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
               )}
             >
               <BarChart3 className="h-3.5 w-3.5" strokeWidth={1.9} />
             </button>
+            <button
+              type="button"
+              onClick={() => setChartType('area')}
+              aria-label={t('dashboard.chartTypeArea')}
+              aria-pressed={chartType === 'area'}
+              className={cn(
+                'flex h-7 w-7 items-center justify-center rounded-[4px] transition-colors cursor-pointer',
+                chartType === 'area'
+                  ? 'bg-[var(--color-white)] text-[var(--color-ink)] shadow-xs'
+                  : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
+              )}
+            >
+              <TrendingUp className="h-3.5 w-3.5" strokeWidth={1.9} />
+            </button>
           </div>
 
-          <Button variant="outline" size="sm" onClick={() => navigate(PATHS.REPORTS)}>
-            {t('dashboard.viewReports')}
-          </Button>
+          {showReportsLink ? (
+            <Button variant="outline" size="sm" onClick={() => navigate(PATHS.REPORTS)}>
+              {t('dashboard.viewReports')}
+            </Button>
+          ) : null}
         </div>
       </div>
 
       {chartData.length === 0 ? (
-        <div className="mt-5 flex h-[216px] flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)]/50 text-center px-4">
-          <p className="text-sm font-medium text-[var(--color-ink)]">{t('dashboard.dailySalesEmptyTitle')}</p>
-          <p className="mt-1 text-xs text-[var(--color-muted)]">{t('dashboard.dailySalesEmptyDesc')}</p>
+        <div className="mt-5 flex h-[232px] flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--color-border)] bg-[var(--color-subtle)]/50 text-center px-4">
+          <p className="text-sm font-medium text-[var(--color-ink)]">
+            {t('dashboard.dailySalesEmptyTitle')}
+          </p>
+          <p className="mt-1 text-xs text-[var(--color-muted)]">
+            {t('dashboard.dailySalesEmptyDesc')}
+          </p>
         </div>
       ) : (
-        <div className="mt-4 h-[216px] w-full select-none">
+        <div className="mt-5 h-[232px] w-full select-none">
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-            {chartType === 'area' ? (
-              <AreaChart data={chartData} margin={commonMargin}>
-                <defs>
-                  <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--color-brand)" stopOpacity={0.22} />
-                    <stop offset="100%" stopColor="var(--color-mint)" stopOpacity={0.04} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid vertical={false} stroke="var(--color-border)" strokeDasharray="3 3" />
+            {chartType === 'bar' ? (
+              <BarChart
+                data={chartData}
+                margin={commonMargin}
+                barCategoryGap="26%"
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                <CartesianGrid vertical={false} stroke="#f1f5f9" strokeDasharray="0" />
                 <XAxis
                   dataKey="label"
-                  axisLine={{ stroke: 'var(--color-border)' }}
+                  axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'var(--color-muted)', fontSize: 11 }}
+                  tick={{ fill: 'var(--color-quiet)', fontSize: 11 }}
                   minTickGap={16}
-                  dy={6}
+                  dy={8}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  width={44}
+                  width={46}
                   allowDecimals={false}
-                  tick={{ fill: 'var(--color-muted)', fontSize: 11 }}
+                  tick={{ fill: 'var(--color-quiet)', fontSize: 11 }}
+                  tickFormatter={(val) => formatCompactAxis(val, isOrders)}
+                />
+                <Tooltip
+                  content={renderTooltip}
+                  cursor={{ fill: '#f4f4f5', radius: 6 }}
+                />
+                <Bar
+                  dataKey={metric}
+                  radius={[6, 6, 2, 2]}
+                  maxBarSize={36}
+                  animationDuration={320}
+                  onMouseEnter={(_, idx) => setHoveredIndex(idx)}
+                >
+                  {chartData.map((_, idx) => {
+                    const isHighlighted =
+                      hoveredIndex !== null ? hoveredIndex === idx : idx === peakIndex
+                    return (
+                      <Cell
+                        key={`cell-${idx}`}
+                        fill={isHighlighted ? '#18181b' : '#d4d4d8'}
+                        className="transition-colors duration-150"
+                      />
+                    )
+                  })}
+                </Bar>
+              </BarChart>
+            ) : (
+              <AreaChart data={chartData} margin={commonMargin}>
+                <defs>
+                  <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#18181b" stopOpacity={0.14} />
+                    <stop offset="100%" stopColor="#18181b" stopOpacity={0.0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid vertical={false} stroke="#f1f5f9" strokeDasharray="0" />
+                <XAxis
+                  dataKey="label"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: 'var(--color-quiet)', fontSize: 11 }}
+                  minTickGap={16}
+                  dy={8}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  width={46}
+                  allowDecimals={false}
+                  tick={{ fill: 'var(--color-quiet)', fontSize: 11 }}
                   tickFormatter={(val) => formatCompactAxis(val, isOrders)}
                 />
                 <Tooltip
                   content={renderTooltip}
                   cursor={{
-                    stroke: 'var(--color-brand)',
+                    stroke: '#a1a1aa',
                     strokeDasharray: '3 3',
-                    strokeOpacity: 0.45,
-                    strokeWidth: 1.2,
+                    strokeWidth: 1,
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey={metric}
-                  stroke="var(--color-brand)"
-                  strokeWidth={2.5}
+                  stroke="#18181b"
+                  strokeWidth={2}
                   fill={`url(#${gradientId})`}
-                  animationDuration={350}
-                  dot={
-                    chartData.length <= 14
-                      ? {
-                          r: 4,
-                          fill: 'var(--color-brand)',
-                          stroke: 'var(--color-white)',
-                          strokeWidth: 1.5,
-                        }
-                      : false
-                  }
+                  animationDuration={320}
+                  dot={false}
                   activeDot={{
-                    r: 5.5,
-                    fill: 'var(--color-brand)',
-                    stroke: 'var(--color-white)',
+                    r: 4.5,
+                    fill: '#18181b',
+                    stroke: '#ffffff',
                     strokeWidth: 2,
                   }}
                 />
               </AreaChart>
-            ) : (
-              <BarChart data={chartData} margin={commonMargin}>
-                <CartesianGrid vertical={false} stroke="var(--color-border)" strokeDasharray="3 3" />
-                <XAxis
-                  dataKey="label"
-                  axisLine={{ stroke: 'var(--color-border)' }}
-                  tickLine={false}
-                  tick={{ fill: 'var(--color-muted)', fontSize: 11 }}
-                  minTickGap={16}
-                  dy={6}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  width={44}
-                  allowDecimals={false}
-                  tick={{ fill: 'var(--color-muted)', fontSize: 11 }}
-                  tickFormatter={(val) => formatCompactAxis(val, isOrders)}
-                />
-                <Tooltip
-                  content={renderTooltip}
-                  cursor={{ fill: 'var(--color-mint)', fillOpacity: 0.45 }}
-                />
-                <Bar
-                  dataKey={metric}
-                  fill="var(--color-green)"
-                  radius={[5, 5, 0, 0]}
-                  maxBarSize={28}
-                  animationDuration={350}
-                  activeBar={{ fill: 'var(--color-brand)' }}
-                />
-              </BarChart>
             )}
           </ResponsiveContainer>
         </div>

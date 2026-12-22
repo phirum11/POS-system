@@ -86,8 +86,10 @@ const InventoryTable = ({
       render: (row) => {
         const qty = Number(row.quantity) || 0
         const min = Number(row.minQuantity) || 5
-        const isOut = qty <= 0
-        const isLow = qty > 0 && qty <= min
+        const status =
+          row.status || (qty <= 0 ? 'out' : qty <= min ? 'low' : 'inStock')
+        const isOut = status === 'out'
+        const isLow = status === 'low'
         return (
           <Badge tone={isOut ? 'red' : isLow ? 'amber' : 'mint'}>
             {isOut

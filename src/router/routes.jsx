@@ -52,18 +52,14 @@ export const routeDefinitions = [
       { path: PATHS.TABLES.slice(1), element: <TablesPage /> },
       { path: PATHS.KITCHEN.slice(1), element: <KitchenPage /> },
       { path: PATHS.SETTINGS.slice(1), element: <SettingsPage /> },
-    ],
-  },
-  {
-    path: PATHS.CHECKOUT,
-    element: (
-      <RouteGuard>
-        <CheckoutLayout />
-      </RouteGuard>
-    ),
-    children: [
-      { index: true, element: <CheckoutPage /> },
-      { path: 'receipt/:orderId', element: <ReceiptPage /> },
+      {
+        path: PATHS.CHECKOUT.slice(1),
+        element: <CheckoutLayout />,
+        children: [
+          { index: true, element: <CheckoutPage /> },
+          { path: 'receipt/:orderId', element: <ReceiptPage /> },
+        ],
+      },
     ],
   },
   {

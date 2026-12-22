@@ -252,28 +252,30 @@ const InventoryPage = () => {
       />
 
       <ReceiveStockDialog
+        key={branch?.name || 'no-branch'}
         open={receiveOpen}
         onClose={() => setReceiveOpen(false)}
         branchName={branch?.name || ''}
         onConfirm={(payload) => {
           const searchValue = payload.sku.trim().toLowerCase()
+          const searchName = payload.name.trim().toLowerCase()
           const product = products.find(
             (item) =>
-              item.sku?.toLowerCase() === searchValue || item.name?.toLowerCase() === searchValue,
+              item.sku?.toLowerCase() === searchValue ||
+              item.name?.toLowerCase() === searchName,
           )
           receiveStock({
             ...payload,
             sku: product?.sku || payload.sku,
             productId: product?.id,
-            name: product?.name,
+            name: product?.name || payload.name,
             cost: product?.cost,
-            minQuantity: product?.minStock,
           })
           notify(t('inventory.receivedToast'))
         }}
       />
       <AdjustStockDialog
-        key={selectedStock?.sku || (adjustOpen ? 'open' : 'closed')}
+        key={selectedStock?.id || (adjustOpen ? 'open' : 'closed')}
         open={adjustOpen}
         onClose={() => {
           setAdjustOpen(false)

@@ -1,5 +1,3 @@
-const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩']
-
 const KHMER_DAYS = [
   'ថ្ងៃអាទិត្យ',
   'ថ្ងៃច័ន្ទ',
@@ -45,27 +43,25 @@ const EN_MONTHS = [
 const EN_SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 export function toKhmerDigits(value) {
-  return String(value ?? '').replace(/\d/g, (d) => KHMER_DIGITS[Number(d)])
+  return String(value ?? '')
 }
 
-export function formatNumberByLanguage(value, language = 'km') {
-  return language === 'en' ? String(value ?? '') : toKhmerDigits(value)
+export function formatNumberByLanguage(value) {
+  return String(value ?? '')
 }
 
 export function formatKhmerDate(dateInput = new Date(), language = 'km') {
   const date = dateInput instanceof Date ? dateInput : new Date(dateInput)
   if (Number.isNaN(date.getTime())) return ''
+  const day = String(date.getDate()).padStart(2, '0')
+  const year = date.getFullYear()
   if (language === 'en') {
     const dayName = EN_DAYS[date.getDay()]
-    const day = String(date.getDate()).padStart(2, '0')
     const month = EN_MONTHS[date.getMonth()]
-    const year = date.getFullYear()
     return `${dayName}, ${day} ${month} ${year}`
   }
   const dayName = KHMER_DAYS[date.getDay()]
-  const day = toKhmerDigits(String(date.getDate()).padStart(2, '0'))
   const month = KHMER_MONTHS[date.getMonth()]
-  const year = toKhmerDigits(date.getFullYear())
   return `${dayName} ទី${day} ${month} ${year}`
 }
 

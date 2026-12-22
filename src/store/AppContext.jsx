@@ -231,7 +231,8 @@ export const AppProvider = ({ children }) => {
               sku: payload.sku,
               branchName,
               quantity: Math.max(0, delta),
-              minQuantity: Number(payload.minQuantity) || 10,
+              minQuantity: Number(payload.minQuantity ?? 10),
+              status: payload.status,
               cost: Number(payload.cost) || 0,
             },
             ...prev,
@@ -239,14 +240,25 @@ export const AppProvider = ({ children }) => {
         }
         return prev.map((row) =>
           matchesProduct(row) && row.branchName === branchName
-            ? { ...row, quantity: (Number(row.quantity) || 0) + delta }
+            ? {
+                ...row,
+                name: payload.name || row.name,
+                sku: payload.sku || row.sku,
+                quantity: (Number(row.quantity) || 0) + delta,
+                minQuantity: Number(payload.minQuantity ?? row.minQuantity),
+                status: payload.status ?? row.status,
+              }
             : row,
         )
       })
       setProducts((prev) =>
         prev.map((item) =>
           item.sku === payload.sku || (payload.productId && item.id === payload.productId)
-            ? { ...item, stock: Math.max(0, (Number(item.stock) || 0) + delta) }
+            ? {
+                ...item,
+                stock: Math.max(0, (Number(item.stock) || 0) + delta),
+                minStock: Number(payload.minQuantity ?? item.minStock),
+              }
             : item,
         ),
       )
@@ -270,6 +282,7 @@ export const AppProvider = ({ children }) => {
           branchName: payload.branchName ?? row.branchName,
           quantity: Number(payload.quantity ?? row.quantity),
           minQuantity: Number(payload.minQuantity ?? row.minQuantity),
+          status: payload.status ?? row.status,
         }
       })
 

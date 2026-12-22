@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Boxes, Check, Hash, Package, Pencil, Store } from 'lucide-react'
 import Dialog from '../../../components/ui/Dialog'
 import Input from '../../../components/ui/Input'
+import Select from '../../../components/ui/Select'
 import Button from '../../../components/ui/Button'
 import { useI18n } from '../../../i18n'
 
@@ -16,6 +17,19 @@ const AdjustStockDialog = ({ open, onClose, initialItem = null, onConfirm }) => 
   const [minQuantity, setMinQuantity] = useState(
     initialItem?.minQuantity !== undefined ? String(initialItem.minQuantity) : '',
   )
+  const [status, setStatus] = useState(
+    initialItem?.status ||
+      (Number(initialItem?.quantity) <= 0
+        ? 'out'
+        : Number(initialItem?.quantity) <= (Number(initialItem?.minQuantity) || 5)
+          ? 'low'
+          : 'inStock'),
+  )
+  const statusOptions = [
+    { value: 'inStock', label: t('inventory.statusInStock') },
+    { value: 'low', label: t('inventory.statusLow') },
+    { value: 'out', label: t('inventory.statusOut') },
+  ]
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -30,7 +44,8 @@ const AdjustStockDialog = ({ open, onClose, initialItem = null, onConfirm }) => 
       !Number.isFinite(nextQuantity) ||
       !Number.isFinite(nextMinQuantity) ||
       nextQuantity < 0 ||
-      nextMinQuantity < 0
+      nextMinQuantity < 0 ||
+      !statusOptions.some((option) => option.value === status)
     ) {
       return
     }
@@ -44,6 +59,7 @@ const AdjustStockDialog = ({ open, onClose, initialItem = null, onConfirm }) => 
       branchName: branchName.trim(),
       quantity: nextQuantity,
       minQuantity: nextMinQuantity,
+      status,
     })
     onClose?.()
   }
@@ -107,6 +123,12 @@ const AdjustStockDialog = ({ open, onClose, initialItem = null, onConfirm }) => 
           onChange={(e) => setMinQuantity(e.target.value)}
           placeholder="0"
           required
+        />
+        <Select
+          label={t('inventory.stockCols.status')}
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+          options={statusOptions}
         />
       </form>
     </Dialog>

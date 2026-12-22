@@ -1,90 +1,95 @@
 import React, { useState } from 'react'
-import { Check } from 'lucide-react'
-import Button from '../components/ui/Button'
 import {
-  HardwareReceiptDialog,
-  LanguageCurrencyDialog,
-  SettingsMenu,
-  SettingsSavedDialog,
-  StaffPermissionsDialog,
-  StoreInfoDialog,
-  SyncStatusDialog,
-  TaxPricingDialog,
+  HardwareReceiptPanel,
+  LanguageCurrencyPanel,
+  SettingsNav,
+  StaffPermissionsPanel,
+  StoreInfoPanel,
+  SyncStatusPanel,
+  TaxPricingPanel,
 } from '../features/settings'
 import { useApp } from '../store/contexts'
 import { useI18n } from '../i18n'
 
 const SettingsPage = () => {
-  const { settings, registerLabel, isOnline, updateSettingsSection } = useApp()
+  const { settings, registerLabel, isOnline, updateSettingsSection, notify } = useApp()
   const { t } = useI18n()
-  const [activeSection, setActiveSection] = useState(null)
-  const [savedOpen, setSavedOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('storeInfo')
 
   const handleSectionSave = (section, payload) => {
     updateSettingsSection(section, payload)
-    setSavedOpen(true)
+    notify(t('settings.savedToast'), 'success')
   }
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
-            {t('settings.title')}
-          </h1>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">{t('settings.subtitle')}</p>
-        </div>
-
-        <Button variant="primary" onClick={() => setSavedOpen(true)}>
-          <Check className="h-4 w-4" strokeWidth={2} />
-          <span>{t('common.save')}</span>
-        </Button>
+      <div>
+        <h1 className="text-[28px] sm:text-[32px] font-bold text-[var(--color-ink)]">
+          {t('settings.title')}
+        </h1>
+        <p className="mt-1 text-sm text-[var(--color-muted)]">{t('settings.subtitle')}</p>
       </div>
 
-      <SettingsMenu settings={settings} isOnline={isOnline} onOpenSection={setActiveSection} />
+      <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] gap-5 items-start">
+        <SettingsNav
+          activeSection={activeSection}
+          onSelect={setActiveSection}
+          settings={settings}
+          isOnline={isOnline}
+        />
 
-      <StoreInfoDialog
-        key={activeSection === 'storeInfo' ? 'storeInfo-open' : 'storeInfo-closed'}
-        open={activeSection === 'storeInfo'}
-        onClose={() => setActiveSection(null)}
-        initialValue={settings.storeInfo}
-        onSave={(data) => handleSectionSave('storeInfo', data)}
-      />
-      <LanguageCurrencyDialog
-        key={activeSection === 'languageCurrency' ? 'lang-open' : 'lang-closed'}
-        open={activeSection === 'languageCurrency'}
-        onClose={() => setActiveSection(null)}
-        initialValue={settings.languageCurrency}
-        onSave={(data) => handleSectionSave('languageCurrency', data)}
-      />
-      <TaxPricingDialog
-        key={activeSection === 'taxPricing' ? 'tax-open' : 'tax-closed'}
-        open={activeSection === 'taxPricing'}
-        onClose={() => setActiveSection(null)}
-        initialValue={settings.taxPricing}
-        onSave={(data) => handleSectionSave('taxPricing', data)}
-      />
-      <HardwareReceiptDialog
-        key={activeSection === 'hardwareReceipt' ? 'hw-open' : 'hw-closed'}
-        open={activeSection === 'hardwareReceipt'}
-        onClose={() => setActiveSection(null)}
-        initialValue={settings.hardwareReceipt}
-        registerLabel={registerLabel || ''}
-        onSave={(data) => handleSectionSave('hardwareReceipt', data)}
-      />
-      <StaffPermissionsDialog
-        key={activeSection === 'staffPermissions' ? 'staff-open' : 'staff-closed'}
-        open={activeSection === 'staffPermissions'}
-        onClose={() => setActiveSection(null)}
-        initialValue={settings.staffPermissions}
-        onSave={(data) => handleSectionSave('staffPermissions', data)}
-      />
-      <SyncStatusDialog
-        open={activeSection === 'sync'}
-        onClose={() => setActiveSection(null)}
-        sync={settings.sync}
-      />
-      <SettingsSavedDialog open={savedOpen} onClose={() => setSavedOpen(false)} />
+        <div className="min-w-0">
+          {activeSection === 'storeInfo' ? (
+            <StoreInfoPanel
+              key={JSON.stringify(settings.storeInfo)}
+              value={settings.storeInfo}
+              onSave={(data) => handleSectionSave('storeInfo', data)}
+            />
+          ) : null}
+
+          {activeSection === 'languageCurrency' ? (
+            <LanguageCurrencyPanel
+              key={JSON.stringify(settings.languageCurrency)}
+              value={settings.languageCurrency}
+              onSave={(data) => handleSectionSave('languageCurrency', data)}
+            />
+          ) : null}
+
+          {activeSection === 'taxPricing' ? (
+            <TaxPricingPanel
+              key={JSON.stringify(settings.taxPricing)}
+              value={settings.taxPricing}
+              onSave={(data) => handleSectionSave('taxPricing', data)}
+            />
+          ) : null}
+
+          {activeSection === 'hardwareReceipt' ? (
+            <HardwareReceiptPanel
+              key={JSON.stringify(settings.hardwareReceipt)}
+              value={settings.hardwareReceipt}
+              registerLabel={registerLabel || ''}
+              onSave={(data) => handleSectionSave('hardwareReceipt', data)}
+              onNotify={notify}
+            />
+          ) : null}
+
+          {activeSection === 'staffPermissions' ? (
+            <StaffPermissionsPanel
+              key={JSON.stringify(settings.staffPermissions)}
+              value={settings.staffPermissions}
+              onSave={(data) => handleSectionSave('staffPermissions', data)}
+            />
+          ) : null}
+
+          {activeSection === 'sync' ? (
+            <SyncStatusPanel
+              sync={settings.sync}
+              onUpdateSync={(patch) => updateSettingsSection('sync', patch)}
+              onNotify={notify}
+            />
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

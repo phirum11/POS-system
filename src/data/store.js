@@ -13,7 +13,7 @@ export const INITIAL_USER = {
   role: 'ប្រធានវេន',
 }
 
-export const INITIAL_REGISTER_LABEL = 'បញ្ជរ ០១'
+export const INITIAL_REGISTER_LABEL = 'បញ្ជរ 01'
 
 export const INITIAL_STORE_INFO = {
   name: 'ហាងកាហ្វេ និងលក់រាយ',
@@ -24,12 +24,12 @@ export const INITIAL_STORE_INFO = {
 export const INITIAL_HARDWARE_RECEIPT = {
   printer: 'ម៉ាស៊ីនព្រីនកំដៅ 80mm',
   scanner: 'USB Barcode Scanner',
-  cashDrawer: 'បញ្ជរ ០១',
+  cashDrawer: 'បញ្ជរ 01',
 }
 
 export const INITIAL_TAX_PRICING = {
   taxMode: 'រួមបញ្ចូលអាករ',
-  rounding: '១០០ ៛',
+  rounding: '100 ៛',
   discountPermission: 'ប្រធានវេន និងអ្នកគ្រប់គ្រង',
 }
 
@@ -40,7 +40,7 @@ export const INITIAL_STAFF_PERMISSIONS = {
 }
 
 export const INITIAL_NOTIFICATIONS = [
-  { id: 'notif-1', message: 'ទំនិញ ៥ មុខជិតអស់ស្តុកនៅ សាខា បឹងកេងកង' },
+  { id: 'notif-1', message: 'ទំនិញ 5 មុខជិតអស់ស្តុកនៅ សាខា បឹងកេងកង' },
   { id: 'notif-2', message: 'ការផ្ទេរស្តុក TR-1042 ត្រូវបានបញ្ចូនរួចរាល់' },
   { id: 'notif-3', message: 'បានធ្វើសមកាលកម្មវិក្កយបត្រថ្មីៗទាំងអស់' },
 ]
@@ -52,7 +52,7 @@ export const INITIAL_ACTIVE_SHIFT = {
   cashSales: 245000,
   cashSalesCount: 9,
   cashierName: 'សុខ ដារ៉ា',
-  registerName: 'បញ្ជរ ០១',
+  registerName: 'បញ្ជរ 01',
   openedAt: hoursAgo(4),
 }
 
@@ -65,7 +65,7 @@ export const INITIAL_CLOSED_SHIFTS = [
     cashSalesCount: 24,
     countedCash: 840000,
     cashierName: 'ចាន់ វិសាល',
-    registerName: 'បញ្ជរ ០១',
+    registerName: 'បញ្ជរ 01',
     openedAt: hoursAgo(28),
     closedAt: hoursAgo(16),
   },

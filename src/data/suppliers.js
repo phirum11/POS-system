@@ -49,20 +49,20 @@ export const INITIAL_TRANSFERS = [
     code: 'TR-1041',
     fromBranch: 'សាខា បឹងកេងកង',
     toBranch: 'សាខា ទួលគោក',
-    itemSummary: 'គ្រាប់កាហ្វេ ១០ គីឡូ · ទឹកដោះគោស្រស់ ២៤ ដប',
+    itemSummary: 'គ្រាប់កាហ្វេ 10 គីឡូ · ទឹកដោះគោស្រស់ 24 ដប',
   },
   {
     id: 'tr-102',
     code: 'TR-1042',
     fromBranch: 'សាខា បឹងកេងកង',
     toBranch: 'សាខា ជ្រោយចង្វារ',
-    itemSummary: 'ម្សៅម៉ាត់ឆា ៨ ប្រអប់ · ក្រូសង់ ៣០ ដុំ',
+    itemSummary: 'ម្សៅម៉ាត់ឆា 8 ប្រអប់ · ក្រូសង់ 30 ដុំ',
   },
   {
     id: 'tr-103',
     code: 'TR-1043',
     fromBranch: 'សាខា ទួលគោក',
     toBranch: 'សាខា បឹងកេងកង',
-    itemSummary: 'ទឹកបរិសុទ្ធ ៥០០មល ៤៨ ដប',
+    itemSummary: 'ទឹកបរិសុទ្ធ 500មល 48 ដប',
   },
 ]

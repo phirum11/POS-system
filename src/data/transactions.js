@@ -66,7 +66,7 @@ function buildTx({
     changeKHR: 0,
     cashierName,
     branchName,
-    registerName: 'បញ្ជរ ០១',
+    registerName: 'បញ្ជរ 01',
     status,
     createdAt: pastTimestamp(daysAgo, slotRatio),
   }
