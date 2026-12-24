@@ -10,7 +10,7 @@ const KHMER_DAYS = [
 
 const KHMER_MONTHS = [
   'មករា',
-  'កុម្ភៈ',
+  'កុម្ភៈ', 
   'មីនា',
   'មេសា',
   'ឧសភា',
@@ -62,24 +62,27 @@ export function formatKhmerDate(dateInput = new Date(), language = 'km') {
   }
   const dayName = KHMER_DAYS[date.getDay()]
   const month = KHMER_MONTHS[date.getMonth()]
-  return `${dayName} ទី${day} ${month} ${year}`
+  return `${dayName} ទី ${day} ${month} ${year}`
 }
 
 export function formatTime(dateInput) {
   if (!dateInput) return ''
   const date = dateInput instanceof Date ? dateInput : new Date(dateInput)
-  if (Number.isNaN(date.getTime())) return String(dateInput)
+  if (Number.isNaN(date.getTime()))
+      return String(dateInput)
   const hh = String(date.getHours()).padStart(2, '0')
   const mm = String(date.getMinutes()).padStart(2, '0')
   return `${hh}:${mm}`
 }
 
 export function formatShortDate(dateInput, language = 'km') {
-  if (!dateInput) return ''
+  if (!dateInput)
+     return ''
   const date = dateInput instanceof Date ? dateInput : new Date(dateInput)
-  if (Number.isNaN(date.getTime())) return String(dateInput)
+  if (Number.isNaN(date.getTime()))
+      return String(dateInput)
   if (language === 'en') {
-    return `${date.getDate()} ${EN_SHORT_MONTHS[date.getMonth()]}`
+      return `${date.getDate()} ${EN_SHORT_MONTHS[date.getMonth()]}`
   }
   return `${date.getDate()} ${KHMER_MONTHS[date.getMonth()]}`
 }

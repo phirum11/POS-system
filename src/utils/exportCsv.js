@@ -45,30 +45,30 @@ export function parseCsvText(text) {
   let inQuotes = false
 
   for (let i = 0; i < cleaned.length; i += 1) {
-    const ch = cleaned[i]
+    const chapter = cleaned[i]
     const next = cleaned[i + 1]
 
     if (inQuotes) {
-      if (ch === '"' && next === '"') {
+      if (chapter === '"' && next === '"') {
         currentField += '"'
         i += 1
-      } else if (ch === '"') {
+      } else if (chapter === '"') {
         inQuotes = false
       } else {
-        currentField += ch
+        currentField += chapter
       }
-    } else if (ch === '"') {
+    } else if (chapter === '"') {
       inQuotes = true
-    } else if (ch === ',') {
+    } else if (chapter === ',') {
       currentRow.push(currentField)
       currentField = ''
-    } else if (ch === '\r' && next === '\n') {
+    } else if (chapter === '\r' && next === '\n') {
       currentRow.push(currentField)
       records.push(currentRow)
       currentRow = []
       currentField = ''
       i += 1
-    } else if (ch === '\n' || ch === '\r') {
+    } else if (chapter === '\n' || ch === '\r') {
       currentRow.push(currentField)
       records.push(currentRow)
       currentRow = []

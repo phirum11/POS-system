@@ -36,7 +36,6 @@ const ToastItem = ({ toast, dismissToast }) => {
 
   useEffect(() => {
     if (paused) return undefined
-
     startedAtRef.current = Date.now()
     const timer = window.setInterval(() => {
       const next = Math.max(0, remainingRef.current - (Date.now() - startedAtRef.current))
